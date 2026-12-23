@@ -125,7 +125,6 @@ export {
   MAX_TOTAL_RECONNECTS,
   readStream,
   reconnectingFrames,
-  SerializationError,
   streamTransportFor,
   workflowRunStreamId,
   WorkflowStreamHandle,
@@ -157,3 +156,29 @@ export {
   RETRYABLE_ERROR_TAG,
 } from './error-serde.js';
 export type { ErrorPayload } from './error-serde.js';
+
+export {
+  compressZstd,
+  decompressGzip,
+  decompressZstd,
+  maybeCompress,
+  COMPRESSION_MIN_BYTES,
+  COMPRESSION_MIN_SAVINGS_RATIO,
+  DecompressionError,
+  GZIP_PREFIX,
+  ZSTD_LEVEL,
+  ZSTD_PREFIX,
+} from './compression.js';
+export {
+  DEVALUE_V1,
+  ENCRYPTED_FORMAT,
+  FORMAT_PREFIX_LENGTH,
+  GZIP_FORMAT,
+  hydratePayload,
+  isEncrypted,
+  PayloadEncoder,
+  SEALED_FORMAT,
+  SerializationError,
+  ZSTD_FORMAT,
+} from './serialization.js';
+export type { PayloadEncoderOptions } from './serialization.js';

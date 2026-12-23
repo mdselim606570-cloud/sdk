@@ -77,7 +77,7 @@ describe('frame codec', () => {
 
   it('rejects non-devl payload formats', () => {
     expect(() => decodePayload(new TextEncoder().encode('nope'))).toThrow(
-      /Unsupported stream payload format/,
+      /unknown serialization format/,
     );
   });
 });

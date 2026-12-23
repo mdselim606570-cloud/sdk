@@ -1,32 +1,19 @@
-import { parse, stringify } from 'devalue';
-
 import type { ClientOptions } from '@khulnasoft/internal-core';
 import { KhulnasoftClient } from '@khulnasoft/internal-core';
 
-import { ERROR_REDUCERS, ERROR_REVIVERS } from './error-serde.js';
-import { reduceInstance, reviveInstance } from './serde.js';
+import {
+  hydratePayload,
+  PayloadEncoder,
+  SerializationError,
+} from './serialization.js';
 
-/** A payload could not be encoded, or arrived in an unreadable format. */
-export class SerializationError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
-    this.name = 'SerializationError';
-  }
-}
+export { SerializationError } from './serialization.js';
 
 export const FRAME_HEADER_SIZE = 4;
 /** Largest single frame payload, matching `@workflow/core`. */
 export const MAX_FRAME_SIZE = 100_000_000;
 
-const DEVALUE_V1 = 'devl';
-const FORMAT_PREFIX_LENGTH = 4;
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
-
-// `Instance` must precede the error reducers so registered exception
-// classes keep their custom serialization (Python parity).
-const REDUCERS = { Instance: reduceInstance, ...ERROR_REDUCERS };
-const REVIVERS = { Instance: reviveInstance, ...ERROR_REVIVERS };
+const payloadEncoder = new PayloadEncoder();
 
 function envInt(name: string, defaultValue: number, minimum = 1): number {
   const raw = process.env[name];
@@ -69,29 +56,14 @@ export function encodeFrame(payload: Uint8Array): Uint8Array {
   return frame;
 }
 
-/** The frame a single user write becomes: `devl` + devalue payload. */
+/** The frame a single user write becomes: a format-prefixed payload. */
 export function encodeValue(value: unknown): Uint8Array {
-  const text = stringify(value, REDUCERS);
-  const body = encoder.encode(text);
-  const payload = new Uint8Array(FORMAT_PREFIX_LENGTH + body.length);
-  payload.set(encoder.encode(DEVALUE_V1), 0);
-  payload.set(body, FORMAT_PREFIX_LENGTH);
-  return encodeFrame(payload);
+  return encodeFrame(payloadEncoder.encode(value));
 }
 
 /** Decode one frame payload back into a value. */
 export function decodePayload(payload: Uint8Array): unknown {
-  if (payload.length < FORMAT_PREFIX_LENGTH) {
-    throw new SerializationError('Stream payload is shorter than its format tag');
-  }
-  const tag = decoder.decode(payload.subarray(0, FORMAT_PREFIX_LENGTH));
-  if (tag !== DEVALUE_V1) {
-    throw new SerializationError(
-      `Unsupported stream payload format '${tag}'; only 'devl' is readable`,
-    );
-  }
-  const text = decoder.decode(payload.subarray(FORMAT_PREFIX_LENGTH));
-  return parse(text, REVIVERS);
+  return hydratePayload(payload, 'a stream chunk');
 }
 
 /** Reassembles frames from transport reads of arbitrary size. */
