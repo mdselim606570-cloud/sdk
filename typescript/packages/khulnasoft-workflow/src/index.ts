@@ -182,3 +182,23 @@ export {
   ZSTD_FORMAT,
 } from './serialization.js';
 export type { PayloadEncoderOptions } from './serialization.js';
+
+export {
+  applyAttributeChanges,
+  ATTRIBUTE_KEY_MAX_LENGTH,
+  ATTRIBUTE_MAX_PER_RUN,
+  ATTRIBUTE_VALUE_MAX_BYTES,
+  AttributeValidationError,
+  RESERVED_ATTRIBUTE_KEY_PREFIX,
+  validateAttributeChanges,
+  validateKey,
+  validateValue,
+} from './attributes.js';
+export {
+  customAlphabet,
+  customRandom,
+  DEFAULT_SIZE,
+  generate,
+  URL_ALPHABET,
+} from './nanoid.js';
+export { utf16CodeUnitLength } from './utils.js';
