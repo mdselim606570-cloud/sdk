@@ -323,6 +323,9 @@ importers:
 
   packages/khulnasoft-context:
     dependencies:
+      '@khulnasoft/cache':
+        specifier: workspace:*
+        version: link:../khulnasoft-cache
       '@khulnasoft/headers':
         specifier: workspace:*
         version: link:../khulnasoft-headers

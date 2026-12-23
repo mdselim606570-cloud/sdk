@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@khulnasoft/internal-core": "workspace:*",
-    "@khulnasoft/headers": "workspace:*"
+    "@khulnasoft/headers": "workspace:*",
+    "@khulnasoft/cache": "workspace:*"
   }
 }

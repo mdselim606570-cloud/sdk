@@ -33,9 +33,6 @@ export function contextValue(name: string): string | undefined {
   return getHeader(name) ?? envVar(name);
 }
 
-/** All request headers as a plain object (re-export for convenience). */
-export { getHeaders };
-
 /**
  * Keep the current invocation alive until `promise` settles. The response
  * may be sent first; completion is bounded by the function's max duration.
@@ -90,3 +87,25 @@ export function metric(
     // Metrics must never break the host function.
   }
 }
+
+// Re-exports matching the Python `khulnasoft-context` surface.
+export {
+  geolocation,
+  getHeader,
+  getHeaders,
+  getRequestContext,
+  ipAddress,
+  setHeaders,
+  withHeaders,
+} from '@khulnasoft/headers';
+export type { Geo, HeaderMap, RequestHeaders } from '@khulnasoft/headers';
+export {
+  getCache,
+  invalidateByTag,
+  MemoryRuntimeCache,
+} from '@khulnasoft/cache';
+export type {
+  CacheGetOptions,
+  CacheSetOptions,
+  RuntimeCache,
+} from '@khulnasoft/cache';
