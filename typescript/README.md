@@ -29,7 +29,7 @@ workspace packages.
 
 ## Development
 
-Requires Node.js >= 20 and pnpm (via corepack).
+Requires Node.js 22 (`.nvmrc`; `engines: >=20`) and pnpm (via corepack).
 
 ```bash
 corepack enable
