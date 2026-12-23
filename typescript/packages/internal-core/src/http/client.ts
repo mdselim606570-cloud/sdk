@@ -174,6 +174,32 @@ export class KhulnasoftClient {
     return body as T;
   }
 
+  /** Perform a request and return the raw `Response` (no body parsing). */
+  async requestRaw(
+    path: string,
+    options: RequestOptions = {},
+  ): Promise<Response> {
+    const url = this.url(path, options.query);
+    const method = options.method ?? 'GET';
+    const timeoutMs = options.timeoutMs ?? this.defaultTimeoutMs;
+    const response = await this.fetchOnce(url, method, options, timeoutMs);
+    if (!response.ok) {
+      const text = await response.text();
+      let body: unknown = text;
+      try {
+        body = JSON.parse(text);
+      } catch {
+        // keep text body
+      }
+      const message =
+        typeof body === 'object' && body !== null && 'message' in body
+          ? String((body as { message: unknown }).message)
+          : `Request failed with status ${response.status}`;
+      throw new KhulnasoftApiError(response.status, message, body);
+    }
+    return response;
+  }
+
   get<T = unknown>(path: string, options?: RequestOptions): Promise<T> {
     return this.request<T>(path, { ...options, method: 'GET' });
   }
