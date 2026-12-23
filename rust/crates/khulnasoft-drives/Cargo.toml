@@ -1,0 +1,50 @@
+[package]
+name = "khulnasoft-drives"
+description = "Experimental alpha Khulnasoft Drives SDK: named persistent filesystems that sandboxes mount"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["khulnasoft", "sdk", "drives", "sandbox", "storage"]
+categories.workspace = true
+
+[features]
+default = ["rustls-aws-lc-rs", "native-roots", "webpki-roots", "compression"]
+
+# TLS and protocol features are forwarded to khulnasoft-core; see its docs and
+# lat.md/portability.md for the trade-offs.
+rustls-aws-lc-rs = ["khulnasoft-core/rustls-aws-lc-rs"]
+rustls-ring = ["khulnasoft-core/rustls-ring"]
+native-roots = ["khulnasoft-core/native-roots"]
+webpki-roots = ["khulnasoft-core/webpki-roots"]
+compression = ["khulnasoft-core/compression"]
+http2 = ["khulnasoft-core/http2"]
+hickory-dns = ["khulnasoft-core/hickory-dns"]
+system-proxy = ["khulnasoft-core/system-proxy"]
+
+[dependencies]
+futures-core.workspace = true
+http.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+khulnasoft-core.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+bytes.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread", "net"] }
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+features = ["rustls-aws-lc-rs", "native-roots", "webpki-roots", "compression", "http2"]
+rustdoc-args = ["--cfg", "docsrs"]

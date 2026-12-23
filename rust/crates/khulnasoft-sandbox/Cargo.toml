@@ -1,0 +1,62 @@
+[package]
+name = "khulnasoft-sandbox"
+description = "Experimental alpha Khulnasoft Sandbox SDK: isolated microVMs for running untrusted code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["khulnasoft", "sdk", "sandbox", "microvm"]
+categories.workspace = true
+
+[features]
+default = ["rustls-aws-lc-rs", "native-roots", "webpki-roots", "compression"]
+
+# TLS and protocol features are forwarded to khulnasoft-core; see its docs and
+# lat.md/portability.md for the trade-offs.
+rustls-aws-lc-rs = ["khulnasoft-core/rustls-aws-lc-rs", "khulnasoft-drives/rustls-aws-lc-rs"]
+rustls-ring = ["khulnasoft-core/rustls-ring", "khulnasoft-drives/rustls-ring"]
+native-roots = ["khulnasoft-core/native-roots", "khulnasoft-drives/native-roots"]
+webpki-roots = ["khulnasoft-core/webpki-roots", "khulnasoft-drives/webpki-roots"]
+compression = ["khulnasoft-core/compression", "khulnasoft-drives/compression"]
+http2 = ["khulnasoft-core/http2", "khulnasoft-drives/http2"]
+hickory-dns = ["khulnasoft-core/hickory-dns", "khulnasoft-drives/hickory-dns"]
+system-proxy = ["khulnasoft-core/system-proxy", "khulnasoft-drives/system-proxy"]
+
+[dependencies]
+# Stdin data is base64 in JSON.
+base64.workspace = true
+bytes.workspace = true
+ciborium.workspace = true
+ciborium-ll.workspace = true
+# The gzip-compressed tar archive file writes send, with the pure-Rust backend.
+flate2.workspace = true
+futures-core.workspace = true
+futures-util.workspace = true
+http.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# The timer between polls while a new sandbox boots (already built by
+# reqwest), the lock that keeps resumes one at a time, and local files for
+# uploads and downloads.
+tokio = { workspace = true, features = ["fs", "io-util", "sync", "time"] }
+tokio-util.workspace = true
+khulnasoft-core.workspace = true
+khulnasoft-drives.workspace = true
+
+[dev-dependencies]
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread", "net", "time", "io-util", "fs"] }
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+features = ["rustls-aws-lc-rs", "native-roots", "webpki-roots", "compression", "http2"]
