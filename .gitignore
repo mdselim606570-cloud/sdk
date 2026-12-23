@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.swp
+*~
+
+# Build output that could appear at the repo root
+dist/
+build/
+*.log
+
+# Scratch space
+scratch/
+tmp/
