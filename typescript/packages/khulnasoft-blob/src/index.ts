@@ -1,6 +1,11 @@
 import type { ClientOptions } from '@khulnasoft/internal-core';
 import { KhulnasoftClient } from '@khulnasoft/internal-core';
 
+import {
+  MultipartUpload,
+  putStream as putStreamImpl,
+} from './multipart.js';
+
 export interface BlobObject {
   url: string;
   pathname: string;
@@ -101,6 +106,28 @@ export class BlobClient {
     return this.http.get<ListBlobsResult>('/v1/blob', { query });
   }
 
+  /** Start a multipart upload session for large objects. */
+  createMultipartUpload(
+    pathname: string,
+    contentType?: string,
+  ): Promise<MultipartUpload> {
+    return MultipartUpload.create(this.http, pathname, contentType);
+  }
+
+  /** Upload a ReadableStream, using multipart above the size threshold. */
+  putStream(
+    pathname: string,
+    stream: ReadableStream<Uint8Array>,
+    options: {
+      contentType?: string;
+      contentLength?: number;
+      thresholdBytes?: number;
+      partSizeBytes?: number;
+    } = {},
+  ): Promise<BlobObject> {
+    return putStreamImpl(this.http, pathname, stream, options);
+  }
+
   /** Iterate all blobs, following cursors. */
   async *iterate(options: ListBlobsOptions = {}): AsyncGenerator<BlobObject> {
     let cursor = options.cursor;
@@ -118,3 +145,14 @@ export class BlobClient {
 export function getBlobService(options?: BlobClientOptions): BlobClient {
   return new BlobClient(options);
 }
+
+export {
+  MULTIPART_PART_SIZE_BYTES,
+  MULTIPART_THRESHOLD_BYTES,
+  MultipartUpload,
+  putStream,
+} from './multipart.js';
+export type {
+  MultipartUploadInit,
+  UploadedPart,
+} from './multipart.js';
