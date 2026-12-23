@@ -88,3 +88,18 @@ export function getWorkflowService(
 ): WorkflowClient {
   return new WorkflowClient(options);
 }
+
+export {
+  CLASS_ID_PREFIX,
+  Registry,
+  currentRegistryInstance,
+  defaultClassId,
+  reduceInstance,
+  registerBuiltins,
+  registerSerializable,
+  registrationHint,
+  reviveInstance,
+  serializable,
+  withRegistry,
+} from './serde.js';
+export type { SerializableOptions, SerializableRegistration } from './serde.js';
