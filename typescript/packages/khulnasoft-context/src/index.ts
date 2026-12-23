@@ -1,4 +1,4 @@
-import { getHeader, getHeaders } from '@khulnasoft/headers';
+import { getHeader, getHeaders, getRequestContext } from '@khulnasoft/headers';
 
 /** Runtime environment variables and metadata. */
 export interface Env {
@@ -35,3 +35,58 @@ export function contextValue(name: string): string | undefined {
 
 /** All request headers as a plain object (re-export for convenience). */
 export { getHeaders };
+
+/**
+ * Keep the current invocation alive until `promise` settles. The response
+ * may be sent first; completion is bounded by the function's max duration.
+ * Outside an invocation context the promise's rejection is swallowed to
+ * preserve no-op semantics.
+ */
+export function waitUntil(promise: Promise<unknown>): void {
+  const callback = getRequestContext()?.waitUntil;
+  if (callback !== undefined) {
+    callback(promise);
+  } else {
+    void promise.catch(() => {});
+  }
+}
+
+/** Return the current invocation deadline, if the runtime provides one. */
+export function getDeadline(): Date | null {
+  const ctx = getRequestContext()?.deadline;
+  if (ctx instanceof Date) return ctx;
+  if (typeof ctx === 'number') return new Date(ctx);
+  const envDeadline = process.env.KHULNASOFT_DEADLINE;
+  if (envDeadline !== undefined) {
+    const parsed = new Date(envDeadline);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+  return null;
+}
+
+interface MetricSender {
+  (name: string, value: number, tags?: Record<string, string>): void;
+}
+
+const METRIC_HOOK = '__khulnasoft_send_metric__';
+
+/**
+ * Report a custom metric for the current invocation. Dispatches to the
+ * runtime's metric hook when present; silently no-ops otherwise.
+ */
+export function metric(
+  name: string,
+  value: number,
+  tags?: Record<string, string>,
+): void {
+  const sender = (globalThis as Record<string, unknown>)[METRIC_HOOK] as
+    | MetricSender
+    | undefined;
+  if (typeof sender !== 'function') return;
+  try {
+    if (tags !== undefined) sender(name, value, tags);
+    else sender(name, value);
+  } catch {
+    // Metrics must never break the host function.
+  }
+}

@@ -15,6 +15,10 @@ export interface RequestHeaders {
     latitude?: string;
     longitude?: string;
   };
+  /** Runtime hook keeping the invocation alive past the response. */
+  waitUntil?: (promise: Promise<unknown>) => void;
+  /** Invocation deadline (epoch ms or Date). */
+  deadline?: number | Date;
 }
 
 const storage = new AsyncLocalStorage<RequestHeaders>();
@@ -69,4 +73,9 @@ export function geolocation(): Geo {
 /** Get client IP from request context. */
 export function ipAddress(): string | undefined {
   return storage.getStore()?.ipAddress;
+}
+
+/** Get the full request context for the current async scope, if any. */
+export function getRequestContext(): RequestHeaders | undefined {
+  return storage.getStore();
 }
