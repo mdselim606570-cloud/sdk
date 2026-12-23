@@ -273,35 +273,98 @@ importers:
         specifier: workspace:*
         version: link:../khulnasoft-workflow
 
-  packages/khulnasoft-blob: {}
+  packages/khulnasoft-blob:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-cache: {}
+  packages/khulnasoft-cache:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-connect: {}
+  packages/khulnasoft-connect:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-context: {}
+  packages/khulnasoft-context:
+    dependencies:
+      '@khulnasoft/headers':
+        specifier: workspace:*
+        version: link:../khulnasoft-headers
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-cron: {}
+  packages/khulnasoft-cron:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-drives: {}
+  packages/khulnasoft-drives:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-headers: {}
+  packages/khulnasoft-headers:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-oidc: {}
+  packages/khulnasoft-oidc:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-passport: {}
+  packages/khulnasoft-passport:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-platform: {}
+  packages/khulnasoft-platform:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-proxy: {}
+  packages/khulnasoft-proxy:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-queue: {}
+  packages/khulnasoft-queue:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-sandbox: {}
+  packages/khulnasoft-sandbox:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-schedules: {}
+  packages/khulnasoft-schedules:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
-  packages/khulnasoft-workflow: {}
+  packages/khulnasoft-workflow:
+    dependencies:
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
 
   packages/native: {}
 
