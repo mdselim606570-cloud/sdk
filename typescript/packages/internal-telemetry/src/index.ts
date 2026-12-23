@@ -1,6 +1,19 @@
-/**
- * `@khulnasoft/internal-telemetry` — TypeScript SDK for KhulnaSoft internal-telemetry.
- *
- * Scaffold placeholder; implementation TBD.
- */
-export const PKG_NAME = '@khulnasoft/internal-telemetry' as const;
+export {
+  TelemetryClient,
+  TELEMETRY_BRIDGE_URL,
+  isTelemetryEnabled,
+} from './client.js';
+export type {
+  TelemetryClientOptions,
+  TelemetryEvent,
+  TrackOptions,
+} from './client.js';
+export { getClient, telemetry, track } from './tracker.js';
+export {
+  decodeJwtPayload,
+  extractCredentials,
+} from './credentials.js';
+export type {
+  CredentialSources,
+  ExtractedCredentials,
+} from './credentials.js';
