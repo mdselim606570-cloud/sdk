@@ -207,7 +207,11 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@22.20.8)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2))
 
-  packages/build-utils: {}
+  packages/build-utils:
+    dependencies:
+      minimatch:
+        specifier: 11.0.13
+        version: 11.0.13
 
   packages/cli: {}
 
@@ -1223,6 +1227,10 @@ packages:
 
   magic-string@1.5.2:
     resolution: {integrity: sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==}
+
+  minimatch@11.0.13:
+    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
+    engines: {node: 20 || >=22}
 
   minimatch@11.0.21:
     resolution: {integrity: sha512-MhIDAXkYLC3dd86HJ0tXjjwa1f0KqNG9God8K4clEF1RoSPN2ewMH9qbglXX2r/ik/S1ihBgFUWYVre2jwTpVg==}
@@ -2282,6 +2290,11 @@ snapshots:
   magic-string@1.5.2:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  minimatch@11.0.13:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.9
+      brace-expansion: 5.1.6
 
   minimatch@11.0.21:
     dependencies:
