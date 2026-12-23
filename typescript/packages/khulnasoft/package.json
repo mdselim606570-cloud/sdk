@@ -1,0 +1,53 @@
+{
+  "name": "@khulnasoft/khulnasoft",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for KhulnaSoft \u2014 umbrella package for all KhulnaSoft TypeScript SDKs",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdselim606570-cloud/sdk.git",
+    "directory": "typescript/packages/khulnasoft"
+  },
+  "keywords": [
+    "khulnasoft",
+    "sdk",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@khulnasoft/blob": "workspace:*",
+    "@khulnasoft/cache": "workspace:*",
+    "@khulnasoft/connect": "workspace:*",
+    "@khulnasoft/context": "workspace:*",
+    "@khulnasoft/cron": "workspace:*",
+    "@khulnasoft/drives": "workspace:*",
+    "@khulnasoft/headers": "workspace:*",
+    "@khulnasoft/oidc": "workspace:*",
+    "@khulnasoft/passport": "workspace:*",
+    "@khulnasoft/platform": "workspace:*",
+    "@khulnasoft/proxy": "workspace:*",
+    "@khulnasoft/queue": "workspace:*",
+    "@khulnasoft/sandbox": "workspace:*",
+    "@khulnasoft/schedules": "workspace:*",
+    "@khulnasoft/workflow": "workspace:*"
+  }
+}
