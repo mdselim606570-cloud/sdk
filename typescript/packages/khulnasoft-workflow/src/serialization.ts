@@ -7,6 +7,12 @@ import {
   maybeCompress,
   ZSTD_PREFIX,
 } from './compression.js';
+import {
+  encryptEnvelope,
+  openEnvelope,
+  openSealedEnvelope,
+  sealEnvelope,
+} from './encryption.js';
 import { RemoteError } from './errors.js';
 import { ERROR_REDUCERS, ERROR_REVIVERS } from './error-serde.js';
 import { reduceInstance, reviveInstance } from './serde.js';
@@ -39,14 +45,27 @@ const decoder = new TextDecoder();
 export interface PayloadEncoderOptions {
   /** Wrap large payloads in gzip/zstd for spec-v5+ runs. */
   compression?: boolean;
+  /** Symmetric run key for `encr` payloads. */
+  encryptionKey?: Uint8Array;
+  /** X25519 public key for `encp` payloads sealed to a run. */
+  recipientPublicKey?: Uint8Array;
 }
 
 /** Encode workflow payload values and errors. */
 export class PayloadEncoder {
   private readonly compression: boolean;
+  private readonly encryptionKey?: Uint8Array;
+  private readonly recipientPublicKey?: Uint8Array;
 
   constructor(options: PayloadEncoderOptions = {}) {
+    if (options.encryptionKey !== undefined && options.recipientPublicKey !== undefined) {
+      throw new Error('A payload encoder cannot both encrypt and seal');
+    }
     this.compression = options.compression ?? false;
+    if (options.encryptionKey !== undefined) this.encryptionKey = options.encryptionKey;
+    if (options.recipientPublicKey !== undefined) {
+      this.recipientPublicKey = options.recipientPublicKey;
+    }
   }
 
   /** Encode a value to a format-prefixed payload (no frame header). */
@@ -74,9 +93,31 @@ export class PayloadEncoder {
   }
 
   private wrap(encoded: Uint8Array): Uint8Array {
-    const compressed = maybeCompress(encoded, this.compression);
-    return compressed;
+    let payload = maybeCompress(encoded, this.compression);
+    if (this.recipientPublicKey !== undefined) {
+      payload = concatBytes([
+        encoder.encode(SEALED_FORMAT),
+        sealEnvelope(this.recipientPublicKey, payload),
+      ]);
+    } else if (this.encryptionKey !== undefined) {
+      payload = concatBytes([
+        encoder.encode(ENCRYPTED_FORMAT),
+        encryptEnvelope(this.encryptionKey, payload),
+      ]);
+    }
+    return payload;
   }
+}
+
+function concatBytes(parts: Uint8Array[]): Uint8Array {
+  const total = parts.reduce((n, p) => n + p.length, 0);
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const part of parts) {
+    out.set(part, offset);
+    offset += part.length;
+  }
+  return out;
 }
 
 function encodeDevalue(value: unknown): Uint8Array {
@@ -113,16 +154,43 @@ export function isEncrypted(data: unknown): boolean {
 
 /**
  * Decode a format-prefixed payload written by either SDK: `devl` devalue,
- * optionally wrapped in `gzip`/`zstd`. `encr`/`encp` payloads require the
- * run's key material, which is not yet supported.
+ * optionally wrapped in `gzip`/`zstd` and `encr`/`encp` encryption.
+ * `key` is the run's 32-byte key material, needed for encrypted payloads.
  */
-export function hydratePayload(data: Uint8Array, what = 'a payload'): unknown {
+export function hydratePayload(
+  data: Uint8Array,
+  what = 'a payload',
+  key?: Uint8Array,
+): unknown {
   if (!(data instanceof Uint8Array)) {
     throw new SerializationError(
       `${what} is not serialized data: ${typeof data}`,
     );
   }
   let [prefix, payload] = decodeFormat(data, what);
+  if ((ENCRYPTED_FORMATS as readonly string[]).includes(prefix)) {
+    if (key === undefined) {
+      throw new SerializationError(
+        prefix === ENCRYPTED_FORMAT
+          ? `${what} is encrypted, and no key was resolved for the run that wrote it`
+          : `${what} is sealed, and no key was resolved for the run it is addressed to`,
+      );
+    }
+    try {
+      payload =
+        prefix === ENCRYPTED_FORMAT
+          ? openEnvelope(key, payload)
+          : openSealedEnvelope(key, payload);
+    } catch (error) {
+      throw new SerializationError(
+        `Cannot decrypt ${what}: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+        { cause: error },
+      );
+    }
+    [prefix, payload] = decodeFormat(payload, what);
+  }
   if (prefix === GZIP_FORMAT || prefix === ZSTD_FORMAT) {
     try {
       payload =
@@ -148,11 +216,6 @@ export function hydratePayload(data: Uint8Array, what = 'a payload'): unknown {
         { cause: error },
       );
     }
-  }
-  if ((ENCRYPTED_FORMATS as readonly string[]).includes(prefix)) {
-    throw new SerializationError(
-      `${what} is encrypted and cannot be read without the run's key material`,
-    );
   }
   throw new SerializationError(
     `${what} has an unknown serialization format: '${prefix}'`,

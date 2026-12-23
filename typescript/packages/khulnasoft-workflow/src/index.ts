@@ -202,3 +202,20 @@ export {
   URL_ALPHABET,
 } from './nanoid.js';
 export { utf16CodeUnitLength } from './utils.js';
+
+export {
+  decodeKey,
+  deriveRunKey,
+  deriveRunKeyPair,
+  deriveRunPublicKey,
+  DecryptionError,
+  encryptEnvelope,
+  hkdfSha256,
+  KEY_LENGTH,
+  NONCE_LENGTH,
+  openEnvelope,
+  openSealedEnvelope,
+  sealEnvelope,
+  TAG_LENGTH,
+} from './encryption.js';
+export type { RunKeyPair } from './encryption.js';
