@@ -27,6 +27,17 @@ in a pnpm workspace.
 `@khulnasoft/internal-core` and `@khulnasoft/internal-telemetry` are private
 workspace packages.
 
+## Tooling packages
+
+| Package | Purpose |
+|---|---|
+| `@typescript/build-utils` | Build utilities |
+| `@typescript/cli` | CLI utilities |
+| `@typescript/edge` | Edge runtime utilities |
+| `@typescript/error-utils` | Error handling utilities |
+| `@typescript/frameworks` | Framework integrations |
+| `@typescript/native` | Native bindings |
+
 ## Development
 
 Requires Node.js 22 (`.nvmrc`; `engines: >=20`) and pnpm (via corepack).

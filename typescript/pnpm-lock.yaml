@@ -207,6 +207,16 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@22.20.8)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2))
 
+  packages/build-utils: {}
+
+  packages/cli: {}
+
+  packages/edge: {}
+
+  packages/error-utils: {}
+
+  packages/frameworks: {}
+
   packages/internal-core: {}
 
   packages/internal-telemetry: {}
@@ -288,6 +298,8 @@ importers:
   packages/khulnasoft-schedules: {}
 
   packages/khulnasoft-workflow: {}
+
+  packages/native: {}
 
 packages:
 
