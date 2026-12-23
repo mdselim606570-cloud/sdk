@@ -203,7 +203,6 @@ where
 mod tests {
     use super::*;
 
-    // @lat: [[tests#khulnasoft-core#Token Debug is redacted]]
     #[test]
     fn debug_is_redacted() {
         let token = Token::from("super-secret");
@@ -211,7 +210,6 @@ mod tests {
         assert_eq!(token.expose(), "super-secret");
     }
 
-    // @lat: [[tests#khulnasoft-core#Token memory is zeroized on drop]]
     #[test]
     fn storage_zeroizes_on_drop() {
         // Compile-time proof that the storage wipes itself on drop: removing

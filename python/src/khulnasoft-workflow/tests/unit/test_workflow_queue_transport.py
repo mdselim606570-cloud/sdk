@@ -137,7 +137,6 @@ def _message(delivery_count: int) -> vqs.Message[Any]:
     )
 
 
-# @lat: [[khulnasoft-workflow#Worlds#Queue handler failures]]
 @pytest.mark.usefixtures("isolated_subscriptions")
 async def test_failed_delivery_requests_a_short_retry() -> None:
     world = khulnasoft_mod.KhulnasoftWorld(token="test-token")
@@ -214,7 +213,6 @@ def _http_ok() -> httpx.Response:
     )
 
 
-# @lat: [[khulnasoft-workflow#Worlds#HTTP request retries]]
 @pytest.mark.parametrize(
     "error_type", [httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout]
 )
@@ -382,7 +380,6 @@ def _bits(value):
     return result
 
 
-# @lat: [[khulnasoft-workflow#Regional routing]]
 def test_region_ids_match_ts_and_remain_monotonic(monkeypatch):
     generate = ulid.monotonic_factory(lambda: 0.5)
     monkeypatch.setattr(khulnasoft_mod._run_id_state, "generate", lambda: generate(1234567890000))

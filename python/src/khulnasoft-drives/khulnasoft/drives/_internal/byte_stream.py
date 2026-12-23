@@ -16,7 +16,6 @@ def _chunk(value: object) -> bytes:
     return value
 
 
-# @lat: [[khulnasoft-drives#Filesystem byte streams]]
 def sync_chunks(source: SyncSource) -> Iterator[bytes]:
     if isinstance(source, (bytes, bytearray, memoryview, str)):
         raise TypeError("byte stream must be a reader or iterable of bytes")

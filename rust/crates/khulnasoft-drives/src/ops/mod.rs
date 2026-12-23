@@ -77,7 +77,6 @@ impl GetOrCreateRequest {
         self
     }
 
-    // @lat: [[drives#Regions]]
     /// Sends the request.
     pub async fn send(self) -> Result<GetOrCreateDrive> {
         check_name(&self.name, "name")?;

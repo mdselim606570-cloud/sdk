@@ -411,7 +411,6 @@ fn status_of(info: &CommandInfo) -> Result<ExitStatus> {
         .ok_or_else(|| Error::unexpected("the command's final record has no exit code"))
 }
 
-// @lat: [[sandbox#Wire Protocol#Commands]]
 /// Starts a command without waiting for it. The request is retried only
 /// when it cannot have reached the API, so the command never starts twice.
 async fn start(

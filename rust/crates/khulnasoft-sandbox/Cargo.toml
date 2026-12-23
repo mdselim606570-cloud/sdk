@@ -14,8 +14,8 @@ categories.workspace = true
 [features]
 default = ["rustls-aws-lc-rs", "native-roots", "webpki-roots", "compression"]
 
-# TLS and protocol features are forwarded to khulnasoft-core; see its docs and
-# lat.md/portability.md for the trade-offs.
+# TLS and protocol features are forwarded to khulnasoft-core; see its docs for
+# the trade-offs.
 rustls-aws-lc-rs = ["khulnasoft-core/rustls-aws-lc-rs", "khulnasoft-drives/rustls-aws-lc-rs"]
 rustls-ring = ["khulnasoft-core/rustls-ring", "khulnasoft-drives/rustls-ring"]
 native-roots = ["khulnasoft-core/native-roots", "khulnasoft-drives/native-roots"]

@@ -255,7 +255,6 @@ mod tests {
         ));
     }
 
-    // @lat: [[tests#khulnasoft-blob#Targets never resolve to a different blob]]
     #[test]
     fn targets_never_resolve_to_a_different_blob() {
         for dotted in [

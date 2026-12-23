@@ -5,7 +5,7 @@
 #   - Go          (version from go/*/go.mod)
 #   - Rust        (rustup; toolchain pinned by rust/rust-toolchain.toml)
 #   - uv          (Astral installer; Python deps are synced by setup.sh)
-#   - Node.js 22  (needed for lat.md via npx)
+#   - Node.js 22  (needed for node-based tests, e.g. rust/scripts/pr-policy.test.js)
 #
 # Usage:
 #   scripts/bootstrap.sh           install anything missing, then run setup.sh

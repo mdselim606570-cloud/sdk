@@ -17,7 +17,6 @@ function failures(title, body = '', ref = 'feature/sdk') {
   return errors;
 }
 
-// @lat: [[pr-policy-tests#PR Policy Tests#Migration Notes]]
 test('breaking PRs need real notes; template comments and None are insufficient', () => {
   const title = 'feat(core)!: change retry configuration';
   assert.equal(failures('fix(blob): fix upload').length, 0);
@@ -29,7 +28,6 @@ test('breaking PRs need real notes; template comments and None are insufficient'
   assert.equal(failures(title, '<!--\n## Breaking changes & migration\nPretend migration\n-->').length, 1);
 });
 
-// @lat: [[pr-policy-tests#PR Policy Tests#Release Acknowledgment]]
 test('release PRs require a checked review item in the correct section', () => {
   const ref = 'release-plz-2026-01-01';
   const title = 'chore: release';

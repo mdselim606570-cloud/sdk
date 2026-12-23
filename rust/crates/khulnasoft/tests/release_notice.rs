@@ -1,5 +1,5 @@
 //! Keeps the experimental-alpha notice in step with the shared workspace
-//! version (lat.md/releases.md#Experimental Notice).
+//! version.
 
 /// Each user-facing page and manifest that must carry the notice while the
 /// workspace version is a prerelease: crates.io READMEs and descriptions, and
@@ -68,7 +68,6 @@ fn shown(path: &str, text: &str) -> String {
     shown.to_lowercase()
 }
 
-// @lat: [[tests#Release notices#Prerelease docs carry the experimental notice]]
 #[test]
 fn prerelease_docs_carry_the_experimental_notice() {
     // Every crate inherits this version from `[workspace.package]`.

@@ -554,7 +554,6 @@ fn status_failure(
     }
 }
 
-// @lat: [[sandbox#Wire Protocol#Retries And Timeouts]]
 /// `429` and `5xx` are retried, mutations included. A `429` waits for a
 /// numeric `Retry-After` up to 20 s; one asking for longer is returned at
 /// once.

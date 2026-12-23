@@ -170,7 +170,6 @@ where
     }
 }
 
-// @lat: [[blob#Authentication]]
 /// The credentials a client uses unless given others, read from the
 /// context on every attempt; see the [module docs](self) for the order.
 #[derive(Clone, Copy, Debug, Default)]

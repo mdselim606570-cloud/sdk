@@ -195,7 +195,6 @@ class ReaderCore(HandleCore):
                 self._response_stream = None
 
 
-# @lat: [[khulnasoft-drives#Filesystem byte streams]]
 class WriterCore(HandleCore):
     """Stage locally and publish one request only on successful close."""
 

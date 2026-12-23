@@ -492,7 +492,6 @@ mod tests {
         Box::pin(stream::iter(chunks.into_iter().map(Ok)))
     }
 
-    // @lat: [[tests#khulnasoft-core#Bodies go out in small frames]]
     #[test]
     fn bodies_go_out_in_small_frames() {
         let chunk = Bytes::from(vec![0u8; 3 * FRAME + 8]);
@@ -502,7 +501,6 @@ mod tests {
         assert!(matches!(poll(&mut body), Poll::Ready(None)));
     }
 
-    // @lat: [[tests#khulnasoft-core#Known lengths hold the last frame until the end]]
     #[test]
     fn known_lengths_hold_the_last_frame_until_the_end() {
         let exact = || Bytes::from(vec![0u8; 1024]);

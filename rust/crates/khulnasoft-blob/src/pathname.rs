@@ -217,7 +217,6 @@ pub(crate) fn download_url(url: &Url) -> String {
 mod tests {
     use super::*;
 
-    // @lat: [[tests#khulnasoft-blob#Pathnames that cannot be read back are rejected]]
     #[test]
     fn validates_pathnames() {
         validate("a/b.txt").unwrap();
@@ -276,7 +275,6 @@ mod tests {
         assert!(blob_url("a/b", "x", Access::Public).is_err());
     }
 
-    // @lat: [[tests#khulnasoft-blob#Pathnames map to URLs literally]]
     #[test]
     fn pathnames_map_to_urls_literally() {
         let url = |p: &str| blob_url("abc", p, Access::Public).unwrap();

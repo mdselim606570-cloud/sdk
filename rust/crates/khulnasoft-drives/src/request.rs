@@ -177,7 +177,6 @@ async fn send_once(request: reqwest::RequestBuilder) -> Result<(StatusCode, Vec<
     })
 }
 
-// @lat: [[drives#Retries]]
 /// `429` and `5xx` are retried, mutations included. A `429` waits for a
 /// numeric `Retry-After` up to 20 s; one asking for longer is returned at
 /// once.

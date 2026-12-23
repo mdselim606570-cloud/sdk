@@ -26,7 +26,6 @@ pub(crate) const DISABLE_VAR: &str = "RUNTIME_CACHE_DISABLE_BUILD_CACHE";
 
 type KeyHash = Arc<dyn Fn(&str) -> String + Send + Sync>;
 
-// @lat: [[runtime-cache#Client]]
 /// A Khulnasoft Runtime Cache client: JSON values by key, with a TTL and tags.
 ///
 /// Cheap to clone (an `Arc` inside) and `Send + Sync`, so one client can be
@@ -156,7 +155,6 @@ impl RuntimeCacheClient {
         ExpireTagsRequest::new(self.clone(), tags.into_iter().map(Into::into).collect())
     }
 
-    // @lat: [[runtime-cache#Keys]]
     /// The path segment of `key`'s entry: the namespace, its separator and
     /// the hashed key.
     pub(crate) fn item_key(&self, key: &str) -> String {
@@ -266,7 +264,6 @@ impl RuntimeCacheClientBuilder {
         self
     }
 
-    // @lat: [[runtime-cache#Configuration]]
     /// Builds the client. Fails as [`Error::Core`](crate::Error::Core) when Runtime Cache is not
     /// available in this environment (its variables are missing or invalid,
     /// or `RUNTIME_CACHE_DISABLE_BUILD_CACHE` is `true`), or the context's
@@ -375,7 +372,6 @@ mod tests {
             .unwrap()
     }
 
-    // @lat: [[tests#khulnasoft-cache#Invalid configuration names the variable]]
     #[test]
     fn invalid_configuration_names_the_variable() {
         for (name, value) in [
@@ -427,7 +423,6 @@ mod tests {
         assert_eq!(client.inner.timeout, Duration::from_secs(1));
     }
 
-    // @lat: [[tests#khulnasoft-cache#Keys hash like the other SDKs]]
     #[test]
     fn keys_hash_like_the_other_sdks() {
         #[derive(serde::Deserialize)]

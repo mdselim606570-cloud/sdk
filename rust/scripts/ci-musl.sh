@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Portability gate (see lat.md/portability.md#Verification In CI):
+# Portability gate:
 #   1. build + test the workspace for linux-musl in rust:<pinned>-alpine
 #   2. assert the test binaries are statically linked
 #   3. run TLS tests inside an empty `scratch` image (no libc, no CA files)

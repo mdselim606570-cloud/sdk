@@ -600,7 +600,6 @@ fn string_map(map: &BTreeMap<String, String>) -> Value {
     )
 }
 
-// @lat: [[sandbox#Wire Protocol#Sandbox Bodies]]
 /// The `networkPolicy` object for `policy`, checked as khulnasoft-py checks it.
 pub(crate) fn to_json(policy: &NetworkPolicy) -> Result<Map<String, Value>> {
     let custom = match policy {
@@ -769,7 +768,6 @@ fn matcher_json(matcher: &Matcher) -> Value {
     object([(key, Value::from(value.as_str()))])
 }
 
-// @lat: [[sandbox#Wire Protocol#Sandbox Bodies]]
 /// Decodes a response's `networkPolicy`, in any of the shapes khulnasoft-py
 /// reads. One this client cannot read is [`NetworkPolicyInfo::Unknown`]
 /// rather than failing the response, so the API can add to it.
@@ -955,7 +953,6 @@ mod tests {
         NetworkRule::respond(response)
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Network policies are checked as khulnasoft-py checks them]]
     #[test]
     fn network_policies_are_checked_as_khulnasoft_py_checks_them() {
         let status = |code| StatusCode::from_u16(code).unwrap();
@@ -1004,7 +1001,6 @@ mod tests {
         }
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Network policies serialize to the wire shape]]
     #[test]
     fn network_policies_serialize_to_the_wire_shape() {
         assert_eq!(
@@ -1126,7 +1122,6 @@ mod tests {
         }
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Network policies read back in every reported shape]]
     #[test]
     fn network_policies_read_back_in_every_reported_shape() {
         use MatchDimension::{Headers, Method, Path, Query};

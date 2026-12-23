@@ -106,7 +106,6 @@ pub fn builder_with_tls(tls_config: &TlsConfig) -> Result<reqwest::ClientBuilder
     configured_builder(tls_config, DEFAULT_TIMEOUT)
 }
 
-// @lat: [[tests#khulnasoft-core#Enforces request timeout on stalled servers]]
 fn configured_builder(tls_config: &TlsConfig, timeout: Duration) -> Result<reqwest::ClientBuilder> {
     // reqwest has no request timeout by default: without this, a server that
     // accepts the connection and then stalls would hang the request forever.
@@ -242,7 +241,6 @@ mod tests {
         assert!(err.is_timeout(), "{err:?}");
     }
 
-    // @lat: [[tests#khulnasoft-core#Per-request timeout overrides pool timeout]]
     #[tokio::test]
     async fn per_request_timeout_overrides_pool_timeout() {
         // Longer: the pool would give up after 100 ms, the request allows 2 s.
@@ -270,7 +268,6 @@ mod tests {
         assert!(started.elapsed() < Duration::from_secs(2));
     }
 
-    // @lat: [[tests#khulnasoft-core#Capped body reads stop at the limit]]
     #[tokio::test]
     async fn capped_body_reads_stop_at_the_limit() {
         let response = |body: &'static str| reqwest::Response::from(http::Response::new(body));

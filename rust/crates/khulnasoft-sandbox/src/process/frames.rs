@@ -268,7 +268,6 @@ mod tests {
             .collect()
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Command stream frames are cut at any byte boundary]]
     #[test]
     fn frames_are_cut_at_any_byte_boundary() {
         let body = stream();
@@ -295,7 +294,6 @@ mod tests {
         assert_eq!(summary(decode_in(&bytes).unwrap()), whole);
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Command stream truncation is told from malformed data]]
     #[test]
     fn truncation_is_told_from_malformed_data() {
         let body = stream();
@@ -346,7 +344,6 @@ mod tests {
         assert!(matches!(err, Error::ResponseTooLarge { .. }), "{err}");
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Command stream output is sized from its headers]]
     #[test]
     fn output_is_sized_from_its_headers() {
         let item = array(&[uint(STDERR), bytes(&[b'e'; 5000])]);
@@ -370,7 +367,6 @@ mod tests {
         assert_eq!(decoder.need, 0, "not output");
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Command stream items of other types and encodings are read]]
     #[test]
     fn other_types_and_encodings_are_read() {
         let error = array(&[

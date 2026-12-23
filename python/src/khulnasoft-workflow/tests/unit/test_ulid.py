@@ -5,7 +5,6 @@ import pytest
 from khulnasoft.workflow._internal.ulid import decode_time, from_int, monotonic_factory, to_int
 
 
-# @lat: [[khulnasoft-workflow#ULID utilities]]
 class TestIntegerConversion:
     """Check the codec's numeric values, bounds, and accepted string representation."""
 

@@ -42,7 +42,6 @@ impl Stdio {
 
 type Source = Pin<Box<dyn Stream<Item = Result<(Pipe, Bytes)>> + Send>>;
 
-// @lat: [[sandbox#Rust Design#Process API#Output readers]]
 /// One stream of a command's output, shared by the readers of its two
 /// pipes. Whichever reader is polled polls the stream, keeps the chunks for
 /// its own pipe and queues the others for the other reader.

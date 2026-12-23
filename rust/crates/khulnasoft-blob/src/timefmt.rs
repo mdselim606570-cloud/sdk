@@ -80,7 +80,6 @@ mod tests {
         );
     }
 
-    // @lat: [[tests#khulnasoft-blob#RFC3339 parsing preserves accepted forms]]
     #[test]
     fn preserves_rfc3339_compatibility() {
         for value in [
@@ -123,7 +122,6 @@ mod tests {
         }
     }
 
-    // @lat: [[tests#khulnasoft-blob#HTTP metadata accepts all date formats]]
     #[test]
     fn parses_http_dates() {
         for value in ["Sunday, 06-Nov-94 08:49:37 GMT", "Sun Nov  6 08:49:37 1994"] {

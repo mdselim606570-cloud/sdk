@@ -13,7 +13,6 @@ use khulnasoft_blob::{
 use serde_json::json;
 use support::{MockServer, Reply, TOKEN, head_response, put_response};
 
-// @lat: [[tests#khulnasoft-blob#Put sends the Blob wire format]]
 #[tokio::test]
 async fn put_sends_wire_format() {
     let server = MockServer::start([Reply::json(200, put_response("docs/a b.txt"))]).await;
@@ -70,7 +69,6 @@ async fn put_validates_before_sending() {
     assert!(server.requests().is_empty());
 }
 
-// @lat: [[tests#khulnasoft-blob#Retries transient failures with one request id]]
 #[tokio::test]
 async fn retries_transient_failures_with_one_request_id() {
     let server = MockServer::start([
@@ -101,7 +99,6 @@ async fn retries_transient_failures_with_one_request_id() {
     }
 }
 
-// @lat: [[tests#khulnasoft-blob#Does not retry client errors]]
 #[tokio::test]
 async fn does_not_retry_client_errors() {
     for (reply, check) in [
@@ -184,7 +181,6 @@ async fn rejects_unexpected_success_bodies() {
     assert!(matches!(err, Error::Decode(_)), "{err:?}");
 }
 
-// @lat: [[tests#khulnasoft-blob#List pages follow the cursor]]
 #[tokio::test]
 async fn list_pages_follow_the_cursor() {
     let item = |name: &str| {
@@ -329,7 +325,6 @@ async fn create_folder_appends_slash() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Get streams private blobs with the token]]
 // Also covers access inference: the private URL alone selects the token.
 #[tokio::test]
 async fn get_streams_private_blobs_with_the_token() {
@@ -421,7 +416,6 @@ async fn get_public_blobs_without_credentials() {
     assert_eq!(server.requests().len(), 3);
 }
 
-// @lat: [[tests#khulnasoft-blob#Operation futures are Send and 'static]]
 #[tokio::test]
 async fn operation_futures_are_send_and_static() {
     let server = MockServer::start([Reply::json(200, put_response("a.txt"))]).await;
@@ -433,7 +427,6 @@ async fn operation_futures_are_send_and_static() {
     assert_eq!(put.pathname, "a.txt");
 }
 
-// @lat: [[tests#khulnasoft-blob#Reads configuration from the environment]]
 #[tokio::test]
 async fn reads_configuration_from_the_environment() {
     let server = MockServer::start([
@@ -501,7 +494,6 @@ async fn reads_configuration_from_the_environment() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Reads configuration from the shared context]]
 #[tokio::test]
 async fn reads_configuration_from_the_shared_context() {
     let server = MockServer::start([
@@ -559,7 +551,6 @@ fn client_with(
     (client, context)
 }
 
-// @lat: [[tests#khulnasoft-blob#OIDC tokens authenticate with BLOB_STORE_ID]]
 #[tokio::test]
 async fn oidc_tokens_authenticate_with_blob_store_id() {
     let server = MockServer::start([
@@ -601,7 +592,6 @@ async fn oidc_tokens_authenticate_with_blob_store_id() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Request contexts bring their OIDC token]]
 #[tokio::test]
 async fn request_contexts_bring_their_oidc_token() {
     let server = MockServer::start([Reply::json(200, put_response("a.txt"))]).await;
@@ -626,7 +616,6 @@ async fn request_contexts_bring_their_oidc_token() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Read-write tokens back up OIDC; explicit tokens win]]
 #[tokio::test]
 async fn read_write_tokens_back_up_oidc_and_explicit_tokens_win() {
     let server = MockServer::start([
@@ -672,7 +661,6 @@ async fn read_write_tokens_back_up_oidc_and_explicit_tokens_win() {
     assert_eq!(server.request(2).header("x-khulnasoft-blob-store-id"), None);
 }
 
-// @lat: [[tests#khulnasoft-blob#Custom credential providers get the client's context]]
 #[tokio::test]
 async fn custom_credential_providers_get_the_clients_context() {
     let server = MockServer::start([
@@ -764,7 +752,6 @@ fn gzip(data: &[u8]) -> Vec<u8> {
     encoder.finish().unwrap()
 }
 
-// @lat: [[tests#khulnasoft-blob#Decodes compressed responses]]
 #[cfg(feature = "compression")]
 #[tokio::test]
 async fn decodes_compressed_responses() {
@@ -818,7 +805,6 @@ async fn no_compression_without_the_feature() {
     assert_eq!(server.request(0).header("accept-encoding"), None);
 }
 
-// @lat: [[tests#khulnasoft-blob#Get infers access from the URL]]
 #[tokio::test]
 async fn get_infers_access_from_the_url() {
     let server = MockServer::start([
@@ -850,7 +836,6 @@ async fn get_infers_access_from_the_url() {
     assert_eq!(auth(2), None);
 }
 
-// @lat: [[tests#khulnasoft-blob#BlobRef targets results, URLs and pathnames]]
 #[tokio::test]
 async fn blob_ref_targets_results_urls_and_pathnames() {
     let url = "https://store123.public.blob.khulnasoft-storage.com/a.txt";
@@ -892,7 +877,6 @@ async fn blob_ref_targets_results_urls_and_pathnames() {
     assert_eq!(server.requests().len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-blob#Builders can be awaited directly]]
 #[tokio::test]
 async fn builders_can_be_awaited_directly() {
     let url = "https://store123.public.blob.khulnasoft-storage.com/a.txt";
@@ -915,7 +899,6 @@ async fn builders_can_be_awaited_directly() {
     assert_send_static(&future);
 }
 
-// @lat: [[tests#khulnasoft-blob#Result types are constructible for test doubles]]
 #[test]
 fn result_types_are_constructible_for_test_doubles() {
     let url = "https://store.public.blob.khulnasoft-storage.com/a.txt";
@@ -992,7 +975,6 @@ fn mpu_part() -> Reply {
     })
 }
 
-// @lat: [[tests#khulnasoft-blob#Multipart uploads split, retry and order parts]]
 #[tokio::test]
 async fn multipart_put_splits_retries_and_orders_parts() {
     let body: Vec<u8> = (0..2 * 8 * MIB + 100).map(|i| (i % 251) as u8).collect();
@@ -1103,7 +1085,6 @@ async fn manual_multipart_upload() {
     assert_eq!(server.requests().len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-blob#Downloads report decoded pathnames]]
 #[tokio::test]
 async fn downloads_report_decoded_pathnames() {
     let server = MockServer::start([Reply::body(200, "text/plain", "hi")]).await;
@@ -1125,7 +1106,6 @@ async fn downloads_report_decoded_pathnames() {
     assert_eq!(fake.pathname(), "a b.txt");
 }
 
-// @lat: [[tests#khulnasoft-blob#Get timeouts cover the metadata lookup]]
 #[tokio::test]
 async fn get_timeouts_cover_the_metadata_lookup() {
     let server = MockServer::start([Reply::Stall]).await;
@@ -1175,7 +1155,6 @@ fn rotating_client(
         .unwrap()
 }
 
-// @lat: [[tests#khulnasoft-blob#Downloads resolve tokens when they are used]]
 #[tokio::test]
 async fn downloads_resolve_tokens_when_they_are_used() {
     let calls = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
@@ -1231,7 +1210,6 @@ async fn public_url_downloads_need_no_credentials() {
     assert_eq!(server.requests().len(), 1, "nothing sent without the token");
 }
 
-// @lat: [[tests#khulnasoft-blob#Unreadable pathnames are rejected before any write]]
 #[tokio::test]
 async fn unreadable_pathnames_are_rejected_before_any_write() {
     let server = MockServer::start([]).await;
@@ -1274,7 +1252,6 @@ async fn unreadable_pathnames_are_rejected_before_any_write() {
     assert!(server.requests().is_empty(), "nothing was sent");
 }
 
-// @lat: [[tests#khulnasoft-blob#Empty bodies upload the same in both modes]]
 #[tokio::test]
 async fn empty_bodies_upload_the_same_in_both_modes() {
     let server = MockServer::start([Reply::json(200, put_response("empty.bin"))]).await;
@@ -1301,7 +1278,6 @@ async fn empty_bodies_upload_the_same_in_both_modes() {
     assert_eq!(server.requests().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-blob#Resumed uploads send the persisted ids and options]]
 #[tokio::test]
 async fn resumed_uploads_send_the_persisted_ids_and_options() {
     let server = MockServer::start([mpu_part(), Reply::json(200, put_response("video.mp4"))]).await;
@@ -1383,7 +1359,6 @@ fn temp_file(name: &str, data: &[u8]) -> (tempfile::TempDir, std::path::PathBuf)
     (dir, path)
 }
 
-// @lat: [[tests#khulnasoft-blob#Files upload in one replayable request by default]]
 #[tokio::test]
 async fn files_upload_in_one_replayable_request_by_default() {
     let data: Vec<u8> = (0..3 * MIB + 5).map(|i| (i % 249) as u8).collect();
@@ -1443,7 +1418,6 @@ async fn files_upload_in_one_replayable_request_by_default() {
     assert!(matches!(err, Error::Body(_)), "{err:?}");
 }
 
-// @lat: [[tests#khulnasoft-blob#Streams upload in one request unless multipart]]
 #[tokio::test]
 async fn streams_upload_in_one_request_unless_multipart() {
     let data: Vec<u8> = (0..2 * 8 * MIB + 9).map(|i| (i % 241) as u8).collect();
@@ -1547,7 +1521,6 @@ async fn stream_errors_abandon_the_upload() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Downloads save to disk atomically]]
 #[tokio::test]
 async fn downloads_save_to_disk_atomically() {
     let server = MockServer::start([
@@ -1597,7 +1570,6 @@ async fn downloads_save_to_disk_atomically() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-// @lat: [[tests#khulnasoft-blob#Saved downloads preserve destination permissions]]
 #[cfg(unix)]
 #[tokio::test]
 async fn saved_downloads_preserve_destination_permissions() {
@@ -1644,7 +1616,6 @@ async fn saved_downloads_preserve_destination_permissions() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Partial downloads stay owner-only]]
 #[cfg(unix)]
 #[tokio::test]
 async fn partial_downloads_stay_owner_only() {
@@ -1698,7 +1669,6 @@ async fn partial_downloads_stay_owner_only() {
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
 }
 
-// @lat: [[tests#khulnasoft-blob#Concurrent saves never corrupt the target]]
 #[tokio::test]
 async fn concurrent_saves_never_corrupt_the_target() {
     let slow = vec![b'a'; 200_000];
@@ -1769,7 +1739,6 @@ async fn concurrent_saves_never_corrupt_the_target() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-// @lat: [[tests#khulnasoft-blob#Upload source failures are not retried]]
 #[tokio::test]
 async fn upload_source_failures_are_not_retried() {
     let server = MockServer::start([
@@ -1795,7 +1764,6 @@ async fn upload_source_failures_are_not_retried() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Cancelled saves leave no temporary file]]
 #[tokio::test]
 async fn cancelled_saves_leave_no_temporary_file() {
     let server = MockServer::start([Reply::Partial {
@@ -1843,7 +1811,6 @@ async fn urls_the_parser_would_rewrite_are_refused() {
     assert!(server.requests().is_empty(), "nothing was sent");
 }
 
-// @lat: [[tests#khulnasoft-blob#Credentials never travel over plain HTTP]]
 #[tokio::test]
 async fn credentials_never_travel_over_plain_http() {
     let server = MockServer::start([]).await;
@@ -1873,7 +1840,6 @@ async fn credentials_never_travel_over_plain_http() {
     assert_eq!(server.requests().len(), 1, "only the head lookup was sent");
 }
 
-// @lat: [[tests#khulnasoft-blob#Mock requests use standard HTTP framing]]
 #[tokio::test]
 async fn mock_requests_use_standard_http_framing() {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -1908,7 +1874,6 @@ fn client_with_timeout(server: &MockServer, timeout: Duration) -> BlobClient {
         .unwrap()
 }
 
-// @lat: [[tests#khulnasoft-blob#Saves accept long destination names]]
 #[tokio::test]
 async fn saves_accept_long_destination_names() {
     let server = MockServer::start([Reply::body(200, "text/plain", "long")]).await;
@@ -1938,7 +1903,6 @@ async fn saves_accept_long_destination_names() {
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
 }
 
-// @lat: [[tests#khulnasoft-blob#API URLs keep their query]]
 #[tokio::test]
 async fn api_urls_keep_their_query() {
     let server = MockServer::start([
@@ -1975,7 +1939,6 @@ async fn api_urls_keep_their_query() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Not modified saves keep the target]]
 #[tokio::test]
 async fn not_modified_saves_keep_the_target() {
     let server = MockServer::start([Reply::Respond {
@@ -2000,7 +1963,6 @@ async fn not_modified_saves_keep_the_target() {
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
 }
 
-// @lat: [[tests#khulnasoft-blob#Files that change size fail without retries]]
 #[tokio::test]
 async fn files_that_change_size_fail_without_retries() {
     // Grown, shrunk, and grown from exactly one read chunk (whose first read
@@ -2034,7 +1996,6 @@ async fn files_that_change_size_fail_without_retries() {
     }
 }
 
-// @lat: [[tests#khulnasoft-blob#Timeouts bound inactivity in streamed transfers]]
 #[tokio::test]
 async fn timeouts_bound_inactivity_in_streamed_transfers() {
     use futures_util::StreamExt as _;
@@ -2097,7 +2058,6 @@ async fn timeouts_bound_inactivity_in_streamed_transfers() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#URL schemes are case-insensitive]]
 #[tokio::test]
 async fn url_schemes_are_case_insensitive() {
     let server = MockServer::start([Reply::body(200, "text/plain", "hi")]).await;
@@ -2118,7 +2078,6 @@ async fn url_schemes_are_case_insensitive() {
     assert_eq!(server.request(0).path(), "/a.txt");
 }
 
-// @lat: [[tests#khulnasoft-blob#Uploads allow time for storing large bodies]]
 #[tokio::test]
 async fn uploads_allow_time_for_storing_large_bodies() {
     // 16 MiB earns 2 s on top of the 500 ms timeout once sent; the server
@@ -2169,7 +2128,6 @@ fn client_without_store_id(server: &MockServer) -> BlobClient {
         .unwrap()
 }
 
-// @lat: [[tests#khulnasoft-blob#Resolved URLs must be blob hosts]]
 #[tokio::test]
 async fn resolved_urls_must_be_blob_hosts() {
     // `.invalid` never resolves: nothing can leave the machine either way.
@@ -2194,7 +2152,6 @@ async fn resolved_urls_must_be_blob_hosts() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Responses end the storage allowance]]
 #[tokio::test]
 async fn responses_end_the_storage_allowance() {
     // A 16 MiB body earns 2 s, but once the response starts, only the
@@ -2238,7 +2195,6 @@ async fn responses_end_the_storage_allowance() {
     }
 }
 
-// @lat: [[tests#khulnasoft-blob#Multipart parts are bounded by inactivity]]
 #[tokio::test]
 async fn multipart_parts_are_bounded_by_inactivity() {
     // One 8 MiB part earns 1 s once sent; the server answers after 1.2 s,
@@ -2262,7 +2218,6 @@ async fn multipart_parts_are_bounded_by_inactivity() {
     assert_eq!(server.requests().len(), 3, "no part was retried");
 }
 
-// @lat: [[tests#khulnasoft-blob#Stalled multipart sources time out]]
 #[tokio::test]
 async fn stalled_multipart_sources_time_out() {
     use futures_util::StreamExt as _;
@@ -2294,7 +2249,6 @@ async fn stalled_multipart_sources_time_out() {
     }
 }
 
-// @lat: [[tests#khulnasoft-blob#Multipart files check the part limit first]]
 #[cfg(unix)] // a sparse file; elsewhere it could allocate 78 GiB
 #[tokio::test]
 async fn multipart_files_check_the_part_limit_first() {
@@ -2336,7 +2290,6 @@ fn progress(events: &std::sync::Mutex<Vec<UploadProgress>>) -> Vec<(u64, Option<
 
 const FRAME: u64 = 64 * 1024;
 
-// @lat: [[tests#khulnasoft-blob#Upload progress follows the body]]
 #[tokio::test]
 async fn upload_progress_follows_the_body() {
     let len = 3 * FRAME + 8;
@@ -2409,7 +2362,6 @@ async fn upload_progress_follows_the_body() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Multipart progress sums its parts]]
 #[tokio::test]
 async fn multipart_progress_sums_its_parts() {
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -2456,7 +2408,6 @@ async fn multipart_progress_sums_its_parts() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Download URLs come from blob URLs]]
 #[tokio::test]
 async fn download_urls_come_from_blob_urls() {
     let url = "https://store123.public.blob.khulnasoft-storage.com/a%20b.txt?v=2";

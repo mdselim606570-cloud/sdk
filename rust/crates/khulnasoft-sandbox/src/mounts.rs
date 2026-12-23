@@ -9,7 +9,6 @@ const MAX_MOUNTS: usize = 4;
 const MAX_PATH_LEN: usize = 256;
 const RESERVED_PATHS: [&str; 2] = ["/run/cell", "/run/khulnasoft/share"];
 
-// @lat: [[sandbox#Wire Protocol#Sandbox Bodies]]
 /// The `mounts` object for `mounts`, which a sandbox in `project_id` and
 /// (when one was asked for) `region` can mount.
 pub(crate) fn serialize(

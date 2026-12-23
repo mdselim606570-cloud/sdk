@@ -1,12 +1,11 @@
 # Contributing
 
-Thanks for helping build the KhulnaSoft Rust SDKs. Design, conventions and test specs live in [`lat.md/`](lat.md/); [`dev-process.md`](lat.md/dev-process.md) lists the checks and coding conventions.
+Thanks for helping build the KhulnaSoft Rust SDKs. The checks CI runs are defined in [`.github/workflows/rust-ci.yml`](../.github/workflows/rust-ci.yml).
 
 ## Setup
 
 - [rustup](https://rustup.rs): the pinned toolchain installs automatically.
 - Docker for the musl/static-binary gate.
-- [lat](https://www.npmjs.com/package/lat.md): `npm i -g lat.md`.
 - Node 20+ for the small workflow-policy tests (`node --test scripts/pr-policy.test.js`).
 
 No system libraries (OpenSSL etc.) are needed, and none may be added.
@@ -14,7 +13,7 @@ No system libraries (OpenSSL etc.) are needed, and none may be added.
 ## Pull requests
 
 1. Branch from `main` (`feature/…`, `fix/…`, `docs/…`, …).
-2. Make focused changes with tests, update `lat.md/`, and run the checks in [`dev-process.md#Commands`](lat.md/dev-process.md#commands).
+2. Make focused changes with tests, and run the checks that CI runs (`.github/workflows/rust-ci.yml`).
 3. Use a [Conventional Commit](https://www.conventionalcommits.org) PR title (`feat(blob): …`, `fix(core): …`). Squash ordinary PRs with that title; working commits need not be conventional.
 4. **Breaking changes need `!` before the colon** (for example `feat(core)!: change retry configuration`) and a migration note under **Breaking changes & migration**: affected API/behavior, old/new usage and required user changes. Say if there is no direct replacement.
 5. Preserve that note in a `BREAKING CHANGE:` footer in the squash commit body so it reaches the generated changelog. Write it as one paragraph and make it the last footer: the changelog keeps only the footer's first paragraph, which drops GitHub's list of squashed commits.
@@ -66,7 +65,7 @@ While frozen, new code on main waits for the next release. Closing promotion cha
 | Recovery requires changed package contents | Fix the code and prepare a reviewed successor with a fresh version for any already-published package. Do not reuse a consumed version. |
 | Uploads succeeded but release metadata is incomplete | Retry and inspect the result; repair missing tags/releases with git/GitHub if necessary. Do not republish existing versions. |
 
-There are no custom dismissal/supersession records to clear. Do not reopen old release PRs to revive promotion; use the current candidate. Workspace publication is not atomic, and we do not claim custom checksum verification or guaranteed metadata-only finalization. See [`lat.md/releases.md`](lat.md/releases.md) for design boundaries.
+There are no custom dismissal/supersession records to clear. Do not reopen old release PRs to revive promotion; use the current candidate. Workspace publication is not atomic, and we do not claim custom checksum verification or guaranteed metadata-only finalization.
 
 ### Repository setup
 

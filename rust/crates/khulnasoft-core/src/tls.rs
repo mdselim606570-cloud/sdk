@@ -104,7 +104,6 @@ mod imp {
     use super::TlsConfig;
     use crate::{Error, Result};
 
-    // @lat: [[portability#TLS]]
     pub(super) fn configure(builder: ClientBuilder, config: &TlsConfig) -> Result<ClientBuilder> {
         Ok(builder.tls_backend_preconfigured(client_config(config)?))
     }
@@ -276,7 +275,6 @@ mod imp {
             assert!(err.to_string().contains("no certificates"), "{err}");
         }
 
-        // @lat: [[tests#khulnasoft-core#Plain reqwest clients need no provider setup]]
         #[cfg(feature = "rustls-aws-lc-rs")]
         #[test]
         fn plain_reqwest_clients_need_no_provider_setup() {

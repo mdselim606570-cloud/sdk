@@ -48,24 +48,6 @@ jobs:
       - name: Typecheck
         run: uv run poe typecheck
 
-  lat-check:
-    name: lat.md check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Check knowledge graph
-        uses: khulnasoft-labs/lat.md@af04d0afaf6c5573df460044ce12eb8936c0b2af # v0.13.14
-        with:
-          # @lat.md/core is versioned separately from the action.
-          version: '0.1.6'
-
   test:
     name: Test (${{ matrix.os.name }})
     runs-on: ${{ matrix.os.runner }}

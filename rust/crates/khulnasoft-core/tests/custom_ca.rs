@@ -129,7 +129,6 @@ fn error_chain(err: &dyn std::error::Error) -> String {
     out
 }
 
-// @lat: [[tests#khulnasoft-core#Negotiates post-quantum key exchange]]
 #[cfg(feature = "rustls-aws-lc-rs")]
 #[tokio::test]
 async fn negotiates_post_quantum_key_exchange() {
@@ -154,7 +153,6 @@ async fn negotiates_post_quantum_key_exchange() {
     assert_eq!(group, "X25519MLKEM768");
 }
 
-// @lat: [[tests#khulnasoft-core#Rejects untrusted private CA]]
 #[tokio::test]
 async fn rejects_untrusted_private_ca() {
     let proxy = start_proxy().await;
@@ -164,7 +162,6 @@ async fn rejects_untrusted_private_ca() {
     assert!(chain.contains("certificate"), "{chain}");
 }
 
-// @lat: [[tests#khulnasoft-core#Trusts extra corporate root]]
 #[tokio::test]
 async fn trusts_extra_corporate_root() {
     let proxy = start_proxy().await;
@@ -181,7 +178,6 @@ async fn trusts_extra_corporate_root() {
 #[cfg(feature = "native-roots")]
 const CHILD_ADDR_ENV: &str = "KHULNASOFT_CORE_TEST_PROXY_ADDR";
 
-// @lat: [[tests#khulnasoft-core#Honours SSL_CERT_FILE]]
 #[cfg(feature = "native-roots")]
 #[tokio::test]
 async fn honours_ssl_cert_file() {

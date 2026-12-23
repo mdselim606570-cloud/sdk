@@ -204,7 +204,6 @@ impl Error {
         }
     }
 
-    // @lat: [[blob#Errors]]
     /// Maps a non-success response onto a variant.
     ///
     /// Mirrors the other Blob SDKs: a missing code means `unknown_error`, and
@@ -230,7 +229,6 @@ impl Error {
         }
     }
 
-    // @lat: [[blob#Retries]]
     /// The retry classifier for Blob API requests: transport failures and the
     /// `unknown_error`, `service_unavailable` and `internal_server_error` codes
     /// are retried; everything else (including `rate_limited`) is not.

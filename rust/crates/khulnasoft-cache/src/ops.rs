@@ -62,7 +62,6 @@ impl<T: DeserializeOwned> GetRequest<T> {
         }
     }
 
-    // @lat: [[runtime-cache#Operations#Get]]
     /// Sends the request. `Ok(None)` is a miss: no entry, or one that is not
     /// fresh.
     pub async fn send(self) -> Result<Option<T>> {
@@ -181,7 +180,6 @@ impl SetRequest {
         self
     }
 
-    // @lat: [[runtime-cache#Operations#Set]]
     /// Sends the request.
     pub async fn send(self) -> Result<()> {
         let key = self.client.item_key(&self.key);
@@ -262,7 +260,6 @@ impl ExpireTagsRequest {
         Self { client, tags }
     }
 
-    // @lat: [[runtime-cache#Operations#Expire tags]]
     /// Sends the request. With no tags, nothing is sent.
     pub async fn send(self) -> Result<()> {
         if self.tags.is_empty() {
@@ -304,7 +301,6 @@ fn check_status(response: &reqwest::Response) -> Result<()> {
 }
 
 impl RuntimeCacheClient {
-    // @lat: [[runtime-cache#Client#Retries]]
     /// Sends a request for `segment` with the platform's headers, then
     /// `headers`, and the client's timeout per attempt, retrying transport
     /// failures, `429` and `5xx` as the client's retry policy allows.

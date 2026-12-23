@@ -164,7 +164,6 @@ where
     }
 }
 
-// @lat: [[architecture#Crates#khulnasoft-core#Project Credentials]]
 /// The credentials a client uses unless given others, read from the
 /// context for every operation; see the [module docs](self) for the order.
 #[derive(Clone, Copy, Debug, Default)]
@@ -264,7 +263,6 @@ mod tests {
         assert_eq!((creds.team_id(), creds.project_id()), ("team_1", "prj_1"));
     }
 
-    // @lat: [[tests#khulnasoft-core#Project Credentials#Default project credentials follow the OIDC token]]
     #[tokio::test]
     async fn default_credentials_follow_the_oidc_token() {
         let oidc = jwt(OIDC);
@@ -314,7 +312,6 @@ mod tests {
         );
     }
 
-    // @lat: [[tests#khulnasoft-core#Project Credentials#Missing project credentials name the fix]]
     #[tokio::test]
     async fn missing_credentials_name_the_fix() {
         for vars in [

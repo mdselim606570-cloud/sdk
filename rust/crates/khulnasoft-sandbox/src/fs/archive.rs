@@ -336,7 +336,6 @@ mod tests {
             .trim_end_matches('\0')
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Archives are ustar with PAX names]]
     #[tokio::test]
     async fn archives_are_ustar_with_pax_names() {
         let long = format!("{}/é.txt", "d".repeat(120));
@@ -404,7 +403,6 @@ mod tests {
         assert!(tar[7 * BLOCK..].iter().all(|&b| b == 0));
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#Archive entries must match their size]]
     #[tokio::test]
     async fn archive_entries_must_match_their_size() {
         for (size, bytes) in [(4, &b"hello"[..]), (6, b"hello")] {
@@ -440,7 +438,6 @@ mod tests {
         assert!(archive.next().await.is_none());
     }
 
-    // @lat: [[tests#khulnasoft-sandbox#A large chunk is compressed a piece at a time]]
     #[test]
     fn a_large_chunk_is_compressed_a_piece_at_a_time() {
         let mut state = 1u32;

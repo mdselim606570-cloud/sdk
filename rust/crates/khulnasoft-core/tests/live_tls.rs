@@ -3,7 +3,6 @@
 #![cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc-rs"))]
 #![allow(clippy::unwrap_used)] // test code: panicking is the point
 
-// @lat: [[tests#khulnasoft-core#Verifies public TLS with default roots]]
 #[tokio::test]
 #[ignore = "requires network"]
 async fn public_tls_handshake_with_default_roots() {

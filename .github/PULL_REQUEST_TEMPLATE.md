@@ -19,6 +19,5 @@ See CONTRIBUTING.md#releases and its repository setup requirements.
 
 - [ ] Tests added/updated; `cargo test --workspace` passes
 - [ ] `cargo fmt` + `cargo clippy -- -D warnings` clean
-- [ ] Public API is Rusty and documented (`lat.md/api-design.md`)
-- [ ] `lat.md/` updated if behaviour/design changed; `lat check` passes
+- [ ] Public API is Rusty and documented
 - [ ] Breaking change? PR title and final squash title contain `!`; migration note above describes affected users and required changes (or no breaking changes)

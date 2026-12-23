@@ -46,7 +46,6 @@ pub(super) enum Attach {
     Unknown,
 }
 
-// @lat: [[sandbox#Rust Design#Process API#Stdin]]
 /// The stdin of one command, shared by its [`ChildStdin`] and its
 /// [`Child`](crate::Child), which closes it once the writer is dropped.
 pub(super) struct Stdin {
@@ -253,7 +252,6 @@ impl Stdin {
         }
     }
 
-    // @lat: [[sandbox#Wire Protocol#Stdin]]
     /// Sends one stdin request, resending it while that is safe: the offset
     /// makes the API skip what an earlier attempt delivered. Transport
     /// errors, `429`, `502` and `503` follow the client's retry policy. A

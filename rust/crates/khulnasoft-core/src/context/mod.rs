@@ -58,7 +58,6 @@ const MISSING: &str = "the `x-khulnasoft-oidc-token` request header, `KHULNASOFT
     (`Context::with_headers`); locally, run `khulnasoft link` and `khulnasoft env pull` (or \
     `khulnasoft login`, with feature `local-refresh`)";
 
-// @lat: [[architecture#Crates#khulnasoft-core#Context]]
 /// Where SDK clients run: the environment, read once, the connection pool
 /// they share, and inside a request that request's headers.
 ///
@@ -172,7 +171,6 @@ impl Context {
             .filter(|value| !value.is_empty())
     }
 
-    // @lat: [[architecture#Crates#khulnasoft-core#Context#OIDC Token Chain]]
     /// Looks up the Khulnasoft OIDC token, first hit wins:
     ///
     /// 1. the request's `x-khulnasoft-oidc-token` header, while unexpired;
@@ -483,7 +481,6 @@ mod tests {
         request.await.unwrap().expose().to_owned()
     }
 
-    // @lat: [[tests#khulnasoft-core#Context#Request tokens stay with their request]]
     #[tokio::test]
     async fn request_tokens_stay_with_their_request() {
         let env_token = expiring_in(3600);
@@ -502,7 +499,6 @@ mod tests {
         assert_eq!(resolve(expired.oidc_token()).await, env_token.expose());
     }
 
-    // @lat: [[tests#khulnasoft-core#Context#The token file beats the environment]]
     #[tokio::test]
     async fn the_token_file_beats_the_environment() {
         let dir = tempfile::tempdir().unwrap();
@@ -560,7 +556,6 @@ mod tests {
         assert!(!debug.contains("secret"), "{debug}");
     }
 
-    // @lat: [[tests#khulnasoft-core#Context#Contexts share one pool]]
     #[test]
     fn contexts_share_one_pool() {
         let ctx = context(&[]);

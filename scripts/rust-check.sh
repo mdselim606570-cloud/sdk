@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the Rust workspace checks that CI runs (rust/lat.md/dev-process.md).
+# Run the Rust workspace checks that CI runs.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 require cargo

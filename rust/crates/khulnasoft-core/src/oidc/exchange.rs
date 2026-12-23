@@ -72,7 +72,6 @@ impl ExchangeRequest {
         self.run()
     }
 
-    // @lat: [[oidc#Token Exchange]]
     async fn run(self) -> Result<Token> {
         let http = &self.context.http_client()?;
         let user_agent = &crate::http::user_agent("oidc", env!("CARGO_PKG_VERSION"));

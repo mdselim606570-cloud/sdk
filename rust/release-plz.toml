@@ -48,7 +48,7 @@ commit_parsers = [
     { message = "^docs", group = "<!-- 3 -->Documentation" },
     { message = ".*", group = "<!-- 9 -->Other" },
 ]
-# One release of one crate (lat.md/releases.md#Changelogs):
+# One release of one crate:
 # - a crate's first release (nothing on crates.io yet, or only the 0.0.0 name
 #   placeholder) is "Initial release";
 #   its pre-release development history is not a change for users.

@@ -19,7 +19,6 @@ pub(crate) enum Pipe {
     Stderr = 1,
 }
 
-// @lat: [[sandbox#Rust Design#Process API#Output readers]]
 /// The output of one command, read from `GET …/cmd/{id}/logs`.
 ///
 /// The endpoint replays the output from its first byte on every connection,

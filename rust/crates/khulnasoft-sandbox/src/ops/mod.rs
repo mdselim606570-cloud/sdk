@@ -169,7 +169,6 @@ impl Config {
         Ok(body)
     }
 
-    // @lat: [[sandbox#Wire Protocol#Credentials]]
     /// The region to send: the request's, else (where the client's default
     /// applies) the client's. [`Region::Current`] is the function's region
     /// or nothing.
@@ -487,7 +486,6 @@ impl GetOrCreateRequest {
     spec_setters!();
     config_setters!();
 
-    // @lat: [[sandbox#Wire Protocol#Errors And Lifecycle]]
     /// Sends the request. A sandbox whose snapshot is gone is deleted and
     /// created again.
     pub async fn send(mut self) -> Result<GetOrCreateSandbox> {
@@ -976,7 +974,6 @@ impl UpdateRequest {
         self
     }
 
-    // @lat: [[sandbox#Wire Protocol#Sandbox Bodies]]
     /// Sends the request; returns the updated sandbox, which the handle
     /// also records.
     pub async fn send(self) -> Result<SandboxInfo> {
@@ -1016,7 +1013,6 @@ impl UpdateRequest {
             }
         }
 
-        // @lat: [[sandbox#Rust Design#Lifecycle]]
         let policy = match body.get("networkPolicy") {
             Some(Value::Object(policy)) => Some(policy.clone()),
             _ => None,
@@ -1163,7 +1159,6 @@ impl SnapshotRequest {
         self
     }
 
-    // @lat: [[sandbox#Rust Design#Snapshots]]
     /// Sends the request; returns the new snapshot once it is recorded.
     /// The session has then stopped, and the handle records that; a
     /// sandbox's next session starts from the snapshot.

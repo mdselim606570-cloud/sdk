@@ -7,7 +7,6 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         - 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951'
-        - 'khulnasoft-labs/lat.md@af04d0afaf6c5573df460044ce12eb8936c0b2af'
     '.github/workflows/python-latest-deps.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951'
@@ -64,13 +63,6 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'khulnasoft-labs/lat.md@af04d0afaf6c5573df460044ce12eb8936c0b2af':
-        ref: 'v0.13.14'
-        commit: 'sha1-af04d0afaf6c5573df460044ce12eb8936c0b2af'
-        owner_id: 108547162
-        repo_id: 1177225364
-        uses:
-            - 'actions/setup-node@v4'
     'zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1':
         ref: 'v0.9.2'
         commit: 'sha1-1b4550e929643b8b26a62303c6bd64814271a4f1'

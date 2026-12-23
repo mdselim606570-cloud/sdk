@@ -117,7 +117,6 @@ mod tests {
     use super::*;
     use crate::context::jwt::tests::expiring_in;
 
-    // @lat: [[tests#khulnasoft-core#Context#Token files are re-read as they rotate]]
     #[tokio::test]
     async fn token_files_are_re_read_as_they_rotate() {
         let dir = tempfile::tempdir().unwrap();
@@ -153,7 +152,6 @@ mod tests {
         assert_eq!(token.expose(), first.expose());
     }
 
-    // @lat: [[tests#khulnasoft-core#Context#Token files near expiry are read at most every 30 s]]
     #[tokio::test]
     async fn token_files_near_expiry_are_read_at_most_every_30_s() {
         let dir = tempfile::tempdir().unwrap();
@@ -176,7 +174,6 @@ mod tests {
         assert_eq!(token.expose(), rotated.expose());
     }
 
-    // @lat: [[tests#khulnasoft-core#Context#Token files are re-read every 5 minutes]]
     #[tokio::test]
     async fn token_files_are_re_read_every_5_minutes() {
         let dir = tempfile::tempdir().unwrap();

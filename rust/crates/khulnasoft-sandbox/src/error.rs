@@ -263,7 +263,6 @@ impl Error {
         }
     }
 
-    // @lat: [[sandbox#Wire Protocol#Errors And Lifecycle]]
     /// `true` if the session the request was for is stopped, stopping or
     /// being snapshotted: a `410`, or one of the codes `sandbox_stopped`,
     /// `sandbox_stopping` and `sandbox_snapshotting`.
@@ -329,7 +328,6 @@ mod tests {
 
     use super::*;
 
-    // @lat: [[tests#khulnasoft-sandbox#An interrupted run reports its cause]]
     #[test]
     fn an_interrupted_run_reports_its_cause() {
         let interrupted = |source| Error::Interrupted {

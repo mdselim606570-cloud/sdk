@@ -226,7 +226,6 @@ mod tests {
         out
     }
 
-    // @lat: [[tests#khulnasoft-blob#Multipart concurrency is bounded without spawning]]
     #[tokio::test]
     async fn drive_bounded_limits_concurrency_and_numbers_parts() {
         let running = Arc::new(AtomicUsize::new(0));
@@ -328,7 +327,6 @@ mod tests {
         assert!(collect(parts(Box::pin(items(vec![])))).await.is_empty());
     }
 
-    // @lat: [[tests#khulnasoft-blob#Large chunks become parts without copying]]
     #[tokio::test]
     async fn large_chunks_become_parts_without_copying() {
         let big = Bytes::from(vec![3u8; 3 * PART_SIZE + 5]);

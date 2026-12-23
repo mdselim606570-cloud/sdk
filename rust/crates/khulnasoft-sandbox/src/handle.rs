@@ -233,7 +233,6 @@ impl Sandbox {
         }
     }
 
-    // @lat: [[sandbox#Wire Protocol#Errors And Lifecycle]]
     /// Runs `op` on the current session; if that session is gone, resumes
     /// the sandbox and runs it once more on the new one. A session already
     /// known to have ended is not tried: the sandbox is resumed first.

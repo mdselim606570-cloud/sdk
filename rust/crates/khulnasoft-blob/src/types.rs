@@ -398,7 +398,6 @@ mod tests {
         );
     }
 
-    // @lat: [[tests#khulnasoft-blob#Metadata responses reject missing required fields]]
     #[test]
     fn metadata_responses_reject_missing_required_fields() {
         let payload = serde_json::json!({

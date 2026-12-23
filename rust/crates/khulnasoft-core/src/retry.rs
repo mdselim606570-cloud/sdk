@@ -193,7 +193,6 @@ pub fn retry_after(headers: &HeaderMap) -> Option<Duration> {
 /// (`bytes()`, `chunk()`, `bytes_stream()`) as a *decode* error wrapping the
 /// transport failure. Those count as transient; decode errors caused by the
 /// data itself (invalid JSON, corrupt compression) do not.
-// @lat: [[tests#khulnasoft-core#Interrupted response bodies are transient]]
 pub fn is_transient(err: &reqwest::Error) -> bool {
     err.is_connect()
         || err.is_timeout()
@@ -319,7 +318,6 @@ mod tests {
         assert_eq!(attempts.len(), 1);
     }
 
-    // @lat: [[tests#khulnasoft-core#Retries with capped exponential backoff]]
     #[tokio::test(start_paused = true)]
     async fn backoff_is_exponential_capped_and_jittered() {
         let policy = RetryPolicy::new(5)
@@ -333,7 +331,6 @@ mod tests {
         }
     }
 
-    // @lat: [[tests#khulnasoft-core#Honours server retry delays]]
     #[tokio::test(start_paused = true)]
     async fn retry_after_overrides_backoff_and_is_capped() {
         let policy = RetryPolicy::new(1);
@@ -378,7 +375,6 @@ mod tests {
         assert_jittered(gaps(&attempts)[0], capped);
     }
 
-    // @lat: [[tests#khulnasoft-core#Retry futures are Send and 'static]]
     #[tokio::test]
     async fn run_future_is_send_and_static() {
         // SDK futures must be `Send + 'static` so they work in axum handlers

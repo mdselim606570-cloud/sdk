@@ -477,7 +477,6 @@ fn header_value(value: &str) -> Result<HeaderValue> {
     })
 }
 
-// @lat: [[blob#Client Configuration]]
 /// Non-secret settings read from the environment, as the other Blob SDKs do.
 #[derive(Debug, Default, PartialEq, Eq)]
 struct EnvConfig {

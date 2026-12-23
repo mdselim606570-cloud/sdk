@@ -25,7 +25,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
 
-# Supply-chain policy (rust/lat.md/standards.md#CI Supply Chain): every action is pinned to a
+# Supply-chain policy: every action is pinned to a
 # full commit SHA with its release as a comment, checkouts never persist the
 # token, and the `zizmor` job audits the workflows on every change.
 
@@ -253,23 +253,6 @@ jobs:
           restore-keys: musl-
       - name: Test on musl, check static linking, run in scratch
         run: ./scripts/ci-musl.sh
-
-  lat:
-    name: lat.md knowledge graph
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: rust
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 22
-          package-manager-cache: false
-      - name: lat check
-        run: npx --yes lat.md@0.13.12 check
 
   zizmor:
     name: workflow security (zizmor)

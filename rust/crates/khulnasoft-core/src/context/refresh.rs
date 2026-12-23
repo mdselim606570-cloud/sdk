@@ -32,7 +32,6 @@ const MAX_MESSAGE: usize = 500;
 const NO_CLI: &str = "the Khulnasoft CLI (`khulnasoft`) is not on PATH: install it (`npm i -g khulnasoft`) and \
     run `khulnasoft login`, or run `khulnasoft env pull` to write KHULNASOFT_OIDC_TOKEN";
 
-// @lat: [[architecture#Crates#khulnasoft-core#Context#Local Refresh]]
 /// Mints OIDC tokens with the Khulnasoft CLI in local development, for the
 /// project linked with `khulnasoft link` (or one named here or per lookup), and
 /// caches them on disk.
@@ -797,7 +796,6 @@ fn write_private(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 mod tests {
     use super::*;
 
-    // @lat: [[tests#khulnasoft-core#Local Refresh#Cached tokens are private from creation]]
     #[tokio::test]
     async fn cached_tokens_are_private_from_creation() {
         let dir = tempfile::tempdir().unwrap();

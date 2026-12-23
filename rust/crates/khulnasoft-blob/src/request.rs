@@ -131,7 +131,6 @@ impl BlobClient {
         decode_json(&headers, &body)
     }
 
-    // @lat: [[blob#Request Headers]]
     /// Sends `call` with retries; returns the headers and body of the first
     /// successful response.
     pub(crate) async fn call(&self, call: ApiCall) -> Result<(HeaderMap, Bytes)> {

@@ -57,7 +57,6 @@ pub fn token(name: &str) -> Result<Option<Token>> {
     }
 }
 
-// @lat: [[architecture#Crates#khulnasoft-core#Environment Snapshot]]
 /// An immutable snapshot of environment variables, plus the home and
 /// working directories, for configuring SDK clients.
 ///

@@ -127,7 +127,6 @@ impl Service {
     }
 }
 
-// @lat: [[tests#khulnasoft-cache#Operations send the cache wire format]]
 #[tokio::test]
 async fn operations_send_the_cache_wire_format() {
     let service = Service::start(|request| match request.method.as_str() {
@@ -195,7 +194,6 @@ async fn operations_send_the_cache_wire_format() {
     assert!(std::str::from_utf8(&set.body).unwrap().contains("<b>&</b>"));
 }
 
-// @lat: [[tests#khulnasoft-cache#Only fresh entries are hits]]
 #[tokio::test]
 async fn only_fresh_entries_are_hits() {
     let cases = [
@@ -219,7 +217,6 @@ async fn only_fresh_entries_are_hits() {
     }
 }
 
-// @lat: [[tests#khulnasoft-cache#Failures are errors, not misses]]
 #[tokio::test]
 async fn failures_are_errors_not_misses() {
     let service = Service::start(|request| match request.path.rsplit('/').next().unwrap() {
@@ -260,7 +257,6 @@ async fn failures_are_errors_not_misses() {
     assert!(matches!(err, Error::Json(_)), "{err}");
 }
 
-// @lat: [[tests#khulnasoft-cache#Retries are opt-in]]
 #[tokio::test]
 async fn retries_are_opt_in() {
     // Every third request succeeds; the others fail with a `503`, or a `400`
@@ -304,7 +300,6 @@ async fn retries_are_opt_in() {
     assert_eq!(service.requests().len(), 11);
 }
 
-// @lat: [[tests#khulnasoft-cache#Requests time out]]
 #[tokio::test]
 async fn requests_time_out() {
     let service = Service::start(|_| Reply {
@@ -332,7 +327,6 @@ async fn requests_time_out() {
     assert!(cache.get::<u32>("key").await.unwrap_err().is_timeout());
 }
 
-// @lat: [[tests#khulnasoft-cache#Invalid input fails before sending]]
 #[tokio::test]
 async fn invalid_input_fails_before_sending() {
     let service = Service::start(|_| ok()).await;
@@ -396,7 +390,6 @@ async fn debug_shows_keys_but_not_values() {
     assert!(!debug.contains("the-value"), "{debug}");
 }
 
-// @lat: [[tests#khulnasoft-cache#Futures are Send and 'static]]
 #[tokio::test]
 async fn futures_are_send_and_static() {
     let service = Service::start(|_| fresh("7")).await;

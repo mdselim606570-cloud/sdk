@@ -749,7 +749,6 @@ def start_world(monkeypatch):
     return instance
 
 
-# @lat: [[khulnasoft-workflow#Configured workflows]]
 def test_configuration_is_immutable_and_does_not_modify_the_workflow():
     default = upload.get_config()
     plain = upload.without_argument_compression()

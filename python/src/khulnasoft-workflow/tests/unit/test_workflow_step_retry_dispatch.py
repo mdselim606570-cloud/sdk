@@ -152,7 +152,6 @@ async def dispatch_workflow() -> int:
     return await dispatch_step()
 
 
-# @lat: [[khulnasoft-workflow#Execution model#Step dispatch recovery]]
 @pytest.mark.parametrize("spec_version", [5, 6])
 @pytest.mark.parametrize(
     "fault", ["none", "creation_response_lost", "queue_send_failed", "creation_conflict"]

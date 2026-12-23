@@ -15,7 +15,7 @@ categories = ["api-bindings", "web-programming"]
 
 # Every dependency is declared once, here, with `default-features = false`.
 # Crates opt into exactly the features they use. Only add entries that a crate
-# actually uses; see lat.md/build-speed.md and lat.md/portability.md.
+# actually uses.
 [workspace.dependencies]
 # --- internal crates -------------------------------------------------------
 khulnasoft-core = { path = "crates/khulnasoft-core", version = "=0.1.0-alpha.2", default-features = false }
@@ -106,14 +106,14 @@ todo = "warn"
 # Panics are bugs in a library: handle errors instead (allowed in tests via clippy.toml).
 unwrap_used = "deny"
 expect_used = "deny"
-# Byte-index slicing panics on non-char boundaries; see lat.md/dev-process.md.
+# Byte-index slicing panics on non-char boundaries.
 string_slice = "deny"
 
 [workspace.lints.rustdoc]
 broken_intra_doc_links = "warn"
 
 # ----------------------------------------------------------------------------
-# Profiles tuned for iteration speed. See lat.md/build-speed.md.
+# Profiles tuned for iteration speed.
 # ----------------------------------------------------------------------------
 [profile.dev]
 # Full debuginfo is the largest cost in dev builds and linking; line tables

@@ -159,7 +159,6 @@ def _partially_applied(error: DriveFsError, count: int | None) -> bool:
     return not isinstance(error, DriveRevisionConflictError) and (count or 0) > 0
 
 
-# @lat: [[khulnasoft-drives#Layering]]
 class FilesystemCore:
     """Filesystem operations and scope state for one sync or async Drive handle."""
 

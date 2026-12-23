@@ -90,7 +90,6 @@ mod tests {
         detect_agent_name_from(|k| map.get(k).cloned())
     }
 
-    // @lat: [[tests#khulnasoft-core#Agent detection never reads credential values]]
     #[test]
     fn credential_values_are_never_read() {
         let value = |name: &str| {

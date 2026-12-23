@@ -19,7 +19,6 @@ from khulnasoft.drives.sync import SyncDriveFilesystem
 FS_URL = f"{DRIVES_URL}/cache/fs"
 
 
-# @lat: [[khulnasoft-drives#Tests]]
 @settings(max_examples=30, deadline=None)
 @given(sync=st.booleans(), chunks=st.lists(st.binary(max_size=30), max_size=20))
 async def test_stream_preserves_all_chunk_sequences(sync: bool, chunks: list[bytes]) -> None:

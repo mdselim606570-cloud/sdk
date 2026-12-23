@@ -89,7 +89,6 @@ async fn client_for(var: &str, test: &str) -> BlobClient {
     blob
 }
 
-// @lat: [[tests#khulnasoft-blob#Public store round trip]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PUBLIC_TOKEN"]
 async fn public_store_round_trip() {
@@ -247,7 +246,6 @@ async fn public_store_round_trip() {
     );
 }
 
-// @lat: [[tests#khulnasoft-blob#Private store requires the token]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PRIVATE_TOKEN"]
 async fn private_store_requires_the_token() {
@@ -286,7 +284,6 @@ async fn private_store_requires_the_token() {
     cleanup(&blob, &prefix).await;
 }
 
-// @lat: [[tests#khulnasoft-blob#OIDC round trip]]
 #[tokio::test]
 #[ignore = "requires network, KHULNASOFT_BLOB_LIVE_OIDC_TOKEN and KHULNASOFT_BLOB_LIVE_OIDC_STORE_ID"]
 async fn oidc_round_trip() {
@@ -342,7 +339,6 @@ async fn oidc_round_trip() {
     assert!(page.blobs.is_empty(), "{page:?}");
 }
 
-// @lat: [[tests#khulnasoft-blob#Invalid token is rejected without retries]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PUBLIC_TOKEN"]
 async fn invalid_token_is_rejected() {
@@ -377,7 +373,6 @@ fn noise(len: usize) -> Vec<u8> {
         .collect()
 }
 
-// @lat: [[tests#khulnasoft-blob#Multipart upload round trip]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PUBLIC_TOKEN"]
 async fn multipart_upload_round_trip() {
@@ -410,7 +405,6 @@ async fn multipart_upload_round_trip() {
     cleanup(&client, &prefix).await;
 }
 
-// @lat: [[tests#khulnasoft-blob#Literal pathnames round trip]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PUBLIC_TOKEN"]
 async fn literal_pathnames_round_trip() {
@@ -464,7 +458,6 @@ impl futures_core::Stream for Chunks {
     }
 }
 
-// @lat: [[tests#khulnasoft-blob#File and stream uploads round trip]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PUBLIC_TOKEN"]
 async fn file_and_stream_uploads_round_trip() {
@@ -522,7 +515,6 @@ async fn file_and_stream_uploads_round_trip() {
     cleanup(&client, &prefix).await;
 }
 
-// @lat: [[tests#khulnasoft-blob#Empty multipart uploads preserve put semantics]]
 #[tokio::test]
 #[ignore = "requires network and KHULNASOFT_BLOB_LIVE_PRIVATE_TOKEN"]
 async fn empty_multipart_uploads_preserve_put_semantics() {
@@ -540,7 +532,6 @@ async fn empty_multipart_uploads_preserve_put_semantics() {
     cleanup(&client, &prefix).await;
 }
 
-// @lat: [[tests#khulnasoft-blob#Sync replaces edits that preserve file size]]
 #[tokio::test]
 #[ignore = "requires network, KHULNASOFT_BLOB_LIVE_PRIVATE_TOKEN and `cargo build --example sync`"]
 async fn sync_replaces_edits_that_preserve_file_size() {

@@ -27,8 +27,6 @@ Start with [`khulnasoft-blob`](crates/khulnasoft-blob/README.md) and its
 
 ## Development
 
-Design notes, decisions and test specifications live in [`lat.md/`](lat.md);
-the checks CI runs are listed in [`lat.md/dev-process.md`](lat.md/dev-process.md).
 See [Contributing](CONTRIBUTING.md) for PR conventions: **breaking changes need
 `!` in the PR title and a migration note**. The [release guide](CONTRIBUTING.md#releases)
 covers automated alpha releases, explicit stable promotion and the repository

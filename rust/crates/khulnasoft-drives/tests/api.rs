@@ -178,7 +178,6 @@ fn client(api: &Api, ctx: &Context) -> DriveClient {
         .unwrap()
 }
 
-// @lat: [[tests#khulnasoft-drives#Get or create sends the Drives wire format]]
 #[tokio::test]
 async fn get_or_create_sends_the_drives_wire_format() {
     let api = Api::start(|_, n| reply(if n == 0 { 201 } else { 200 }, drive_json(json!({})))).await;
@@ -260,7 +259,6 @@ type RegionCase = (
     Option<&'static str>,
 );
 
-// @lat: [[tests#khulnasoft-drives#Regions are sent only when requested]]
 #[tokio::test]
 async fn regions_are_sent_only_when_requested() {
     let api = Api::start(|_, _| reply(200, drive_json(json!({})))).await;
@@ -294,7 +292,6 @@ async fn regions_are_sent_only_when_requested() {
     }
 }
 
-// @lat: [[tests#khulnasoft-drives#Names are one path segment]]
 #[tokio::test]
 async fn names_are_one_path_segment() {
     let api = Api::start(|_, _| reply(200, drive_json(json!({})))).await;
@@ -348,7 +345,6 @@ type ListCase = (
     Vec<(&'static str, &'static str)>,
 );
 
-// @lat: [[tests#khulnasoft-drives#List pages follow the cursor]]
 #[tokio::test]
 async fn list_pages_follow_the_cursor() {
     let cases: [ListCase; 4] = [
@@ -416,7 +412,6 @@ async fn list_pages_follow_the_cursor() {
     assert_eq!(sent, [query(&[SCOPE[0], SCOPE[1], ("cursor", "start")])]);
 }
 
-// @lat: [[tests#khulnasoft-drives#Drive streams flatten pages]]
 #[tokio::test]
 async fn drive_streams_flatten_pages() {
     let api = Api::start(|_, n| match n {
@@ -456,7 +451,6 @@ async fn drive_streams_flatten_pages() {
     );
 }
 
-// @lat: [[tests#khulnasoft-drives#Fork and delete scope by project and name]]
 #[tokio::test]
 async fn fork_and_delete_scope_by_project_and_name() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -511,7 +505,6 @@ async fn fork_and_delete_scope_by_project_and_name() {
     assert!(!request.headers.contains_key("content-type"));
 }
 
-// @lat: [[tests#khulnasoft-drives#API errors keep their status and code]]
 #[tokio::test]
 async fn api_errors_keep_their_status_and_code() {
     for (status, code) in [
@@ -546,7 +539,6 @@ async fn api_errors_keep_their_status_and_code() {
     }
 }
 
-// @lat: [[tests#khulnasoft-drives#Transient failures are retried twice]]
 #[tokio::test]
 async fn transient_failures_are_retried_twice() {
     for status in [500, 503, 429] {
@@ -597,7 +589,6 @@ async fn transient_failures_are_retried_twice() {
     assert!(matches!(err, Error::Http(_)), "{err}");
 }
 
-// @lat: [[tests#khulnasoft-drives#Malformed responses are decode errors]]
 #[tokio::test]
 async fn malformed_responses_are_decode_errors() {
     for body in [
@@ -624,7 +615,6 @@ fn jwt(mut claims: Value) -> String {
     format!("e30.{payload}.sig")
 }
 
-// @lat: [[tests#khulnasoft-drives#Default credentials follow the OIDC token]]
 #[tokio::test]
 async fn default_credentials_follow_the_oidc_token() {
     let api = Api::start(|_, _| reply(200, drive_json(json!({})))).await;
@@ -708,7 +698,6 @@ async fn default_credentials_follow_the_oidc_token() {
     assert_eq!(api.requests().len(), sent);
 }
 
-// @lat: [[tests#khulnasoft-drives#Futures are Send and 'static]]
 #[tokio::test]
 async fn futures_are_send_and_static() {
     let api = Api::start(|_, _| reply(200, drive_json(json!({})))).await;

@@ -108,7 +108,6 @@ fn client(issuer: &Issuer, ctx: &Context) -> OidcClient {
         .unwrap()
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Exchanges the context's token for an audience]]
 #[tokio::test]
 async fn exchanges_the_contexts_token_for_an_audience() {
     let issuer = Issuer::start(|request| {
@@ -156,7 +155,6 @@ async fn exchanges_the_contexts_token_for_an_audience() {
     assert_eq!(issuer.last().1, "/base/~token");
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Contexts exchange without a client]]
 #[tokio::test]
 async fn contexts_exchange_without_a_client() {
     let issuer = Issuer::start(|request| {
@@ -193,7 +191,6 @@ async fn contexts_exchange_without_a_client() {
     assert_eq!(issuer.last().1, "/base/~token");
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Exchange failures keep their status]]
 #[tokio::test]
 async fn exchange_failures_keep_their_status() {
     let ctx = context(&[(OIDC_TOKEN_VAR, "env")]);
@@ -226,7 +223,6 @@ async fn exchange_failures_keep_their_status() {
     assert_eq!(issuer.count(), 3);
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#A given token is exchanged without a lookup]]
 #[tokio::test]
 async fn a_given_token_is_exchanged_without_a_lookup() {
     let issuer = Issuer::start(|request| {
@@ -249,7 +245,6 @@ async fn a_given_token_is_exchanged_without_a_lookup() {
     assert_eq!(issuer.count(), 1);
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Malformed responses are decode errors]]
 #[tokio::test]
 async fn malformed_responses_are_decode_errors() {
     let ctx = context(&[(OIDC_TOKEN_VAR, "env")]);
@@ -273,7 +268,6 @@ async fn malformed_responses_are_decode_errors() {
     assert_eq!(err.status().map(|s| s.as_u16()), Some(400));
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Rate limits wait for Retry-After]]
 #[tokio::test]
 async fn rate_limits_wait_for_retry_after() {
     let ctx = context(&[(OIDC_TOKEN_VAR, "env")]);
@@ -300,7 +294,6 @@ async fn rate_limits_wait_for_retry_after() {
     );
 }
 
-// @lat: [[tests#khulnasoft-core#OIDC Exchange#Exchange requests redact their token]]
 #[test]
 fn exchange_requests_redact_their_token() {
     let ctx = context(&[]);

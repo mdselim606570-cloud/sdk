@@ -149,7 +149,6 @@ async fn token(ctx: &Context) -> String {
     ctx.oidc_token().await.unwrap().expose().to_owned()
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Mints for the linked project and caches it]]
 #[tokio::test]
 async fn mints_for_the_linked_project_and_caches_it() {
     let minted = jwt("prj_1", 3600);
@@ -170,7 +169,6 @@ async fn mints_for_the_linked_project_and_caches_it() {
     assert_eq!(dev.calls().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Explicit projects beat the link]]
 #[tokio::test]
 async fn explicit_projects_beat_the_link() {
     let dev = Dev::new(prints(&jwt("any", 3600)));
@@ -197,7 +195,6 @@ async fn explicit_projects_beat_the_link() {
     assert!(err.is_missing_credentials(), "{err}");
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Untrusted ids never reach the CLI]]
 #[tokio::test]
 async fn untrusted_ids_never_reach_the_cli() {
     let dev = Dev::new(prints(&jwt("any", 3600)));
@@ -214,7 +211,6 @@ async fn untrusted_ids_never_reach_the_cli() {
     assert!(dev.calls().is_empty());
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#The CLI runs with the context's environment]]
 #[tokio::test]
 async fn the_cli_runs_with_the_contexts_environment() {
     let minted = jwt("prj_1", 3600);
@@ -245,7 +241,6 @@ async fn the_cli_runs_with_the_contexts_environment() {
     assert_eq!(token(&ctx).await, minted);
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Planted programs never run]]
 #[tokio::test]
 async fn planted_programs_never_run() {
     use std::os::unix::fs::PermissionsExt;
@@ -299,7 +294,6 @@ async fn planted_programs_never_run() {
     }
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#CLI failures say what to do]]
 #[tokio::test]
 async fn cli_failures_say_what_to_do() {
     // Not logged in: missing credentials, with the fix.
@@ -339,7 +333,6 @@ async fn cli_failures_say_what_to_do() {
     assert!(started.elapsed() < Duration::from_secs(4));
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Failed mints throttle and fall back]]
 #[tokio::test]
 async fn failed_mints_throttle_and_fall_back() {
     // Without a cached token to fall back on, a failure still throttles.
@@ -362,7 +355,6 @@ async fn failed_mints_throttle_and_fall_back() {
     assert_eq!(dev.calls().len(), 1, "throttled");
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#A refused target throttles only itself]]
 #[tokio::test]
 async fn a_refused_target_throttles_only_itself() {
     let dev = Dev::new(format!(
@@ -405,7 +397,6 @@ async fn a_refused_target_throttles_only_itself() {
     assert_eq!(dev.calls().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Team overrides never share tokens]]
 #[tokio::test]
 async fn team_overrides_never_share_tokens() {
     let dev = Dev::new(format!(
@@ -433,7 +424,6 @@ async fn team_overrides_never_share_tokens() {
     assert_eq!(dev.calls().len(), 3);
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Concurrent lookups share one mint]]
 #[tokio::test]
 async fn concurrent_lookups_share_one_mint() {
     let dev = Dev::new(format!("sleep 0.2; {}", prints(&jwt("prj_1", 3600))));
@@ -449,7 +439,6 @@ async fn concurrent_lookups_share_one_mint() {
     assert!(tokens.windows(2).all(|pair| pair[0] == pair[1]));
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Deployments never run the CLI]]
 #[tokio::test]
 async fn deployments_never_run_the_cli() {
     let dev = Dev::new(prints(&jwt("prj_1", 3600)));
@@ -458,7 +447,6 @@ async fn deployments_never_run_the_cli() {
     assert!(dev.calls().is_empty());
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Opting out never runs the CLI]]
 #[tokio::test]
 async fn opting_out_never_runs_the_cli() {
     let dev = Dev::new(prints(&jwt("prj_1", 3600)));
@@ -483,7 +471,6 @@ async fn cached_tokens_are_reused_before_minting() {
     assert!(dev.calls().is_empty());
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Expiring environment tokens yield to a local refresh]]
 #[tokio::test]
 async fn expiring_environment_tokens_yield_to_a_local_refresh() {
     let minted = jwt("prj_1", 3600);
@@ -500,7 +487,6 @@ async fn expiring_environment_tokens_yield_to_a_local_refresh() {
     assert_eq!(dev.calls().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-core#Local Refresh#Tokens due for replacement outlast a failed mint]]
 #[tokio::test]
 async fn tokens_due_for_replacement_outlast_a_failed_mint() {
     // An explicit target has only the copy in memory: with 10 minutes left

@@ -5,7 +5,6 @@ use crate::{Context, Result};
 
 use super::exchange::ExchangeRequest;
 
-// @lat: [[oidc#OIDC Client]]
 /// Exchanges OIDC tokens at Khulnasoft's OIDC issuer.
 ///
 /// Cheap to clone. Build one from the app's [`Context`] and derive a

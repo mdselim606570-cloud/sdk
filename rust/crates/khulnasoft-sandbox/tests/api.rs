@@ -283,7 +283,6 @@ fn is_invalid(err: &Error) -> bool {
     matches!(err, Error::InvalidInput(_))
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Get decodes the sandbox, its session and routes]]
 #[tokio::test]
 async fn get_decodes_the_sandbox_its_session_and_routes() {
     let api = Api::start(|request, _| match request.path.as_str() {
@@ -361,7 +360,6 @@ async fn get_decodes_the_sandbox_its_session_and_routes() {
     assert_eq!(err.api_error().unwrap().message, "nope");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Create sends the sandbox wire format]]
 #[tokio::test]
 async fn create_sends_the_sandbox_wire_format() {
     let api = Api::start(|_, n| match n {
@@ -476,7 +474,6 @@ async fn create_sends_the_sandbox_wire_format() {
     assert!(debug.contains("TOKEN") && !debug.contains("hunter2") && !debug.contains("secret"));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Creation fails unless the sandbox runs]]
 #[tokio::test]
 async fn creation_fails_unless_the_sandbox_runs() {
     let api = Api::start(|_, n| match n {
@@ -501,7 +498,6 @@ async fn creation_fails_unless_the_sandbox_runs() {
     assert_eq!(api.requests().len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Get or create recreates a sandbox with a lost snapshot]]
 #[tokio::test]
 async fn get_or_create_recreates_a_sandbox_with_a_lost_snapshot() {
     // Found: returned as is, resumed by default.
@@ -585,7 +581,6 @@ async fn get_or_create_recreates_a_sandbox_with_a_lost_snapshot() {
     assert_eq!(api.requests().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Forks never inherit mounts]]
 #[tokio::test]
 async fn forks_never_inherit_mounts() {
     let api = Api::start(|_, _| reply(200, sandbox_json("sbx_2", "running"))).await;
@@ -631,7 +626,6 @@ fn drive(name: &str, project: &str, region: &str) -> Drive {
     )
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Mounts are checked before sending]]
 #[tokio::test]
 async fn mounts_are_checked_before_sending() {
     let api = Api::start(|_, _| reply(200, sandbox_json("sbx_1", "running"))).await;
@@ -687,7 +681,6 @@ async fn mounts_are_checked_before_sending() {
     assert_eq!(api.last().body, json!({ "projectId": "prj_123" }));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Regions are sent only when requested]]
 #[tokio::test]
 async fn regions_are_sent_only_when_requested() {
     let api = Api::start(|_, _| reply(200, sandbox_json("sbx_1", "running"))).await;
@@ -730,7 +723,6 @@ fn sandboxes_page(names: &[&str], next: Option<&str>) -> Value {
     json!({ "sandboxes": sandboxes, "pagination": { "count": names.len(), "next": next } })
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Listings follow the cursor]]
 #[tokio::test]
 async fn listings_follow_the_cursor() {
     let api = Api::start(|request, _| {
@@ -811,7 +803,6 @@ async fn listings_follow_the_cursor() {
     assert_eq!(api.requests().len(), before);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Sessions are listed and fetched by id]]
 #[tokio::test]
 async fn sessions_are_listed_and_fetched_by_id() {
     let api = Api::start(|request, _| {
@@ -894,7 +885,6 @@ fn session_reply(id: &str, status: &str) -> Reply {
     reply(200, json!({ "session": session_json(id, status) }))
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A stopped sandbox is resumed once]]
 #[tokio::test]
 async fn a_stopped_sandbox_is_resumed_once() {
     let api = Api::start(|request, n| match (request.method.as_str(), n) {
@@ -992,7 +982,6 @@ async fn a_stopped_sandbox_is_resumed_once() {
     assert_eq!(api.requests().len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Concurrent callers share one resume]]
 #[tokio::test(flavor = "multi_thread")]
 async fn concurrent_callers_share_one_resume() {
     let refused = Arc::new(AtomicUsize::new(0));
@@ -1057,7 +1046,6 @@ async fn concurrent_callers_share_one_resume() {
     assert_eq!(api.requests().len(), 3);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#An abandoned resume is not handed on]]
 #[tokio::test(flavor = "multi_thread")]
 async fn an_abandoned_resume_is_not_handed_on() {
     let resumes = Arc::new(AtomicUsize::new(0));
@@ -1087,7 +1075,6 @@ async fn an_abandoned_resume_is_not_handed_on() {
     assert_eq!(sandbox.info().current_session_id, "sbx_3");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Stop keeps what the response leaves out]]
 #[tokio::test]
 async fn stop_keeps_what_the_response_leaves_out() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -1144,7 +1131,6 @@ async fn stop_keeps_what_the_response_leaves_out() {
     assert!(matches!(err, Error::UnexpectedResponse(_)), "{err}");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Update extends a running session first]]
 #[tokio::test]
 async fn update_extends_a_running_session_first() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -1280,7 +1266,6 @@ async fn update_extends_a_running_session_first() {
     assert_eq!(api.requests().len(), 2);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Delete keeps orphan snapshots unless asked]]
 #[tokio::test]
 async fn delete_keeps_orphan_snapshots_unless_asked() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -1343,7 +1328,6 @@ fn snapshot_reply(id: &str, session: &str) -> Reply {
     )
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Snapshots stop the session and are recorded]]
 #[tokio::test]
 async fn snapshots_stop_the_session_and_are_recorded() {
     let api = Api::start(|request, n| match (request.method.as_str(), n) {
@@ -1443,7 +1427,6 @@ fn snapshots_page(ids: &[&str], next: Option<&str>) -> Value {
     json!({ "snapshots": snapshots, "pagination": { "count": ids.len(), "next": next } })
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Snapshots are listed, fetched and deleted]]
 #[tokio::test]
 async fn snapshots_are_listed_fetched_and_deleted() {
     let api = Api::start(|request, _| {
@@ -1543,7 +1526,6 @@ async fn snapshots_are_listed_fetched_and_deleted() {
     ));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Snapshots and deletes are not resent]]
 #[tokio::test]
 async fn snapshots_and_deletes_are_not_resent() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -1563,7 +1545,6 @@ async fn snapshots_and_deletes_are_not_resent() {
     assert_eq!(methods, ["GET", "POST", "DELETE"]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Snapshot settings are sent and read back]]
 #[tokio::test]
 async fn snapshot_settings_are_sent_and_read_back() {
     let api = Api::start(|request, _| {
@@ -1656,7 +1637,6 @@ async fn snapshot_settings_are_sent_and_read_back() {
     );
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Session-gone errors are told from other failures]]
 #[tokio::test]
 async fn session_gone_errors_are_told_from_other_failures() {
     let cases = [
@@ -1682,7 +1662,6 @@ async fn session_gone_errors_are_told_from_other_failures() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Transient sandbox failures are retried twice]]
 #[tokio::test]
 async fn transient_sandbox_failures_are_retried_twice() {
     for status in [500, 503, 429] {
@@ -1718,7 +1697,6 @@ async fn transient_sandbox_failures_are_retried_twice() {
     assert_eq!(api.requests().len(), 1);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Sandbox futures are Send and 'static]]
 #[tokio::test]
 async fn sandbox_futures_are_send_and_static() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -1877,7 +1855,6 @@ fn post(path: &str) -> (String, String) {
     ("POST".to_owned(), path.to_owned())
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Output collects exact bytes over one streamed request]]
 #[tokio::test]
 async fn output_collects_exact_bytes_over_one_streamed_request() {
     let (api, sandbox) = sandbox_api(|_, _| {
@@ -1964,7 +1941,6 @@ async fn output_collects_exact_bytes_over_one_streamed_request() {
     assert_eq!(api.requests().len(), 2);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Run streams must be in order]]
 #[tokio::test]
 async fn run_streams_must_be_in_order() {
     let unknown = cbor::array(&[cbor::uint(9), cbor::uint(0)]);
@@ -1990,7 +1966,6 @@ async fn run_streams_must_be_in_order() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A run ends at its final record]]
 #[tokio::test]
 async fn a_run_ends_at_its_final_record() {
     let done = [record(None), stdout(b"out"), record(Some(0))];
@@ -2016,7 +1991,6 @@ async fn a_run_ends_at_its_final_record() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A started command is never posted again]]
 #[tokio::test]
 async fn a_started_command_is_never_posted_again() {
     // Broken after the command started: the rest of the output comes from
@@ -2139,7 +2113,6 @@ async fn a_started_command_is_never_posted_again() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Commands resume a stopped sandbox before they start]]
 #[tokio::test]
 async fn commands_resume_a_stopped_sandbox_before_they_start() {
     let (api, sandbox) =
@@ -2188,7 +2161,6 @@ async fn commands_resume_a_stopped_sandbox_before_they_start() {
     assert_eq!(api.requests().len(), 8);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Spawn starts a command at most once]]
 #[tokio::test]
 async fn spawn_starts_a_command_at_most_once() {
     let (api, sandbox) = sandbox_api(|_, _| command_reply(None)).await;
@@ -2260,7 +2232,6 @@ async fn spawn_starts_a_command_at_most_once() {
     assert_eq!(api.requests().len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A child waits, signals and keeps its exit code]]
 #[tokio::test]
 async fn a_child_waits_signals_and_keeps_its_exit_code() {
     let (api, sandbox) = sandbox_api(|request, _| {
@@ -2347,7 +2318,6 @@ async fn a_child_waits_signals_and_keeps_its_exit_code() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A stale response never clears an exit code]]
 #[tokio::test]
 async fn a_stale_response_never_clears_an_exit_code() {
     let (api, sandbox) = sandbox_api(|request, _| {
@@ -2371,7 +2341,6 @@ async fn a_stale_response_never_clears_an_exit_code() {
     assert_eq!(child.info().exit_code, Some(143));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Waiting retries broken reads]]
 #[tokio::test]
 async fn waiting_retries_broken_reads() {
     let timeout = || reply(504, error_json("timeout"));
@@ -2418,7 +2387,6 @@ async fn waiting_retries_broken_reads() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Waits and logs outlast silence cuts]]
 #[tokio::test]
 async fn waits_and_logs_outlast_silence_cuts() {
     // The first wait and logs request are each held open past the silence
@@ -2481,7 +2449,6 @@ async fn waits_and_logs_outlast_silence_cuts() {
     );
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Commands are listed and reattached]]
 #[tokio::test]
 async fn commands_are_listed_and_reattached() {
     let (api, sandbox) = sandbox_api(|request, _| match request.path.as_str() {
@@ -2579,7 +2546,6 @@ async fn read_all(mut reader: impl AsyncRead + Unpin) -> std::io::Result<Vec<u8>
     reader.read_to_end(&mut data).await.map(|_| data)
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Output readers split one logs stream]]
 #[tokio::test]
 async fn output_readers_split_one_logs_stream() {
     let (api, sandbox) = logs_api(vec![stream(&[
@@ -2630,7 +2596,6 @@ async fn output_readers_split_one_logs_stream() {
     );
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A null or dropped output stream is discarded]]
 #[tokio::test]
 async fn a_null_or_dropped_output_stream_is_discarded() {
     let logs = || stream(&[stdout(b"out"), stderr(b"warn"), stdout(b"put")]);
@@ -2659,7 +2624,6 @@ async fn a_null_or_dropped_output_stream_is_discarded() {
     assert_eq!(read_all(out).await.unwrap(), b"put");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Logs reconnect by byte offsets]]
 #[tokio::test]
 async fn logs_reconnect_by_byte_offsets() {
     let half_item = stdout(b"lost");
@@ -2696,7 +2660,6 @@ async fn logs_reconnect_by_byte_offsets() {
     assert_eq!(sent(&api).len(), 4);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A failed logs stream fails both readers]]
 #[tokio::test]
 async fn a_failed_logs_stream_fails_both_readers() {
     // Two reconnects without new output, then the failure is final.
@@ -2751,7 +2714,6 @@ async fn a_failed_logs_stream_fails_both_readers() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#An idle reader does not strand the other]]
 #[tokio::test]
 async fn an_idle_reader_does_not_strand_the_other() {
     let release = Arc::new(tokio::sync::Notify::new());
@@ -2783,7 +2745,6 @@ async fn an_idle_reader_does_not_strand_the_other() {
     assert_eq!(sent(&api), [post(CMD), get(LOGS)]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Wait with output drains both streams]]
 #[tokio::test]
 async fn wait_with_output_drains_both_streams() {
     let logs = || stream(&[stdout(b"out"), stderr(b"warn"), stdout(b"put")]);
@@ -2818,7 +2779,6 @@ async fn wait_with_output_drains_both_streams() {
     assert_eq!(read_all(out).await.unwrap(), b"output");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Command futures are Send and 'static]]
 #[tokio::test]
 async fn command_futures_are_send_and_static() {
     let (_api, sandbox) =
@@ -2953,7 +2913,6 @@ fn stdin_error(err: std::io::Error) -> Error {
     *err.into_inner().unwrap().downcast::<Error>().unwrap()
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Stdin writes carry the confirmed offset]]
 #[tokio::test]
 async fn stdin_writes_carry_the_confirmed_offset() {
     let (api, sandbox) = stdin_api(|body, n| match n {
@@ -3003,7 +2962,6 @@ fn timeout_json(written: u64) -> Value {
     json!({ "error": { "code": "timeout", "message": "slow", "bytesWritten": written } })
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Stdin resends a write while that is safe]]
 #[tokio::test]
 async fn stdin_resends_a_write_while_that_is_safe() {
     let (api, sandbox) = stdin_api(|body, n| match n {
@@ -3073,7 +3031,6 @@ async fn stdin_resends_a_write_while_that_is_safe() {
     assert_eq!(stdin_bodies(&api).len(), 5);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A command that stops reading breaks the pipe]]
 #[tokio::test]
 async fn a_command_that_stops_reading_breaks_the_pipe() {
     let (api, sandbox) = stdin_api(|body, n| match n {
@@ -3138,7 +3095,6 @@ async fn a_command_that_stops_reading_breaks_the_pipe() {
     assert_eq!(stdin_bodies(&api), [json!({}), write.clone(), write]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Waiting closes stdin left open]]
 #[tokio::test]
 async fn waiting_closes_stdin_left_open() {
     let (api, sandbox) = stdin_api(confirm).await;
@@ -3205,7 +3161,6 @@ async fn waiting_closes_stdin_left_open() {
     assert_eq!(since(before), [post(STDIN), get(CMD_1)]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Stdin of a command found by id may not exist]]
 #[tokio::test]
 async fn stdin_of_a_command_found_by_id_may_not_exist() {
     let (api, sandbox) =
@@ -3223,7 +3178,6 @@ async fn stdin_of_a_command_found_by_id_may_not_exist() {
     assert_eq!(stdin_bodies(&api), [json!({}), json!({})]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A cancelled write still completes]]
 #[tokio::test]
 async fn a_cancelled_write_still_completes() {
     let (api, sandbox) = stdin_api(|body, n| match n {
@@ -3353,7 +3307,6 @@ async fn fs_api(
     sandbox_api(files).await
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Files are read as raw bytes]]
 #[tokio::test]
 async fn files_are_read_as_raw_bytes() {
     let data: Vec<u8> = (0..=255).cycle().take(200_000).collect();
@@ -3383,7 +3336,6 @@ async fn files_are_read_as_raw_bytes() {
     assert!(matches!(err, Error::InvalidUtf8(_)), "{err:?}");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Missing files are not found]]
 #[tokio::test]
 async fn missing_files_are_not_found() {
     let (_api, sandbox) = fs_api(|request, _| match request.path.as_str() {
@@ -3399,7 +3351,6 @@ async fn missing_files_are_not_found() {
     assert!(!err.is_not_found(), "{err:?}");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Directories are made with one request]]
 #[tokio::test]
 async fn directories_are_made_with_one_request() {
     let (api, sandbox) = fs_api(|_, _| reply(200, json!({}))).await;
@@ -3420,7 +3371,6 @@ async fn directories_are_made_with_one_request() {
     assert_eq!(sent(&api), [post(FS_MKDIR), post(FS_MKDIR)]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A failed create_dir is not retried]]
 #[tokio::test]
 async fn a_failed_create_dir_is_not_retried() {
     let (api, sandbox) = fs_api(|_, _| reply(503, error_json("unavailable"))).await;
@@ -3431,7 +3381,6 @@ async fn a_failed_create_dir_is_not_retried() {
     assert_eq!(sent(&api), vec![post(FS_MKDIR); 4]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Writes send one gzip tar archive]]
 #[tokio::test]
 async fn writes_send_one_gzip_tar_archive() {
     let (api, sandbox) = fs_api(|_, _| reply(200, json!({}))).await;
@@ -3514,7 +3463,6 @@ async fn writes_send_one_gzip_tar_archive() {
     assert_eq!(api.last().body, mkdir);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A reader is written with its declared size]]
 #[tokio::test]
 async fn a_reader_is_written_with_its_declared_size() {
     let (api, sandbox) = fs_api(|_, _| reply(200, json!({}))).await;
@@ -3547,7 +3495,6 @@ async fn a_reader_is_written_with_its_declared_size() {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A failed write returns the API error]]
 #[tokio::test]
 async fn a_failed_write_returns_the_api_error() {
     let (_api, sandbox) = fs_api(|_, _| reply(403, error_json("forbidden"))).await;
@@ -3558,7 +3505,6 @@ async fn a_failed_write_returns_the_api_error() {
     assert_eq!(err.code(), Some("forbidden"));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Uploads and downloads stream local files]]
 #[tokio::test]
 async fn uploads_and_downloads_stream_local_files() {
     let data: Vec<u8> = (0..=255).cycle().take(150_000).collect();
@@ -3608,7 +3554,6 @@ async fn uploads_and_downloads_stream_local_files() {
     assert!(matches!(err, Error::Io(_)), "{err:?}");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#File calls resume a stopped sandbox]]
 #[tokio::test]
 async fn file_calls_resume_a_stopped_sandbox() {
     let api = Api::start(|request, n| match (n, request.path.as_str()) {
@@ -3638,7 +3583,6 @@ async fn file_calls_resume_a_stopped_sandbox() {
     assert_eq!(written[0].2, b"b");
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Stalled transfers time out]]
 #[tokio::test]
 async fn stalled_transfers_time_out() {
     let api = Api::start(move |request, n| match n {
@@ -3666,7 +3610,6 @@ async fn stalled_transfers_time_out() {
     assert!(started.elapsed() < Duration::from_secs(3));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#File futures are Send and static]]
 #[tokio::test]
 async fn file_futures_are_send_and_static() {
     let (_api, sandbox) = fs_api(|request, _| match request.path.as_str() {
@@ -3748,7 +3691,6 @@ fn custom_info(info: Option<NetworkPolicyInfo>) -> CustomNetworkPolicyInfo {
     }
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Network policies are sent and read back]]
 #[tokio::test]
 async fn network_policies_are_sent_and_read_back() {
     let api = Api::start(|_, _| {
@@ -3915,7 +3857,6 @@ fn sent_after_get(api: &Api) -> Vec<String> {
         .collect()
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Update applies a network policy to the live session first]]
 #[tokio::test]
 async fn update_applies_a_network_policy_to_the_live_session_first() {
     let api = update_api(Some("running"), 200).await;
@@ -4067,7 +4008,6 @@ async fn recheck_api(
     .await
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Update applies a network policy to a session the save missed]]
 #[tokio::test]
 async fn update_applies_a_network_policy_to_a_session_the_save_missed() {
     // The handle thought the session had stopped, but it is running.
@@ -4146,7 +4086,6 @@ async fn update_applies_a_network_policy_to_a_session_the_save_missed() {
     assert_eq!(sandbox.info().status, Some(Status::Running));
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A session's network policy changes only that session]]
 #[tokio::test]
 async fn a_sessions_network_policy_changes_only_that_session() {
     let api = Api::start(|request, _| match request.method.as_str() {
@@ -4225,7 +4164,6 @@ fn python_args(api: &Api) -> Vec<String> {
     args[4..].to_vec()
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Command-backed file calls run one command each]]
 #[tokio::test]
 async fn command_backed_file_calls_run_one_command_each() {
     let (api, sandbox) = sandbox_api(|request, _| {
@@ -4354,7 +4292,6 @@ async fn command_backed_file_calls_run_one_command_each() {
     tokio::spawn(chmod).await.unwrap().unwrap();
 }
 
-// @lat: [[tests#khulnasoft-sandbox#File failures are told apart as std reports them]]
 #[tokio::test]
 async fn file_failures_are_told_apart_as_std_reports_them() {
     let (_api, sandbox) = sandbox_api(|request, _| match request.path.as_str() {
@@ -4449,7 +4386,6 @@ async fn file_failures_are_told_apart_as_std_reports_them() {
     assert_eq!(other.io_error_kind(), None);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Command-backed file calls resolve cwd per attempt]]
 #[tokio::test]
 async fn command_backed_file_calls_resolve_cwd_per_attempt() {
     let api = Api::start(|request, n| match request.method.as_str() {
@@ -4534,7 +4470,6 @@ fn strings(args: &[&str]) -> Vec<String> {
     args.iter().map(|arg| (*arg).to_owned()).collect()
 }
 
-// @lat: [[tests#khulnasoft-sandbox#User commands run through the helper]]
 #[tokio::test]
 async fn user_commands_run_through_the_helper() {
     let first = Mutex::new(None);
@@ -4650,7 +4585,6 @@ async fn user_commands_run_through_the_helper() {
     assert_eq!(api.requests().len(), before);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Users are looked up once per session]]
 #[tokio::test]
 async fn users_are_looked_up_once_per_session() {
     let api = Api::start(|request, n| {
@@ -4725,7 +4659,6 @@ async fn users_are_looked_up_once_per_session() {
     assert_eq!(sent, vec![json!("getent"); 5]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#A user's staged upload is removed if never placed]]
 #[tokio::test]
 async fn a_users_staged_upload_is_removed_if_never_placed() {
     let uploads = Mutex::new(0);
@@ -4769,7 +4702,6 @@ async fn a_users_staged_upload_is_removed_if_never_placed() {
     assert_eq!(sent, [CMD, FS_WRITE, CMD, FS_WRITE, CMD, CMD]);
 }
 
-// @lat: [[tests#khulnasoft-sandbox#Users are created with useradd]]
 #[tokio::test]
 async fn users_are_created_with_useradd() {
     let (api, sandbox) = sandbox_api(|request, _| {
@@ -4822,7 +4754,6 @@ async fn users_are_created_with_useradd() {
     );
 }
 
-// @lat: [[tests#khulnasoft-sandbox#User file calls run as the user]]
 #[tokio::test]
 async fn user_file_calls_run_as_the_user() {
     let opened = Arc::new(Mutex::new(String::new()));
