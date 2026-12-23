@@ -4,7 +4,7 @@ export interface CliOptionConfig {
   type: 'string' | 'boolean';
   short?: string;
   multiple?: boolean;
-  default?: string | boolean | readonly string[];
+  default?: string | boolean | string[];
 }
 
 export interface CliArgsConfig {
@@ -27,13 +27,18 @@ export function parseArgs(
 ): ParsedArgs {
   const options = Object.fromEntries(
     Object.entries(config.options).map(([name, opt]) => {
-      const entry: Record<string, unknown> = { type: opt.type };
+      const entry: {
+        type: 'string' | 'boolean';
+        short?: string;
+        multiple?: boolean;
+        default?: string | boolean | string[];
+      } = { type: opt.type };
       if (opt.short !== undefined) entry.short = opt.short;
       if (opt.multiple !== undefined) entry.multiple = opt.multiple;
       if (opt.default !== undefined) entry.default = opt.default;
       return [name, entry];
     }),
-  ) as Parameters<typeof nodeParseArgs>[0]['options'];
+  );
 
   const { values, positionals } = nodeParseArgs({
     args: argv,

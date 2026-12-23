@@ -54,11 +54,10 @@ export function formatHelp(config: HelpConfig): string {
 export function helpFromArgsConfig(config: CliArgsConfig): HelpSection {
   return {
     title: 'Options',
-    options: Object.entries(config.options).map(([name, opt]) => ({
-      name,
-      description: '',
-      short: opt.short,
-      type: opt.type,
-    })),
+    options: Object.entries(config.options).map(([name, opt]) => {
+      const option: HelpOption = { name, description: '', type: opt.type };
+      if (opt.short !== undefined) option.short = opt.short;
+      return option;
+    }),
   };
 }
