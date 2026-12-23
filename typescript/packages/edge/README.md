@@ -1,5 +1,17 @@
 # @typescript/edge
 
-TypeScript edge utilities.
+Edge-runtime request helpers using Web APIs only (no Node builtins).
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import { ipAddress, geolocation, waitUntil, getRequestInfo } from '@typescript/edge';
+
+export default {
+  async fetch(request: Request, ctx: ExecutionContext) {
+    const { ip, geo } = getRequestInfo(request);
+    waitUntil(logAccess(ip, geo), ctx);
+    return new Response('ok');
+  },
+};
+```

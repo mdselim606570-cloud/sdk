@@ -1,5 +1,14 @@
 # @khulnasoft/cache
 
-TypeScript SDK for KhulnaSoft cache.
+Runtime cache primitives with TTL and tag-based invalidation.
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import { getCache, invalidateByTag, MemoryRuntimeCache } from '@khulnasoft/cache';
+
+const cache = getCache();
+await cache.set('user:1', user, { ttlSeconds: 300, tags: ['users'] });
+const user = await cache.get('user:1');
+await invalidateByTag('users');
+```

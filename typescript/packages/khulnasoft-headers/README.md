@@ -1,5 +1,17 @@
 # @khulnasoft/headers
 
-TypeScript SDK for KhulnaSoft headers.
+Per-request header context via AsyncLocalStorage: IP, geolocation, and
+arbitrary headers available anywhere in the async call tree.
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import { withHeaders, getHeader, ipAddress, geolocation } from '@khulnasoft/headers';
+
+await withHeaders(
+  { headers: req.headers, ipAddress: '1.2.3.4', geo: { country: 'US' } },
+  async () => {
+    console.log(getHeader('authorization'), ipAddress(), geolocation());
+  },
+);
+```

@@ -1,5 +1,14 @@
 # @khulnasoft/khulnasoft
 
-TypeScript SDK for KhulnaSoft khulnasoft.
+Umbrella package re-exporting every KhulnaSoft TypeScript SDK package.
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import {
+  getBlobService,
+  getQueueService,
+  KhulnasoftClient,
+  MemoryRuntimeCache,
+} from '@khulnasoft/khulnasoft';
+```

@@ -1,5 +1,13 @@
 # @khulnasoft/platform
 
-TypeScript SDK for KhulnaSoft platform.
+Platform API client for project management.
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import { ProjectsClient, getProjects } from '@khulnasoft/platform';
+
+const projects = new ProjectsClient({ token: process.env.KHULNASOFT_TOKEN });
+await projects.create({ name: 'my-app' });
+const all = await getProjects();
+```

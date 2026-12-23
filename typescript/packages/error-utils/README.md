@@ -1,5 +1,12 @@
 # @typescript/error-utils
 
-TypeScript error utils utilities.
+Typed error classes for SDK tooling.
 
-> Scaffold placeholder — implementation TBD.
+## Usage
+
+```ts
+import { SdkError, ValidationError, isError, errorCode } from '@typescript/error-utils';
+
+throw new ValidationError('name is required', { code: 'missing_name' });
+if (isError(err)) console.log(errorCode(err), errorMessage(err));
+```
