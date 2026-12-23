@@ -1,6 +1,13 @@
 import type { ClientOptions } from '@khulnasoft/internal-core';
 import { KhulnasoftClient } from '@khulnasoft/internal-core';
 
+import {
+  decodePayload,
+  reconnectingFrames,
+  streamTransportFor,
+  workflowRunStreamId,
+} from './streams.js';
+
 /** Return value envelope for a finished run. */
 export interface ReturnValueResult {
   status: 'completed' | 'failed' | 'cancelled';
@@ -122,22 +129,12 @@ export class Run<T = unknown> {
     namespace?: string;
     startIndex?: number;
   } = {}): AsyncGenerator<unknown> {
-    const name = streamName(this.runId, options.namespace);
-    let cursor = options.startIndex;
-    for (;;) {
-      const query: Record<string, string | number | undefined> = {};
-      if (cursor !== undefined) query.startIndex = cursor;
-      const page = await this.http.get<{
-        chunks: unknown[];
-        nextIndex?: number;
-        closed?: boolean;
-      }>(`/v1/workflows/runs/${encodeURIComponent(this.runId)}/streams/${encodeURIComponent(name)}`, {
-        query,
-      });
-      for (const chunk of page.chunks) yield chunk;
-      if (page.closed === true || page.chunks.length === 0) return;
-      cursor = page.nextIndex;
-      if (cursor === undefined) return;
+    const name = workflowRunStreamId(this.runId, options.namespace);
+    const transport = streamTransportFor(this.http, this.runId, name);
+    for await (const payload of reconnectingFrames(transport, {
+      startIndex: options.startIndex,
+    })) {
+      yield decodePayload(payload);
     }
   }
 
@@ -158,7 +155,7 @@ export class Run<T = unknown> {
 
   /** The stream's last chunk index and closed flag. */
   async streamInfo(options: { namespace?: string } = {}): Promise<StreamInfo> {
-    const name = streamName(this.runId, options.namespace);
+    const name = workflowRunStreamId(this.runId, options.namespace);
     return this.http.get<StreamInfo>(
       `/v1/workflows/runs/${encodeURIComponent(this.runId)}/streams/${encodeURIComponent(name)}/info`,
     );
@@ -171,12 +168,6 @@ export class Run<T = unknown> {
     );
     return res.streams;
   }
-}
-
-function streamName(runId: string, namespace?: string): string {
-  return namespace === undefined
-    ? `run//${runId}//default`
-    : `run//${runId}//${namespace}`;
 }
 
 /** Build a {@link Run} handle for `runId`. */

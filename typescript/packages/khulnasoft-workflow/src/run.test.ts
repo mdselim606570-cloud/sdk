@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getRun, WorkflowRunFailedError } from './run.js';
+import { encodeValue } from './streams.js';
 
 const fetchImpl = vi.fn() as unknown as typeof fetch;
 const spy = fetchImpl as unknown as ReturnType<typeof vi.fn>;
@@ -12,6 +13,18 @@ function json(status: number, body: unknown): Response {
 beforeEach(() => {
   spy.mockReset();
 });
+
+function framedResponse(values: unknown[]): Response {
+  const parts = values.map((v) => encodeValue(v));
+  const total = parts.reduce((n, p) => n + p.length, 0);
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const part of parts) {
+    body.set(part, offset);
+    offset += part.length;
+  }
+  return new Response(body.buffer as ArrayBuffer, { status: 200 });
+}
 
 describe('Run', () => {
   it('reads status and attributes', async () => {
@@ -60,21 +73,17 @@ describe('Run', () => {
     expect(JSON.parse(String(init.body))).toEqual({ reason: 'done' });
   });
 
-  it('readable yields chunks until closed', async () => {
-    spy.mockResolvedValueOnce(
-      json(200, { chunks: [1, 2], nextIndex: 2, closed: true }),
-    );
-    const r = getRun('r5', { fetchImpl });
+  it('readable yields decoded stream values', async () => {
+    spy.mockResolvedValueOnce(framedResponse([1, 'two', { three: 3 }]));
+    const r = getRun('wrun_abc', { fetchImpl });
     const seen: unknown[] = [];
     for await (const c of r.readable()) seen.push(c);
-    expect(seen).toEqual([1, 2]);
+    expect(seen).toEqual([1, 'two', { three: 3 }]);
   });
 
   it('readableBytes rejects non-byte chunks', async () => {
-    spy.mockResolvedValueOnce(
-      json(200, { chunks: ['not-bytes'], nextIndex: 1, closed: true }),
-    );
-    const r = getRun('r6', { fetchImpl });
+    spy.mockResolvedValueOnce(framedResponse(['not-bytes']));
+    const r = getRun('wrun_def', { fetchImpl });
     await expect(async () => {
       for await (const _ of r.readableBytes()) void _;
     }).rejects.toThrow(/not bytes/);

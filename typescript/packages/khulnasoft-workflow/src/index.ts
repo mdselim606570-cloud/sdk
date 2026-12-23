@@ -114,3 +114,24 @@ export type {
   RunClientOptions,
   StreamInfo,
 } from './run.js';
+
+export {
+  decodePayload,
+  encodeFrame,
+  encodeValue,
+  FrameDecoder,
+  MAX_FRAME_SIZE,
+  MAX_RECONNECTS,
+  MAX_TOTAL_RECONNECTS,
+  readStream,
+  reconnectingFrames,
+  SerializationError,
+  streamTransportFor,
+  workflowRunStreamId,
+  WorkflowStreamHandle,
+  WorkflowStreamWriter,
+} from './streams.js';
+export type {
+  StreamClientOptions,
+  StreamWriterOptions,
+} from './streams.js';
