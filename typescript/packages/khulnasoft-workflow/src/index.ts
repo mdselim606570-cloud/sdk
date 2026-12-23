@@ -219,3 +219,19 @@ export {
   TAG_LENGTH,
 } from './encryption.js';
 export type { RunKeyPair } from './encryption.js';
+
+export {
+  getPhysicalTopic,
+  getQueueName,
+  getQueueTopicPrefix,
+  HOOK_RESUME_INPUT_VERSION,
+  QUEUE_CONSUMER_GROUP,
+  SPEC_VERSION_CURRENT,
+  SPEC_VERSION_MAX_SUPPORTED,
+  SPEC_VERSION_SUPPORTS_COMPRESSION,
+  validateQueueNamespace,
+  WORKFLOW_CORE_COMPAT_VERSION,
+  WORKFLOW_CORE_COMPRESSION_MIN_VERSION,
+  WORKFLOW_CORE_ENCRYPTION_MIN_VERSION,
+} from './world.js';
+export type { QueuePrefix, TraceCarrier } from './world.js';

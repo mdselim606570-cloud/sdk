@@ -76,3 +76,13 @@ export class QueueClient {
 export function getQueueService(options?: QueueClientOptions): QueueClient {
   return new QueueClient(options);
 }
+
+export {
+  normalizeName,
+  sanitizeName,
+  SanitizedName,
+  validateName,
+  validateSubscriptionPattern,
+  validateTopicName,
+  VQS_NAME_PATTERN,
+} from './names.js';

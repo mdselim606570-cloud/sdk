@@ -398,6 +398,9 @@ importers:
       '@khulnasoft/internal-core':
         specifier: workspace:*
         version: link:../internal-core
+      '@khulnasoft/queue':
+        specifier: workspace:*
+        version: link:../khulnasoft-queue
       '@noble/curves':
         specifier: ^2.5.2
         version: 2.5.2
