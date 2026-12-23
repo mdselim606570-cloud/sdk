@@ -8,6 +8,7 @@ OIDC tokens, drives, sandboxes, functions, and schedules — in three languages.
 | [`go/`](go/README.md) | Go SDK modules (`blob`, `cache`, `functions`, `oidc`, `schedules`) |
 | [`python/`](python/README.md) | Python SDK packages (uv workspace with multiple distributions) |
 | [`rust/`](rust/README.md) | Rust SDK crates (`khulnasoft`, `khulnasoft-blob`, `khulnasoft-cache`, `khulnasoft-core`, `khulnasoft-drives`, `khulnasoft-oidc`, `khulnasoft-sandbox`) |
+| [`typescript/`](typescript/README.md) | TypeScript SDK packages (`@khulnasoft/*`, pnpm workspace) |
 | [`scripts/`](scripts/) | Repo-wide build, check, test, and bootstrap scripts |
 
 ## Development
@@ -25,8 +26,8 @@ make qa          # full local gate: checks + build
 ```
 
 Per-language entry points are also available: `make go-check`,
-`make rust-check`, `make python-check`, `make build-go`. See `make help` for
-the full list.
+`make rust-check`, `make python-check`, `make typescript-check`,
+`make build-go`. See `make help` for the full list.
 
 ## CI
 

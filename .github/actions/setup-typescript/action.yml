@@ -1,0 +1,16 @@
+name: Set up TypeScript
+description: >-
+  Enable corepack and install the pnpm workspace dependencies for the
+  typescript/ directory.
+
+runs:
+  using: composite
+  steps:
+    - name: Enable corepack
+      shell: bash
+      run: corepack enable
+
+    - name: Install dependencies
+      shell: bash
+      working-directory: typescript
+      run: corepack pnpm install --frozen-lockfile

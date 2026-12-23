@@ -35,12 +35,14 @@ qa: ## Full local gate: checks + build
 	$(SCRIPTS)/qa.sh
 
 # Per-language entry points
-.PHONY: go-check rust-check python-check build-go
+.PHONY: go-check rust-check python-check typescript-check build-go
 go-check: ## Go: gofmt + vet + test -race for every module
 	$(SCRIPTS)/go-check.sh
 rust-check: ## Rust: fmt + clippy + doc + test (CI checks)
 	$(SCRIPTS)/rust-check.sh
 python-check: ## Python: poe qa (lint + typecheck + test)
 	$(SCRIPTS)/python-check.sh
+typescript-check: ## TypeScript: eslint + tsc + vitest (CI checks)
+	$(SCRIPTS)/typescript-check.sh
 build-go: ## Go: build every module
 	$(SCRIPTS)/go-build.sh

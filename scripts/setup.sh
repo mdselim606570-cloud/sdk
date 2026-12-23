@@ -12,3 +12,8 @@ info "go: download modules"
 while IFS= read -r dir; do
   (cd "$dir" && go mod download) || true
 done <<< "$GO_MODULES"
+
+if command -v node >/dev/null 2>&1; then
+  info "typescript: pnpm install"
+  (cd "$ROOT/typescript" && corepack pnpm install) || true
+fi

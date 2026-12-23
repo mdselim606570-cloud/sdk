@@ -17,4 +17,9 @@ if command -v uv >/dev/null 2>&1; then
   (cd "$ROOT/python" && uv run poe test) || status=1
 fi
 
+if command -v node >/dev/null 2>&1; then
+  info "typescript: tests"
+  (cd "$ROOT/typescript" && corepack pnpm -r --if-present test) || status=1
+fi
+
 exit "$status"

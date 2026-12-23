@@ -71,6 +71,14 @@ updates:
     schedule:
       interval: weekly
 
+  # TypeScript pnpm workspace
+  - package-ecosystem: npm
+    directory: /typescript
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+
   # GitHub Actions
   - package-ecosystem: github-actions
     directory: /

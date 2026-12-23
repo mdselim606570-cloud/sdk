@@ -1,0 +1,53 @@
+name: TypeScript
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'typescript/**'
+      - '.github/workflows/typescript-ci.yml'
+      - '.github/actions/setup-typescript/**'
+  pull_request:
+    paths:
+      - 'typescript/**'
+      - '.github/workflows/typescript-ci.yml'
+      - '.github/actions/setup-typescript/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up TypeScript
+        uses: $/.github/actions/setup-typescript
+
+      - name: Check
+        working-directory: typescript
+        run: corepack pnpm check
+
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up TypeScript
+        uses: $/.github/actions/setup-typescript
+
+      - name: Build
+        working-directory: typescript
+        run: corepack pnpm build
