@@ -8,7 +8,7 @@ export interface McpServer {
   tools?: string[];
 }
 
-export interface ConnectClientOptions extends ClientOptions {}
+export type ConnectClientOptions = ClientOptions;
 
 /** Connect service client: MCP server registry operations. */
 export class ConnectClient {

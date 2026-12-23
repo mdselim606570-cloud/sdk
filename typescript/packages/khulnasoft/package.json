@@ -1,7 +1,7 @@
 {
   "name": "@khulnasoft/khulnasoft",
   "version": "0.1.0",
-  "description": "TypeScript SDK for KhulnaSoft \u2014 umbrella package for all KhulnaSoft TypeScript SDKs",
+  "description": "TypeScript SDK for KhulnaSoft — umbrella package for all KhulnaSoft TypeScript SDKs",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -48,6 +48,8 @@
     "@khulnasoft/queue": "workspace:*",
     "@khulnasoft/sandbox": "workspace:*",
     "@khulnasoft/schedules": "workspace:*",
-    "@khulnasoft/workflow": "workspace:*"
+    "@khulnasoft/workflow": "workspace:*",
+    "@khulnasoft/internal-core": "workspace:*",
+    "@khulnasoft/internal-telemetry": "workspace:*"
   }
 }

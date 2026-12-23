@@ -32,7 +32,7 @@ export interface ListBlobsResult {
   cursor?: string;
 }
 
-export interface BlobClientOptions extends ClientOptions {}
+export type BlobClientOptions = ClientOptions;
 
 /** Blob object-storage client. */
 export class BlobClient {
@@ -105,7 +105,9 @@ export class BlobClient {
   async *iterate(options: ListBlobsOptions = {}): AsyncGenerator<BlobObject> {
     let cursor = options.cursor;
     do {
-      const page = await this.list({ ...options, cursor });
+      const pageOptions: ListBlobsOptions = { ...options };
+      if (cursor !== undefined) pageOptions.cursor = cursor;
+      const page = await this.list(pageOptions);
       for (const blob of page.blobs) yield blob;
       cursor = page.cursor;
     } while (cursor !== undefined);

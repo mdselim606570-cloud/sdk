@@ -1,6 +1,90 @@
-/**
- * `@khulnasoft/workflow` — TypeScript SDK for KhulnaSoft workflow.
- *
- * Scaffold placeholder; implementation TBD.
- */
-export const PKG_NAME = '@khulnasoft/workflow' as const;
+import type { ClientOptions } from '@khulnasoft/internal-core';
+import { KhulnasoftClient } from '@khulnasoft/internal-core';
+
+export type WorkflowStatus =
+  | 'queued'
+  | 'running'
+  | 'completed'
+  | 'failed'
+  | 'cancelled';
+
+export interface WorkflowRun {
+  id: string;
+  workflowId?: string;
+  status: WorkflowStatus;
+  createdAt?: string;
+  completedAt?: string;
+}
+
+export interface StartRunInput {
+  workflowId?: string;
+  /** Inline workflow definition when no workflowId is given. */
+  definition?: unknown;
+  input?: unknown;
+}
+
+export type WorkflowClientOptions = ClientOptions;
+
+/** Workflow service client: run lifecycle management. */
+export class WorkflowClient {
+  private readonly http: KhulnasoftClient;
+
+  constructor(options: WorkflowClientOptions = {}) {
+    this.http = new KhulnasoftClient(options);
+  }
+
+  /** Start a workflow run. */
+  async start(input: StartRunInput): Promise<WorkflowRun> {
+    return this.http.post<WorkflowRun>('/v1/workflows/runs', {
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+  }
+
+  /** Alias matching the Python `start` export. */
+  startRun(input: StartRunInput): Promise<WorkflowRun> {
+    return this.start(input);
+  }
+
+  async get(runId: string): Promise<WorkflowRun> {
+    return this.http.get<WorkflowRun>(
+      `/v1/workflows/runs/${encodeURIComponent(runId)}`,
+    );
+  }
+
+  /** Fetch a run by id (Python `get_run` parity). */
+  getRun(runId: string): Promise<WorkflowRun> {
+    return this.get(runId);
+  }
+
+  async cancel(runId: string): Promise<WorkflowRun> {
+    return this.http.post<WorkflowRun>(
+      `/v1/workflows/runs/${encodeURIComponent(runId)}/cancel`,
+    );
+  }
+
+  async *iterateRuns(options: {
+    status?: WorkflowStatus;
+    limit?: number;
+  } = {}): AsyncGenerator<WorkflowRun> {
+    let cursor: string | undefined;
+    do {
+      const query: Record<string, string | number | undefined> = {};
+      if (options.status !== undefined) query.status = options.status;
+      if (options.limit !== undefined) query.limit = options.limit;
+      if (cursor !== undefined) query.cursor = cursor;
+      const page = await this.http.get<{
+        runs: WorkflowRun[];
+        cursor?: string;
+      }>('/v1/workflows/runs', { query });
+      for (const run of page.runs) yield run;
+      cursor = page.cursor;
+    } while (cursor !== undefined);
+  }
+}
+
+export function getWorkflowService(
+  options?: WorkflowClientOptions,
+): WorkflowClient {
+  return new WorkflowClient(options);
+}

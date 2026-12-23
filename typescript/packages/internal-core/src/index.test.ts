@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   CURRENT_REGION,
-  KhulnasoftApiError,
   KhulnasoftClient,
   KhulnasoftServiceOptionsError,
   KhulnasoftTimeoutError,

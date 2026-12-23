@@ -17,7 +17,7 @@ export interface UpdateProjectInput {
   name?: string;
 }
 
-export interface ProjectsClientOptions extends ClientOptions {}
+export type ProjectsClientOptions = ClientOptions;
 
 /** Platform API client for project management. */
 export class ProjectsClient {

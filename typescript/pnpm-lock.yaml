@@ -248,6 +248,12 @@ importers:
       '@khulnasoft/headers':
         specifier: workspace:*
         version: link:../khulnasoft-headers
+      '@khulnasoft/internal-core':
+        specifier: workspace:*
+        version: link:../internal-core
+      '@khulnasoft/internal-telemetry':
+        specifier: workspace:*
+        version: link:../internal-telemetry
       '@khulnasoft/oidc':
         specifier: workspace:*
         version: link:../khulnasoft-oidc

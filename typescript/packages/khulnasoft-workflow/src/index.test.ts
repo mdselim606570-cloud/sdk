@@ -1,9 +1,28 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { PKG_NAME } from './index.js';
+import { WorkflowClient } from './index.js';
 
-describe('package scaffold', () => {
-  it('exposes its package name', () => {
-    expect(PKG_NAME).toMatch(/^@khulnasoft\//);
+const fetchImpl = vi.fn() as unknown as typeof fetch;
+
+describe('WorkflowClient', () => {
+  it('starts a run and fetches status', async () => {
+    const spy = fetchImpl as unknown as ReturnType<typeof vi.fn>;
+    spy
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ id: 'r1', status: 'queued' }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ id: 'r1', status: 'completed' }),
+          { status: 200 },
+        ),
+      );
+    const wf = new WorkflowClient({ fetchImpl });
+    const run = await wf.start({ workflowId: 'w1' });
+    expect(run.status).toBe('queued');
+    expect((await wf.getRun('r1')).status).toBe('completed');
   });
 });
