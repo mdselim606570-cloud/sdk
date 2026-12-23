@@ -79,3 +79,7 @@ export class PassportClient {
     return this.http.get<PassportSession>('/v1/passport/session');
   }
 }
+
+export * from './models.js';
+export { resolveToken } from './resolve.js';
+export type { ResolvedToken } from './resolve.js';
