@@ -103,3 +103,14 @@ export {
   withRegistry,
 } from './serde.js';
 export type { SerializableOptions, SerializableRegistration } from './serde.js';
+
+export {
+  getRun,
+  Run,
+  WorkflowRunFailedError,
+} from './run.js';
+export type {
+  ReturnValueResult,
+  RunClientOptions,
+  StreamInfo,
+} from './run.js';
