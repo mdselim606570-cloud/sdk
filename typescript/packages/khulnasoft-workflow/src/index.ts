@@ -135,3 +135,25 @@ export type {
   StreamClientOptions,
   StreamWriterOptions,
 } from './streams.js';
+
+export { parseDurationToDate } from './duration.js';
+export type { DurationParam } from './duration.js';
+export {
+  DEFAULT_RETRY_AFTER_SECONDS,
+  FatalError,
+  HookConflictError,
+  HookDisposedError,
+  RemoteError,
+  RetryableError,
+  StepCancelledError,
+} from './errors.js';
+export {
+  ERROR_REDUCERS,
+  ERROR_REVIVERS,
+  ERROR_TAG,
+  FOREIGN_ERROR_TAGS,
+  HOOK_CONFLICT_ERROR_TAG,
+  hydrateError,
+  RETRYABLE_ERROR_TAG,
+} from './error-serde.js';
+export type { ErrorPayload } from './error-serde.js';

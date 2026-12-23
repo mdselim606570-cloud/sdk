@@ -3,6 +3,7 @@ import { parse, stringify } from 'devalue';
 import type { ClientOptions } from '@khulnasoft/internal-core';
 import { KhulnasoftClient } from '@khulnasoft/internal-core';
 
+import { ERROR_REDUCERS, ERROR_REVIVERS } from './error-serde.js';
 import { reduceInstance, reviveInstance } from './serde.js';
 
 /** A payload could not be encoded, or arrived in an unreadable format. */
@@ -22,8 +23,10 @@ const FORMAT_PREFIX_LENGTH = 4;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-const REDUCERS = { Instance: reduceInstance };
-const REVIVERS = { Instance: reviveInstance };
+// `Instance` must precede the error reducers so registered exception
+// classes keep their custom serialization (Python parity).
+const REDUCERS = { Instance: reduceInstance, ...ERROR_REDUCERS };
+const REVIVERS = { Instance: reviveInstance, ...ERROR_REVIVERS };
 
 function envInt(name: string, defaultValue: number, minimum = 1): number {
   const raw = process.env[name];
