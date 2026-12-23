@@ -207,6 +207,30 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@types/node@22.20.8)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2))
 
+  examples/getting-started:
+    dependencies:
+      '@khulnasoft/blob':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-blob
+      '@khulnasoft/cache':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-cache
+      '@khulnasoft/context':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-context
+      '@khulnasoft/cron':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-cron
+      '@khulnasoft/headers':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-headers
+      '@khulnasoft/khulnasoft':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft
+      '@khulnasoft/queue':
+        specifier: workspace:*
+        version: link:../../packages/khulnasoft-queue
+
   packages/build-utils:
     dependencies:
       minimatch:

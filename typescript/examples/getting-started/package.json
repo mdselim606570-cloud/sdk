@@ -1,0 +1,20 @@
+{
+  "name": "@khulnasoft/example-getting-started",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@khulnasoft/blob": "workspace:*",
+    "@khulnasoft/cache": "workspace:*",
+    "@khulnasoft/context": "workspace:*",
+    "@khulnasoft/cron": "workspace:*",
+    "@khulnasoft/headers": "workspace:*",
+    "@khulnasoft/queue": "workspace:*",
+    "@khulnasoft/khulnasoft": "workspace:*"
+  }
+}
