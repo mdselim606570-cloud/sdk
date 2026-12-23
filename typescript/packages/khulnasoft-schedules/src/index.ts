@@ -72,3 +72,11 @@ export function getSchedulesService(
 ): SchedulesClient {
   return new SchedulesClient(options);
 }
+
+export * from './models.js';
+export {
+  clearRegisteredSchedules,
+  getRegisteredSchedules,
+  schedule,
+} from './registry.js';
+export type { RegisteredSchedule, ScheduleOptions } from './registry.js';
