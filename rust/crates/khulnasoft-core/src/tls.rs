@@ -143,7 +143,10 @@ mod imp {
         }
         #[cfg(feature = "rustls-aws-lc-rs")]
         let provider = rustls::crypto::aws_lc_rs::default_provider();
+        // ring's default_provider is deprecated (no post-quantum support) but
+        // remains the only ring-backed provider constructor.
         #[cfg(not(feature = "rustls-aws-lc-rs"))]
+        #[allow(deprecated)]
         let provider = rustls::crypto::ring::default_provider();
         Arc::new(provider)
     }
