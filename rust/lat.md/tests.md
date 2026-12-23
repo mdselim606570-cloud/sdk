@@ -104,7 +104,7 @@ Inside a token's final 60 s an unrotated file is not re-read on every lookup: th
 
 ### Local Refresh
 
-Minting OIDC tokens with the Khulnasoft CLI, against a scripted fake `khulnasoft` on the context's `PATH` ([[architecture#Crates#khulnasoft-core#Context#Local Refresh]]). Unix only: the fake is a shell script.
+Minting OIDC tokens with the KhulnaSoft CLI, against a scripted fake `khulnasoft` on the context's `PATH` ([[architecture#Crates#khulnasoft-core#Context#Local Refresh]]). Unix only: the fake is a shell script.
 
 #### Mints for the linked project and caches it
 
@@ -474,7 +474,7 @@ Once a 16 MiB stream or file body is sent, the wait for the response may exceed 
 
 ### Resolved URLs must be blob hosts
 
-A get by pathname whose `head` answer names a host outside Khulnasoft Blob fails with `InvalidInput` before any download, private or public, so the token never reaches it.
+A get by pathname whose `head` answer names a host outside KhulnaSoft Blob fails with `InvalidInput` before any download, private or public, so the token never reaches it.
 
 ### Responses end the storage allowance
 
@@ -562,7 +562,7 @@ Against the live service: a private upload is readable with the store token and 
 
 ### OIDC round trip
 
-Against the live service, with only a Khulnasoft OIDC token and `BLOB_STORE_ID` in the context: a private put, head, pathname get, list and delete all authenticate with the OIDC token.
+Against the live service, with only a KhulnaSoft OIDC token and `BLOB_STORE_ID` in the context: a private put, head, pathname get, list and delete all authenticate with the OIDC token.
 
 ### Invalid token is rejected without retries
 

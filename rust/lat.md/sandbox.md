@@ -1,6 +1,6 @@
 # Sandbox
 
-Khulnasoft Sandbox: how khulnasoft-py's SDK is built, the wire protocol it speaks, the Rust design, and the PR plan. khulnasoft-sandbox implements lifecycle, network policies, snapshots, commands and native files so far.
+KhulnaSoft Sandbox: how khulnasoft-py's SDK is built, the wire protocol it speaks, the Rust design, and the PR plan. khulnasoft-sandbox implements lifecycle, network policies, snapshots, commands and native files so far.
 
 Status: [[architecture#Crates#khulnasoft-sandbox]] implements the items marked done in [[sandbox#Plan]]; everything else here is plan. Wire facts were read from source and must be re-verified against the reference SDK before each is implemented. The command facts were also checked against the live API.
 
@@ -124,7 +124,7 @@ The `User-Agent` is `khulnasoft-sandbox/{version}[ agent/{name}] (…)`; the age
 
 Create, fork and update share one set of camelCase fields; the client adds no defaults, so an omitted field is the server's choice.
 
-- Create: `projectId`, `name`, `image`, `source`, `ports`, `timeout`, `resources: {vcpus?, memory?}`, `persistent`, `credentials: {npm?: true, aiGateway?: true}` (create only: Khulnasoft-managed npm and AI Gateway credentials, no token inside the sandbox), `networkPolicy`, `networkId`, `env`, `tags`, `mounts`, `snapshotExpiration`, `keepLastSnapshots: {count, expiration?, deleteEvicted}`, `region`, `failoverRegions`, `expiryNotificationLeadTime`.
+- Create: `projectId`, `name`, `image`, `source`, `ports`, `timeout`, `resources: {vcpus?, memory?}`, `persistent`, `credentials: {npm?: true, aiGateway?: true}` (create only: KhulnaSoft-managed npm and AI Gateway credentials, no token inside the sandbox), `networkPolicy`, `networkId`, `env`, `tags`, `mounts`, `snapshotExpiration`, `keepLastSnapshots: {count, expiration?, deleteEvicted}`, `region`, `failoverRegions`, `expiryNotificationLeadTime`.
 - Observed live (2026-12-10): with `credentials: {aiGateway: true}`, an unauthenticated `POST https://ai-gateway.khulnasoft.sh/v1/chat/completions` from inside the sandbox succeeds, and without it fails with `Missing Authorization header`; `GET /v1/credits` is not authenticated either way.
 - `keepLastSnapshots.count` is 1 to 10 (checked by the API only); `deleteEvicted` defaults to `true` on the server and khulnasoft-py always sends it; a missing `expiration` falls back to `snapshotExpiration`. Sandboxes read both back under the same names.
 - `source` is `{type: "git", url, depth?, revision?, username?, password?}`, `{type: "tarball", url}` or `{type: "snapshot", snapshotId}`.
@@ -145,7 +145,7 @@ The `networkPolicy` body field and the live endpoint's body: a mode, or a domain
 - Read back (`networkPolicy` on sandboxes and sessions; live, a sandbox reported only domains and CIDRs and its session also the rule summaries): `{mode: "allow-all" | "deny-all"}`, or `{mode: "custom", allowedDomains?, allowedCIDRs?, deniedCIDRs?, injectionRules?: [{domain, headerNames?, matchDimensions?}], forwardRules?: [{domain, forwardURL, matchDimensions?}], responseRules?: [{domain, statusCode, matchDimensions?}]}`. `matchDimensions` are `path`, `method`, `queryString` (or `query`) and `headers`, each once.
 - khulnasoft-py also reads `forwardingRules`, `forwardUrl`, injection `headers` (keys only; not together with `headerNames`), and the authored shape echoed back (any `allow` or `subnets` key; `allow` a domain map or a domain list). Rule domains count as allowed. Any other `mode`, including the API's legacy `default-allow` and `default-deny`, and any malformed field fail the whole response.
 - Observed live (2026-12-03): `POST …/sessions/{id}/network-policy` also saves the policy on the sandbox, and answers with only `session`; on a stopped session it is `410 sandbox_stopped`. A `PATCH` does not change the running session. Rules without a `match` have no `matchDimensions`; a sandbox without a policy reports `null`.
-- Observed live, enforcement: a domain that is not allowed fails at DNS; plain HTTP is reset even for allowed domains under a custom policy; a rule's domain must resolve before it applies. A forward rule appends the request's path and query to the URL's path and adds `Khulnasoft-Forwarded-*` headers and a `Khulnasoft-Sandbox-Oidc-Token`. The API also refuses the forward URLs, empty matches and bodies with 204 that the client does, but accepts `transform: []`.
+- Observed live, enforcement: a domain that is not allowed fails at DNS; plain HTTP is reset even for allowed domains under a custom policy; a rule's domain must resolve before it applies. A forward rule appends the request's path and query to the URL's path and adds `KhulnaSoft-Forwarded-*` headers and a `KhulnaSoft-Sandbox-Oidc-Token`. The API also refuses the forward URLs, empty matches and bodies with 204 that the client does, but accepts `transform: []`.
 
 ### Snapshots
 
@@ -229,7 +229,7 @@ A connection closing before `exit`, even cleanly, is a failure. Closing the clie
 
 ### Errors And Lifecycle
 
-Errors use Khulnasoft's `{"error": {"code", "message"}}` body, which [[crates/khulnasoft-core/src/error.rs#ApiError]] already parses. A few codes drive SDK behaviour rather than being surfaced.
+Errors use KhulnaSoft's `{"error": {"code", "message"}}` body, which [[crates/khulnasoft-core/src/error.rs#ApiError]] already parses. A few codes drive SDK behaviour rather than being surfaced.
 
 - Session gone: any `410` whose code is not `sandbox_stream_closed`, or code `sandbox_stopped`, `sandbox_stopping` or `sandbox_snapshotting` on any status. A sandbox-level operation resumes (`GET …?resume=true`) and replays once; concurrent callers share one resume.
 - A command that has started is never replayed: lifecycle failures after its first record surface as a stream error carrying the code.
@@ -258,7 +258,7 @@ A `khulnasoft-sandbox` crate on khulnasoft-core and khulnasoft-drives, following
 
 ### Shape
 
-Indicative API: the lifecycle, snapshot and command calls, the stdio handles and the file calls exist. Names follow Khulnasoft's terms and tokio's; behaviour follows the wire protocol above.
+Indicative API: the lifecycle, snapshot and command calls, the stdio handles and the file calls exist. Names follow KhulnaSoft's terms and tokio's; behaviour follows the wire protocol above.
 
 ```rust
 let client = SandboxClient::new(&ctx)?;

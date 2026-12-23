@@ -1,6 +1,6 @@
 # khulnasoft-drives
 
-Client for Khulnasoft Drives: named persistent filesystems that belong to one project and region, and that sandboxes mount.
+Client for KhulnaSoft Drives: named persistent filesystems that belong to one project and region, and that sandboxes mount.
 
 Lives in [[src/khulnasoft-drives]] and is exposed as [[src/khulnasoft-drives/khulnasoft/drives/__init__.py|khulnasoft.drives]] (async) and [[src/khulnasoft-drives/khulnasoft/drives/sync.py|khulnasoft.drives.sync]], which use identical names and arguments. It was extracted from [[khulnasoft-sandbox]], as the TypeScript `@khulnasoft/drives` was from `@khulnasoft/sandbox`, and Sandbox depends on it for [[khulnasoft-sandbox#Drives]].
 

@@ -1,6 +1,6 @@
 # Internal Core
 
-`khulnasoft._internal.core` provides the shared runtime used by Khulnasoft Python service
+`khulnasoft._internal.core` provides the shared runtime used by KhulnaSoft Python service
 packages. It is installed as their dependency and is not intended for direct
 installation or direct end-user imports.
 
@@ -10,7 +10,7 @@ public session context from `khulnasoft.api` and shared exceptions from
 
 ```python
 from khulnasoft.api import session
-from khulnasoft.errors import KhulnasoftError
+from khulnasoft.errors import KhulnaSoftError
 ```
 
 ## Legacy HTTPX client migration

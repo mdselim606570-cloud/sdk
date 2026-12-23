@@ -1,6 +1,6 @@
 # Functions
 
-`khulnasoft.functions` collects convenience exports commonly used inside Khulnasoft
+`khulnasoft.functions` collects convenience exports commonly used inside KhulnaSoft
 Functions.
 
 ```python
@@ -42,7 +42,7 @@ helpers from `khulnasoft.headers`, cache clients from `khulnasoft.cache`, and
 `datetime`, or `None` when the runtime does not provide one.
 
 `metric(name, value, tags=None)` sends a custom metric for the current
-invocation when running on a compatible Khulnasoft runtime, and is a silent no-op
+invocation when running on a compatible KhulnaSoft runtime, and is a silent no-op
 otherwise.
 
 `wait_until()` is not a durable task queue. Its work must finish within the

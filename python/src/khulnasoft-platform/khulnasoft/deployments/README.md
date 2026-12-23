@@ -1,25 +1,25 @@
 # Deployments
 
-`khulnasoft.deployments` provides helpers for Khulnasoft deployment creation and
+`khulnasoft.deployments` provides helpers for KhulnaSoft deployment creation and
 deployment file uploads.
 
 For deployment request bodies and product behavior, see the official
-[Khulnasoft deployments docs](https://khulnasoft.com/docs).
+[KhulnaSoft deployments docs](https://khulnasoft.com/docs).
 
 ## Credentials
 
 Grouped deployment clients use `KHULNASOFT_TOKEN` by default. Pass
-`access_token=get_credentials().token` or another explicit token to `Khulnasoft` /
-`AsyncKhulnasoft` when you want to authenticate with OIDC-derived credentials.
+`access_token=get_credentials().token` or another explicit token to `KhulnaSoft` /
+`AsyncKhulnaSoft` when you want to authenticate with OIDC-derived credentials.
 
 ## Async Client
 
 ```python
-from khulnasoft.client import AsyncKhulnasoft
+from khulnasoft.client import AsyncKhulnaSoft
 
 
 async def main() -> None:
-    khulnasoft = AsyncKhulnasoft()
+    khulnasoft = AsyncKhulnaSoft()
     result = await khulnasoft.deployments.create_deployment(
         body={
             "name": "my-site",
@@ -31,11 +31,11 @@ async def main() -> None:
 ```
 
 ```python
-from khulnasoft.client import AsyncKhulnasoft
+from khulnasoft.client import AsyncKhulnaSoft
 
 
 async def upload(content: bytes, digest: str) -> dict:
-    khulnasoft = AsyncKhulnasoft()
+    khulnasoft = AsyncKhulnaSoft()
     return await khulnasoft.deployments.upload_file(
         content=content,
         content_length=len(content),
@@ -43,5 +43,5 @@ async def upload(content: bytes, digest: str) -> dict:
     )
 ```
 
-Use sync functions in `khulnasoft.deployments` or `Khulnasoft().deployments` for
+Use sync functions in `khulnasoft.deployments` or `KhulnaSoft().deployments` for
 synchronous code.

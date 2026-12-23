@@ -1,12 +1,12 @@
 # Architecture
 
-khulnasoft-rs is a Cargo workspace of small, focused SDK crates for Khulnasoft services. It matches the behaviour of Khulnasoft's other SDKs but is structured like popular Rust SDKs.
+khulnasoft-rs is a Cargo workspace of small, focused SDK crates for KhulnaSoft services. It matches the behaviour of KhulnaSoft's other SDKs but is structured like popular Rust SDKs.
 
 ## Scope
 
 Published crates: [[architecture#Crates#khulnasoft-core]], [[architecture#Crates#khulnasoft-blob]], [[architecture#Crates#khulnasoft-drives]], [[architecture#Crates#khulnasoft-sandbox]] and [[architecture#Crates#khulnasoft-oidc]]. [[architecture#Crates#khulnasoft-cache]] and the [[architecture#Crates#khulnasoft facade]] are in the workspace but not yet published.
 
-Other Khulnasoft services offered by other-language SDKs (functions, projects/deployments API, queue, workflow, connect) are deferred. Every SDK client is configured from one shared [[architecture#Crates#khulnasoft-core#Context]]: the environment snapshot, the connection pool, the request being handled and the OIDC token they lead to. OIDC token verification is deferred. khulnasoft-drives manages Drives ([[drives]]), the persistent filesystems sandboxes mount. Blob uses the context's OIDC token with `BLOB_STORE_ID`, or a read-write token ([[blob#Authentication]]).
+Other KhulnaSoft services offered by other-language SDKs (functions, projects/deployments API, queue, workflow, connect) are deferred. Every SDK client is configured from one shared [[architecture#Crates#khulnasoft-core#Context]]: the environment snapshot, the connection pool, the request being handled and the OIDC token they lead to. OIDC token verification is deferred. khulnasoft-drives manages Drives ([[drives]]), the persistent filesystems sandboxes mount. Blob uses the context's OIDC token with `BLOB_STORE_ID`, or a read-write token ([[blob#Authentication]]).
 
 khulnasoft-cache reads and writes [[runtime-cache]] entries, configured by the platform's environment.
 
@@ -44,13 +44,13 @@ Each crate has a single responsibility; the dependency graph is `khulnasoft` →
 
 Shared plumbing: HTTP client construction, TLS selection, retry/backoff, redacted tokens, base errors and the `User-Agent`.
 
-It owns the [[portability#TLS]] decisions so every service crate inherits the same portable defaults. It must stay small: no service-specific logic, serde derive only on private structs for the few JSON payloads it decodes itself (token claims, the OIDC exchange response), and only tokio's timer (for retry sleeps) and `fs` (for the OIDC token file); feature `local-refresh` adds `rt`, `sync` and `process` (to run the Khulnasoft CLI).
+It owns the [[portability#TLS]] decisions so every service crate inherits the same portable defaults. It must stay small: no service-specific logic, serde derive only on private structs for the few JSON payloads it decodes itself (token claims, the OIDC exchange response), and only tokio's timer (for retry sleeps) and `fs` (for the OIDC token file); feature `local-refresh` adds `rt`, `sync` and `process` (to run the KhulnaSoft CLI).
 
 - `http`: [[crates/khulnasoft-core/src/http.rs#builder]] and [[crates/khulnasoft-core/src/http.rs#build_client]] create connection pools with SDK defaults (TLS, response decompression with the `compression` feature, 60 s total request timeout, 10 s connect timeout, 60 s `TCP_USER_TIMEOUT`); see [[api-design#Connection Pools And Timeouts]]. `user_agent` sends `khulnasoft-<product>/<version>[ agent/<name>] (Rust/<compiler-version>; <os>/<arch>)`. Global or product telemetry opt-outs suppress only the agent. [[crates/khulnasoft-core/src/http.rs#read_capped]] reads a body until it passes a limit, telling the caller whether it stopped early; each service decides whether that is an error.
 - `tls`: [[crates/khulnasoft-core/src/tls.rs#TlsConfig]] (host roots, extra roots, fallback).
 - `retry`: [[crates/khulnasoft-core/src/retry.rs#RetryPolicy#run]] drives retries with capped exponential backoff and 0–100% jitter. It is built on `backon`, which stays out of the public API. Services pass only a classifier returning a [[crates/khulnasoft-core/src/retry.rs#RetryDecision]] (stop / retry / retry after a server delay). reqwest's built-in protocol-level retries stay enabled underneath.
 - `token`: [[crates/khulnasoft-core/src/token.rs#Token]] (zeroized on drop, redacted `Debug`; see [[standards#Secrets Handling]]) and [[crates/khulnasoft-core/src/token.rs#TokenProvider]], resolved before every attempt.
-- `error`: [[crates/khulnasoft-core/src/error.rs#Error]] and [[crates/khulnasoft-core/src/error.rs#ApiError]], parsed from Khulnasoft's `{"error": {"code", "message"}}` bodies.
+- `error`: [[crates/khulnasoft-core/src/error.rs#Error]] and [[crates/khulnasoft-core/src/error.rs#ApiError]], parsed from KhulnaSoft's `{"error": {"code", "message"}}` bodies.
 - `credentials`: [[architecture#Crates#khulnasoft-core#Project Credentials]], a token with the team and project it is for, shared by the project-scoped services.
 - `context`: [[architecture#Crates#khulnasoft-core#Context]], what every SDK client is configured from.
 - `oidc` (feature `oidc-exchange`, no extra dependencies; `#[doc(hidden)]`, not a stable API, like `transfer`): `ctx.exchange_oidc_token(aud)` exchanges the context's OIDC token for one with another audience, for service crates whose service accepts only its own ([[oidc#Context Exchange]]); [[crates/khulnasoft-core/src/oidc/client.rs#OidcClient]] wraps it for applications.
@@ -86,12 +86,12 @@ khulnasoft-core holds no global state: there is no process-wide pool.
 
 ##### OIDC Token Chain
 
-`ctx.oidc_token()` finds the Khulnasoft OIDC token, first hit wins; claims are only decoded for their `exp` (and by [[architecture#Crates#khulnasoft-core#Project Credentials]] for the project), because these are tokens the process sends, not ones it accepts.
+`ctx.oidc_token()` finds the KhulnaSoft OIDC token, first hit wins; claims are only decoded for their `exp` (and by [[architecture#Crates#khulnasoft-core#Project Credentials]] for the project), because these are tokens the process sends, not ones it accepts.
 
 1. The request's `x-khulnasoft-oidc-token` header, while unexpired.
 2. The file named by `KHULNASOFT_OIDC_TOKEN_FILE` (`oidc_token_file` overrides it), which some runtimes rotate in place.
 3. `KHULNASOFT_OIDC_TOKEN`, set in builds and by `khulnasoft env pull`.
-4. With feature `local-refresh`, outside Khulnasoft: a token minted with the Khulnasoft CLI ([[architecture#Crates#khulnasoft-core#Context#Local Refresh]]).
+4. With feature `local-refresh`, outside KhulnaSoft: a token minted with the KhulnaSoft CLI ([[architecture#Crates#khulnasoft-core#Context#Local Refresh]]).
 
 - The file comes before the environment variable because it is the source that rotates: the variable is fixed for the life of the process, so on a runtime that sets both, a fresher file token must not lose to a static one.
 - An environment token with less than 15 minutes left yields to step 4 when it has one, so a long-running process picks up a fresh one in time; with nothing fresher it is still used while valid.
@@ -99,11 +99,11 @@ khulnasoft-core holds no global state: there is no process-wide pool.
 - A token that is not a JWT has no expiry to check and is passed on as is.
 - Nothing found is `MissingCredentials`, naming the fix; a failed mint is `CredentialsUnavailable` (retrying may help) or `MissingCredentials` (no CLI, no login, or a failure the CLI reports as not retryable).
 
-The token file is read through `tokio::fs`, its last token kept behind a `std::sync::Mutex` that is never held across the read; it is re-read every 5 minutes, and 60 s before its token expires if that is sooner, and at most every 30 s after a failed read or inside that final 60 s; a failed re-read keeps serving the last token while it is valid. A rotation is picked up within 5 minutes, so the platform should rotate the file at least that long before the current token's `exp` (Khulnasoft's tokens last about 2 hours and rotate about hourly).
+The token file is read through `tokio::fs`, its last token kept behind a `std::sync::Mutex` that is never held across the read; it is re-read every 5 minutes, and 60 s before its token expires if that is sooner, and at most every 30 s after a failed read or inside that final 60 s; a failed re-read keeps serving the last token while it is valid. A rotation is picked up within 5 minutes, so the platform should rotate the file at least that long before the current token's `exp` (KhulnaSoft's tokens last about 2 hours and rotate about hourly).
 
 ##### Local Refresh
 
-Outside Khulnasoft (`KHULNASOFT` unset) a token is minted with the developer's Khulnasoft CLI, so `khulnasoft link` and `khulnasoft login` are the only setup.
+Outside KhulnaSoft (`KHULNASOFT` unset) a token is minted with the developer's KhulnaSoft CLI, so `khulnasoft link` and `khulnasoft login` are the only setup.
 
 Feature `local-refresh` (off by default) adds [[crates/khulnasoft-core/src/context/refresh.rs#LocalRefresh]] to every context, unless built `without_local_refresh()`. `ContextBuilder::local_refresh(LocalRefresh::builder()…build())` sets the CLI executable, its timeout, the default project and team, and directories. Deployed code can leave the feature out, and with it all of the project discovery, cache and CLI runs. The `without_local_refresh()` opt-outs (on the context builders and per lookup) exist with or without the feature, doing nothing without it: features unify across the dependency graph and a dependent crate cannot test khulnasoft-core's, so code that may be built either way must be able to call them.
 
@@ -113,7 +113,7 @@ Feature `local-refresh` (off by default) adds [[crates/khulnasoft-core/src/conte
 4. A failed mint pauses minting for 30 s, whether or not a cached token exists: lookups in that window get the same failure or the still-valid cached token, without running the CLI again. A failure about the CLI or its login (not found, failing to start, timed out, `login_required`) pauses every target; any other pauses only that project and team.
 5. The token is written to a new `0600` file (in a `0700` directory if one is created) and renamed into place, on the blocking pool, so another local user never gets a window to open it and readers never see a partial file.
 
-The disk cache holds only the linked project's tokens, named by its id, which is globally unique and the name other Khulnasoft tools share. Tokens for an explicit `project` or `team` are kept in memory, keyed by both (at most 16 targets): a slug names a project only within its team, so one file per slug could hand one team's token to another.
+The disk cache holds only the linked project's tokens, named by its id, which is globally unique and the name other KhulnaSoft tools share. Tokens for an explicit `project` or `team` are kept in memory, keyed by both (at most 16 targets): a slug names a project only within its team, so one file per slug could hand one team's token to another.
 
 The CLI owns its login: where it is stored (file or OS keyring), refreshing an expired one, and DPoP logins whose key only the CLI holds. Nothing here reads or writes the CLI's files, and the process environment is never modified (`set_var` is `unsafe`).
 
@@ -131,7 +131,7 @@ The CLI is run like any subprocess from library code that the developer did not 
 
 ###### Directories
 
-The token cache follows one rule, so every Khulnasoft tool sharing it resolves the same path; `data_dir` overrides it. It comes from the context's environment snapshot, so it is testable without touching the process.
+The token cache follows one rule, so every KhulnaSoft tool sharing it resolves the same path; `data_dir` overrides it. It comes from the context's environment snapshot, so it is testable without touching the process.
 
 - **Token cache** (`com.khulnasoft.token/`): `XDG_DATA_HOME` (absolute) on every platform, else `~/Library/Application Support` (macOS), `%LOCALAPPDATA%` (Windows) or `~/.local/share`.
 
@@ -158,7 +158,7 @@ Anything else is `MissingCredentials`, saying to run `khulnasoft link` and `khul
 
 ### khulnasoft-blob
 
-The Khulnasoft Blob SDK. Async on tokio; behaviour follows [[blob]].
+The KhulnaSoft Blob SDK. Async on tokio; behaviour follows [[blob]].
 
 It lives in `crates/khulnasoft-blob`, publishes as `khulnasoft-blob` ([[releases#Repository Setup#Crate Names]]) and is imported as `khulnasoft_blob`.
 
@@ -173,7 +173,7 @@ Modules:
 - `types`, `body`, `pathname` (validation, blob URLs; `http(s)://` recognised case-insensitively), `timefmt` (`time` and `httpdate` parsing behind `SystemTime`), `idle` (Blob's use of core's `transfer`: the storage allowance), `progress` (`UploadProgress` and the lock-free counters behind `on_progress`).
 - Wire-level tests use hyper for HTTP request framing and ordinary responses over plain HTTP or the existing throwaway-CA TLS listener; only deliberate dropped, stalled and partial responses use raw sockets.
 
-Examples, one per feature area so each stays short: `quickstart`, `upload_options`, `list`, `private`, `files`, `multipart`, `configure`, `oidc` (a Khulnasoft OIDC token and `BLOB_STORE_ID`, per request) and `sync`, a complete concurrent program. The crate docs index them.
+Examples, one per feature area so each stays short: `quickstart`, `upload_options`, `list`, `private`, `files`, `multipart`, `configure`, `oidc` (a KhulnaSoft OIDC token and `BLOB_STORE_ID`, per request) and `sync`, a complete concurrent program. The crate docs index them.
 
 - Each runs against a real store with `BLOB_READ_WRITE_TOKEN` under `examples/<name>/` and deletes what it creates, remote and local. Examples that read back use a fresh pathname per run (`add_random_suffix`): the CDN can serve stale misses for a deleted and re-created pathname. Local temporary files are created exclusively (`create_new`) under per-run names.
 - They follow library lint rules (no `unwrap`), propagating errors with `?` from `main`, and use only existing dev-dependencies.
@@ -183,7 +183,7 @@ Still planned: see [[blob#Implementation Status]].
 
 ### khulnasoft-drives
 
-The Khulnasoft Drives SDK, behaviour in [[drives]]. It lives in `crates/khulnasoft-drives` and is imported as `khulnasoft_drives`.
+The KhulnaSoft Drives SDK, behaviour in [[drives]]. It lives in `crates/khulnasoft-drives` and is imported as `khulnasoft_drives`.
 
 - `client`: [[crates/khulnasoft-drives/src/client.rs#DriveClient]] and its builder (API URL, credentials, timeout, retry, default region).
 - `request`: the one path every call takes: credentials once per operation, team and project scope, retries through [[crates/khulnasoft-core/src/retry.rs#RetryPolicy#run]], bounded body reads (1 MiB), JSON decoding.
@@ -194,7 +194,7 @@ It is a crate of its own, not part of the sandbox crate, as in khulnasoft-py and
 
 ### khulnasoft-sandbox
 
-The Khulnasoft Sandbox SDK, behaviour and plan in [[sandbox]]. It lives in `crates/khulnasoft-sandbox`, is imported as `khulnasoft_sandbox`, and so far covers lifecycle, network policies, snapshots ([[sandbox#Rust Design#Snapshots]]), commands and their output streams, and native file transfers.
+The KhulnaSoft Sandbox SDK, behaviour and plan in [[sandbox]]. It lives in `crates/khulnasoft-sandbox`, is imported as `khulnasoft_sandbox`, and so far covers lifecycle, network policies, snapshots ([[sandbox#Rust Design#Snapshots]]), commands and their output streams, and native file transfers.
 
 - `client`: [[crates/khulnasoft-sandbox/src/client.rs#SandboxClient]] and its builder (API URL, credentials, timeout, retry, default region). Credentials are core's [[architecture#Crates#khulnasoft-core#Project Credentials]] under their own names.
 - `request`: the one path every call takes, as in khulnasoft-drives, with the project where each endpoint wants it (`projectId`, `project`, the body, or nowhere) and a 4 MiB response cap. Each call picks a retry mode (transient, read, unsent-only for starting a command, or never for the streamed run) and may drop the attempt timeout; `open_stream` sends a command stream request with that mode and checks the response's content type; `open_body` opens a file read the same way without the check, and `upload` sends a streamed request body once, bounded by inactivity.
@@ -210,13 +210,13 @@ It takes khulnasoft-core's [[crates/khulnasoft-core/src/region.rs#Region]], re-e
 
 ### khulnasoft-oidc
 
-Khulnasoft OIDC for applications: a thin wrapper re-exporting khulnasoft-core's `oidc` module with feature `oidc-exchange` on; behaviour follows [[oidc]].
+KhulnaSoft OIDC for applications: a thin wrapper re-exporting khulnasoft-core's `oidc` module with feature `oidc-exchange` on; behaviour follows [[oidc]].
 
 It lives in `crates/khulnasoft-oidc` and is imported as `khulnasoft_oidc`. It has no logic of its own: the exchange is in core so service crates that need a token for their own audience can use it, and no service crate depends on khulnasoft-oidc.
 
 ### khulnasoft-cache
 
-The Khulnasoft Runtime Cache SDK, behaviour in [[runtime-cache]]. It lives in `crates/khulnasoft-cache` and is imported as `khulnasoft_cache`, named like khulnasoft-py's `khulnasoft-cache` package rather than the product.
+The KhulnaSoft Runtime Cache SDK, behaviour in [[runtime-cache]]. It lives in `crates/khulnasoft-cache` and is imported as `khulnasoft_cache`, named like khulnasoft-py's `khulnasoft-cache` package rather than the product.
 
 - `client`: [[crates/khulnasoft-cache/src/client.rs#RuntimeCacheClient]] and its builder, the environment configuration and key hashing.
 - `ops`: one request builder per operation (`get`, `set`, `delete`, `expire_tags`), each with `send()` and `IntoFuture`, and the one request path they share (platform headers, timeout, no retries).
@@ -234,4 +234,4 @@ It contains no logic of its own: `khulnasoft::blob` is `khulnasoft_blob`, `khuln
 
 ## Interface Shape
 
-Behaviour follows Khulnasoft's other SDKs; interface shape follows Rust conventions. See [[api-design]] for the rules and the deviation log.
+Behaviour follows KhulnaSoft's other SDKs; interface shape follows Rust conventions. See [[api-design]] for the rules and the deviation log.

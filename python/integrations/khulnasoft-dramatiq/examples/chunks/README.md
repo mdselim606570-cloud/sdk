@@ -1,6 +1,6 @@
 # Dramatiq chunks app
 
-Deploy this directory as a Khulnasoft app:
+Deploy this directory as a KhulnaSoft app:
 
 ```bash
 cd integrations/khulnasoft-dramatiq/examples/chunks
@@ -35,7 +35,7 @@ queued chunk group
 entrypoint = "worker:broker"
 ```
 
-The Khulnasoft build introspects the Dramatiq broker's declared queues, including
+The KhulnaSoft build introspects the Dramatiq broker's declared queues, including
 their delay queues, and compiles the subscriber into a queue-triggered
 function; no `khulnasoft.json` trigger configuration is needed. The FastAPI
 sender in `main.py` uses a Dramatiq message group:
@@ -44,5 +44,5 @@ sender in `main.py` uses a Dramatiq message group:
 group(starmap(add.message, zip(range(100), range(100), strict=False))).run()
 ```
 
-Tasks publish through the Khulnasoft Queue broker and store results with the
-Khulnasoft Runtime Cache result backend.
+Tasks publish through the KhulnaSoft Queue broker and store results with the
+KhulnaSoft Runtime Cache result backend.

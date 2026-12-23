@@ -1,9 +1,9 @@
 ---
 name: khulnasoft-rs-blocking
-description: Use the tokio-only Khulnasoft Rust SDK (khulnasoft-blob, khulnasoft-oidc, khulnasoft-core) from synchronous code by dispatching to a tokio runtime. Use when writing or migrating scripts, CLIs, sync libraries or thread-based programs that call the SDK without being async themselves, when replacing `khulnasoft_blob::blocking`, or when a paginated listing, download or upload has to be consumed as an `Iterator`, `io::Read` or `io::Write`.
+description: Use the tokio-only KhulnaSoft Rust SDK (khulnasoft-blob, khulnasoft-oidc, khulnasoft-core) from synchronous code by dispatching to a tokio runtime. Use when writing or migrating scripts, CLIs, sync libraries or thread-based programs that call the SDK without being async themselves, when replacing `khulnasoft_blob::blocking`, or when a paginated listing, download or upload has to be consumed as an `Iterator`, `io::Read` or `io::Write`.
 ---
 
-# Calling the Khulnasoft Rust SDK from blocking code
+# Calling the KhulnaSoft Rust SDK from blocking code
 
 The SDK is async on tokio and has no synchronous API. Blocking code can still
 use it by running SDK futures on a tokio runtime with `block_on`. The setup

@@ -1,13 +1,13 @@
-# Khulnasoft Queue Python examples
+# KhulnaSoft Queue Python examples
 
 These examples cover both deployable push-delivery apps and runnable polling
 scripts. Deployable examples live in subdirectories. Polling examples are
 single Python scripts because polling consumers are long-running processes, not
-Khulnasoft Functions.
+KhulnaSoft Functions.
 
 ## Deploy an Example
 
-Deploy an example by using the example directory as the Khulnasoft project root:
+Deploy an example by using the example directory as the KhulnaSoft project root:
 
 ```bash
 cd src/khulnasoft-queue/examples/typed_pydantic
@@ -16,8 +16,8 @@ vc deploy
 ```
 
 After deployment, send a message with the module CLI from an environment that
-has Khulnasoft Queue credentials. Use `--region iad1` for local sends outside
-Khulnasoft:
+has KhulnaSoft Queue credentials. Use `--region iad1` for local sends outside
+KhulnaSoft:
 
 ```bash
 uv run --project ../.. python -m khulnasoft.queue send --region iad1 --topic typed-orders --json '{"order_id":"ord_123","total_cents":2500}'
@@ -36,7 +36,7 @@ uv run --project ../.. python -m khulnasoft.queue send --region iad1 --topic typ
 
 ## Polling Scripts
 
-Run polling examples from the workspace root after linking a Khulnasoft project and
+Run polling examples from the workspace root after linking a KhulnaSoft project and
 pulling environment variables:
 
 ```bash

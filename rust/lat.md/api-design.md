@@ -1,12 +1,12 @@
 # API Design
 
-khulnasoft-rs interfaces are designed to be idiomatic Rust. Khulnasoft SDKs in other languages are references for behaviour, never templates for interface shape.
+khulnasoft-rs interfaces are designed to be idiomatic Rust. KhulnaSoft SDKs in other languages are references for behaviour, never templates for interface shape.
 
 ## Behaviour Parity, Not Interface Parity
 
-Match what other Khulnasoft SDKs *do* on the wire. Do not copy how they *look* to their users.
+Match what other KhulnaSoft SDKs *do* on the wire. Do not copy how they *look* to their users.
 
-Must match: endpoints, headers, request and response formats, retry rules, defaults, environment variables, and error semantics. Users and Khulnasoft support expect the same behaviour from every SDK.
+Must match: endpoints, headers, request and response formats, retry rules, defaults, environment variables, and error semantics. Users and KhulnaSoft support expect the same behaviour from every SDK.
 
 Free to differ: names, module layout, call shapes, types, and how options, errors, sync/async and pagination are expressed. When another language's idiom has no natural Rust equivalent, design the Rust way and record it in [[api-design#Deviation Log]]; never "fix" a logged deviation back toward another language's shape.
 
@@ -34,7 +34,7 @@ Follow the Rust API Guidelines and the conventions of popular Rust SDKs: google-
   - Entity results use explicit construction rather than invented required metadata; meaningful collection/configuration defaults remain allowed. See [[api-design#Response Construction]] for the distinction. Live response wrappers use `http::Response` constructors (`GetBlob::from_response`).
   - Every result that names a blob, downloads included, converts into `BlobRef`, so it can be passed to the next operation.
 - **Exports**: the crate root holds every type users name (clients, builders of clients, inputs, results, streams, errors); `ops` holds only request builders. Constants are associated consts on the client (`BlobClient::DEFAULT_TIMEOUT`), not loose crate-level items.
-- **Naming**: Rust conventions (`snake_case`, `into_`/`as_`/`to_` prefixes, no `get_` prefixes on getters). Use Khulnasoft's domain terms (blob, pathname, store) rather than another SDK's spelling.
+- **Naming**: Rust conventions (`snake_case`, `into_`/`as_`/`to_` prefixes, no `get_` prefixes on getters). Use KhulnaSoft's domain terms (blob, pathname, store) rather than another SDK's spelling.
 
 ## Response Construction
 
@@ -78,7 +78,7 @@ All retries go through [[crates/khulnasoft-core/src/retry.rs#RetryPolicy#run]]; 
 
 ## Deviation Log
 
-Intentional interface differences from other-language Khulnasoft SDKs, so future work does not "fix" them back.
+Intentional interface differences from other-language KhulnaSoft SDKs, so future work does not "fix" them back.
 
 | Other SDKs | khulnasoft-rs | Why |
 |---|---|---|

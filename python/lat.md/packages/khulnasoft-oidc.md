@@ -1,12 +1,12 @@
 # khulnasoft-oidc
 
-Resolves the Khulnasoft OIDC token for outbound calls, combines it into credentials, and verifies inbound OIDC tokens.
+Resolves the KhulnaSoft OIDC token for outbound calls, combines it into credentials, and verifies inbound OIDC tokens.
 
 Lives in [[src/khulnasoft-oidc]] and is exposed as [[src/khulnasoft-oidc/khulnasoft/oidc/__init__.py|khulnasoft.oidc]], with async twins in [[src/khulnasoft-oidc/khulnasoft/oidc/aio.py|khulnasoft.oidc.aio]]. The resolution order shared by every service is summarized in [[runtime#OIDC credentials]].
 
 ## Token resolution
 
-Lookup prefers ambient sources and refreshes from the Khulnasoft CLI only in a linked local project.
+Lookup prefers ambient sources and refreshes from the KhulnaSoft CLI only in a linked local project.
 
 [[src/khulnasoft-oidc/khulnasoft/oidc/token.py#get_khulnasoft_oidc_token_from_context]] checks the request header, then `KHULNASOFT_OIDC_TOKEN`, then the file named by `KHULNASOFT_OIDC_TOKEN_FILE`. A header token is cached and reused while it is unexpired, so a later call in a different context still finds a token.
 
@@ -26,9 +26,9 @@ Services that need project scope get a token plus project and team IDs from one 
 
 Inbound token verification is deliberately narrow, because the known JWT failures in this space are algorithm or key confusion bugs.
 
-[[src/khulnasoft-oidc/khulnasoft/oidc/verify.py#verify_khulnasoft_oidc_token]] accepts only RS256, pins the issuer to Khulnasoft's OIDC service (including team-scoped issuers), and resolves keys by `kid` from a constant JWKS URL. Claims are checked only after the signature verifies. The JWKS is cached with a rate-limited refetch, so an attacker cycling unknown `kid` values cannot force a fetch per request.
+[[src/khulnasoft-oidc/khulnasoft/oidc/verify.py#verify_khulnasoft_oidc_token]] accepts only RS256, pins the issuer to KhulnaSoft's OIDC service (including team-scoped issuers), and resolves keys by `kid` from a constant JWKS URL. Claims are checked only after the signature verifies. The JWKS is cached with a rate-limited refetch, so an attacker cycling unknown `kid` values cannot force a fetch per request.
 
-Passing `issuer="passport"` pins the issuer to Khulnasoft Passport instead, for [[khulnasoft-passport]]. The issuer is chosen from a closed set rather than given as a URL, so a caller can never widen verification beyond Khulnasoft's issuers.
+Passing `issuer="passport"` pins the issuer to KhulnaSoft Passport instead, for [[khulnasoft-passport]]. The issuer is chosen from a closed set rather than given as a URL, so a caller can never widen verification beyond KhulnaSoft's issuers.
 
 It fails closed: if the expected project or environment cannot be resolved from arguments, `KHULNASOFT_PROJECT_ID`, or `KHULNASOFT_TARGET_ENV`/`KHULNASOFT_ENV`, every token is rejected. Verification needs the `verify` extra, and `cryptography` is never imported without it.
 

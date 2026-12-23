@@ -1,6 +1,6 @@
 # khulnasoft-drives
 
-Python SDK for Khulnasoft Drives: named persistent filesystems that belong to one
+Python SDK for KhulnaSoft Drives: named persistent filesystems that belong to one
 project and one region, and mount into sandboxes created with
 [`khulnasoft-sandbox`](https://pypi.org/project/khulnasoft-sandbox/).
 
@@ -37,7 +37,7 @@ asyncio.run(main())
 ```
 
 `get_or_create_drive` omits `region` by default, leaving placement to the API.
-Pass `CURRENT_REGION` to use the current Khulnasoft Function's region.
+Pass `CURRENT_REGION` to use the current KhulnaSoft Function's region.
 
 A missing Drive raises `DriveApiError` with `status_code == 404`. Known
 management error codes also have subclasses, including `DriveNotInitializedError`,
@@ -219,7 +219,7 @@ for item in drives.query_drives():
 
 ## Credentials
 
-Requests use the Khulnasoft OIDC token of the deployment, or `KHULNASOFT_TOKEN`,
+Requests use the KhulnaSoft OIDC token of the deployment, or `KHULNASOFT_TOKEN`,
 `KHULNASOFT_TEAM_ID`, and `KHULNASOFT_PROJECT_ID`. Locally, `khulnasoft env pull` provides
 an OIDC token for a linked project. Drives always belong to the project the
 credentials resolve to.

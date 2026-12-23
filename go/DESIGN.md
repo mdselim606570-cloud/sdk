@@ -1,6 +1,6 @@
 # SDK design conventions
 
-Rules for modules that wrap a Khulnasoft API in a client, taken from the API shape `blob` settled on. Add a rule when a new module needs one. Examples are from the `blob` package.
+Rules for modules that wrap a KhulnaSoft API in a client, taken from the API shape `blob` settled on. Add a rule when a new module needs one. Examples are from the `blob` package.
 
 ## Constructors
 

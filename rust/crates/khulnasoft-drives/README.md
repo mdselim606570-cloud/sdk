@@ -1,6 +1,6 @@
 # khulnasoft-drives
 
-Rust SDK for Khulnasoft Drives: named persistent filesystems that belong to one project and one region, and mount into Khulnasoft Sandboxes.
+Rust SDK for KhulnaSoft Drives: named persistent filesystems that belong to one project and one region, and mount into KhulnaSoft Sandboxes.
 
 > **Experimental alpha.** This SDK is in early development and is published
 > only as alpha prereleases (`0.1.0-alpha.N`). Any release, including the next
@@ -45,11 +45,11 @@ async fn run() -> khulnasoft_drives::Result<()> {
 ```
 
 Without a region, the API places a new Drive; `Region::Current` uses the
-current Khulnasoft Function's region (`KHULNASOFT_REGION`).
+current KhulnaSoft Function's region (`KHULNASOFT_REGION`).
 
 ## Credentials
 
-Requests use the context's Khulnasoft OIDC token, for the project and team it
+Requests use the context's KhulnaSoft OIDC token, for the project and team it
 names (or `KHULNASOFT_PROJECT_ID` and `KHULNASOFT_TEAM_ID`), else `KHULNASOFT_TOKEN`,
 `KHULNASOFT_PROJECT_ID` and `KHULNASOFT_TEAM_ID`. Locally, `khulnasoft env pull` provides
 an OIDC token for a linked project. Drives always belong to the project the
@@ -62,7 +62,7 @@ use khulnasoft_drives::DriveClient;
 
 fn client(ctx: &Context) -> khulnasoft_drives::Result<DriveClient> {
     DriveClient::builder(ctx)
-        .credentials(DriveCredentials::new("a Khulnasoft token", "team_...", "prj_..."))
+        .credentials(DriveCredentials::new("a KhulnaSoft token", "team_...", "prj_..."))
         .build()
 }
 ```

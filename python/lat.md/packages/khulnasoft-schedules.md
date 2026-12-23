@@ -1,6 +1,6 @@
 # khulnasoft-schedules
 
-Client for Khulnasoft Schedules: declares schedules in code, manages them through the Schedules API, and reads the current firing.
+Client for KhulnaSoft Schedules: declares schedules in code, manages them through the Schedules API, and reads the current firing.
 
 Lives in [[src/khulnasoft-schedules]] and is exposed as [[src/khulnasoft-schedules/khulnasoft/schedules/__init__.py|khulnasoft.schedules]] (async) and [[src/khulnasoft-schedules/khulnasoft/schedules/sync.py|khulnasoft.schedules.sync]], which use identical names and arguments. It follows the TypeScript `@khulnasoft/schedules` wire contract, as of version 0.0.3.
 
@@ -22,7 +22,7 @@ A schedule fires on a cron cadence or once at a wall-clock time in an IANA timez
 
 ## Credentials
 
-Requests send the deployment's Khulnasoft OIDC token, unless the session's options supply a `credentials_factory` or `khulnasoft dev` serves a local API.
+Requests send the deployment's KhulnaSoft OIDC token, unless the session's options supply a `credentials_factory` or `khulnasoft dev` serves a local API.
 
 [[src/khulnasoft-schedules/khulnasoft/schedules/_internal/options.py#SchedulesServiceOptions]] takes an async factory and [[src/khulnasoft-schedules/khulnasoft/schedules/_internal/options.py#SyncSchedulesServiceOptions]] a plain one, which `khulnasoft.schedules.sync` exports as `SchedulesServiceOptions`. A fixed token is `static_credentials_factory(token)`, from either module.
 

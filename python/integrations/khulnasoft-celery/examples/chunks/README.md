@@ -1,6 +1,6 @@
 # Celery chunks app
 
-Deploy this directory as a Khulnasoft app:
+Deploy this directory as a KhulnaSoft app:
 
 ```bash
 cd integrations/khulnasoft-celery/examples/chunks
@@ -35,7 +35,7 @@ queued chunk group <group-id>
 entrypoint = "worker:celery_app"
 ```
 
-The Khulnasoft build introspects the Celery app's queues and compiles the
+The KhulnaSoft build introspects the Celery app's queues and compiles the
 subscriber into a queue-triggered function; no `khulnasoft.json` trigger
 configuration is needed. The FastAPI sender in `main.py` uses Celery canvas
 chunks:

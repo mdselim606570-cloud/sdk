@@ -1,6 +1,6 @@
 # khulnasoft-core
 
-Shared plumbing for the [Khulnasoft Rust SDKs](https://github.com/khulnasoft/sdk):
+Shared plumbing for the [KhulnaSoft Rust SDKs](https://github.com/khulnasoft/sdk):
 connection pools with portable TLS defaults, retries with backoff, zeroizing
 credentials and error types.
 

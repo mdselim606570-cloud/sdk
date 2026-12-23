@@ -1,6 +1,6 @@
 # Cache
 
-`khulnasoft.cache` exposes runtime cache helpers for Khulnasoft Python applications.
+`khulnasoft.cache` exposes runtime cache helpers for KhulnaSoft Python applications.
 
 Use `get_cache()` for synchronous code and `khulnasoft.cache.aio.get_cache()` for
 async code. When runtime cache environment variables are unavailable, cache

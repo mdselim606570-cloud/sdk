@@ -1,6 +1,6 @@
 # khulnasoft-headers
 
-Context-local store for the current request's Khulnasoft headers, plus IP and geolocation helpers that read them.
+Context-local store for the current request's KhulnaSoft headers, plus IP and geolocation helpers that read them.
 
 Lives in [[src/khulnasoft-headers]] and is exposed as [[src/khulnasoft-headers/khulnasoft/headers/__init__.py|khulnasoft.headers]]. It has no dependencies, so every other package can depend on it.
 
@@ -14,6 +14,6 @@ One context variable holds the request headers, so a framework registers them on
 
 ## Geolocation and IP
 
-Request metadata helpers decode the headers Khulnasoft's edge adds, matching the TypeScript SDK's names and behavior.
+Request metadata helpers decode the headers KhulnaSoft's edge adds, matching the TypeScript SDK's names and behavior.
 
-[[src/khulnasoft-headers/khulnasoft/headers/__init__.py#geolocation]] returns city, country, flag emoji, region, coordinates, and postal code. The city is URL-decoded, and the Khulnasoft region is derived from the `x-khulnasoft-id` request ID. [[src/khulnasoft-headers/khulnasoft/headers/__init__.py#ip_address]] reads `x-real-ip`. Both accept a request object or a plain header mapping.
+[[src/khulnasoft-headers/khulnasoft/headers/__init__.py#geolocation]] returns city, country, flag emoji, region, coordinates, and postal code. The city is URL-decoded, and the KhulnaSoft region is derived from the `x-khulnasoft-id` request ID. [[src/khulnasoft-headers/khulnasoft/headers/__init__.py#ip_address]] reads `x-real-ip`. Both accept a request object or a plain header mapping.

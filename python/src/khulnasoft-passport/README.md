@@ -1,6 +1,6 @@
 # Passport
 
-`khulnasoft.passport` reads and verifies [Khulnasoft Passport](https://khulnasoft.com/docs)
+`khulnasoft.passport` reads and verifies [KhulnaSoft Passport](https://khulnasoft.com/docs)
 identities in Python functions.
 
 ```bash
@@ -30,11 +30,11 @@ async def me():
     }
 ```
 
-`get_identity()` reads the `x-khulnasoft-oidc-passport-token` header that Khulnasoft adds
+`get_identity()` reads the `x-khulnasoft-oidc-passport-token` header that KhulnaSoft adds
 after Passport authenticates the visitor, falling back to the `_khulnasoft_passport`
 cookie. A session too large for one cookie is split across several, and is
 reassembled and checksummed before it is verified. With no arguments, it reads
-the headers the Khulnasoft Python runtime records for the current request. You can
+the headers the KhulnaSoft Python runtime records for the current request. You can
 also pass the request, or its headers, explicitly:
 
 ```python
@@ -42,9 +42,9 @@ identity = await get_identity(request)
 identity = await get_identity(request.headers, cookies=request.cookies)
 ```
 
-A token from the request is always verified against Khulnasoft's OIDC JWKS. Only the
+A token from the request is always verified against KhulnaSoft's OIDC JWKS. Only the
 Passport issuer, `https://passport.khulnasoft.com/<owner>`, is accepted, and the
-token must have the Passport shape, so a regular Khulnasoft OIDC token is never
+token must have the Passport shape, so a regular KhulnaSoft OIDC token is never
 accepted as a Passport identity.
 
 By default the token must match this deployment's project and environment, read
@@ -69,11 +69,11 @@ minted for any project:
 - An unverified debugging token is accepted only in local development by default.
   See [Local development](#local-development).
 - The synthesized development identity is opt-in with `KHULNASOFT_PASSPORT_DEV=1`
-  rather than on by default, so a process that is merely not on Khulnasoft, such as
+  rather than on by default, so a process that is merely not on KhulnaSoft, such as
   a self-hosted server, never authenticates every visitor as a test user.
 - Local identities are set with the `local_identity()` context manager or
   `KHULNASOFT_PASSPORT_IDENTITY` rather than `getIdentity` options, and are ignored
-  on Khulnasoft deployments other than `KHULNASOFT_ENV=development`.
+  on KhulnaSoft deployments other than `KHULNASOFT_ENV=development`.
 - `identity.project` is set only when the token names a project ID, which every
   verified token does, so `identity.project.id` is never `None`.
 - In `PassportDevelopmentIdentity`, an explicit `None` clears a field its
@@ -138,14 +138,14 @@ async def orders(request: Request):
 ```
 
 Unlike `get_identity()`, `verify_identity()` always verifies and never falls back
-to a local identity. If the token was minted by a different Khulnasoft project than
+to a local identity. If the token was minted by a different KhulnaSoft project than
 the backend verifying it, pass the source project's `project_id` and
 `environment`.
 
 ## Local development
 
 Local development usually has no Passport header or cookie, because Passport
-creates them in Khulnasoft's edge network, so `get_identity()` returns `None` there.
+creates them in KhulnaSoft's edge network, so `get_identity()` returns `None` there.
 To work locally as a signed-in visitor, opt in to a synthesized test identity:
 
 ```bash
@@ -203,7 +203,7 @@ can also be given as JSON in `KHULNASOFT_PASSPORT_IDENTITY`. The identity set wi
 `local_identity()` comes first, then `KHULNASOFT_PASSPORT_IDENTITY`, then the
 `KHULNASOFT_PASSPORT_DEV=1` test identity.
 
-None of these is used on a Khulnasoft deployment unless `KHULNASOFT_ENV=development`,
+None of these is used on a KhulnaSoft deployment unless `KHULNASOFT_ENV=development`,
 and none is verified, so `identity.verified` is `False`.
 
 To debug with a real token copied from a deployed request, pass it directly or
@@ -214,7 +214,7 @@ unless you pass `verify=True`:
 identity = await get_identity(token=copied_token)
 ```
 
-Unverified tokens are accepted only in local development. On a Khulnasoft
+Unverified tokens are accepted only in local development. On a KhulnaSoft
 deployment, other than `KHULNASOFT_ENV=development`, an unverified token raises
 `PassportIdentityError`, including one left in `KHULNASOFT_PASSPORT_TOKEN`. In
 deployed code, use `verify_identity()` or pass `verify=True` to verify explicit

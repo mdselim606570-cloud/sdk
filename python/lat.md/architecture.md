@@ -1,6 +1,6 @@
 # Architecture
 
-The Python SDK for Khulnasoft is a uv workspace of small distributions that together populate one `khulnasoft` import namespace.
+The Python SDK for KhulnaSoft is a uv workspace of small distributions that together populate one `khulnasoft` import namespace.
 
 Each distribution can be installed, versioned, and released on its own, while users still write `from khulnasoft import ...`. Workspace members are declared in [[pyproject.toml]] as everything under `src/` and `integrations/`.
 

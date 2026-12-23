@@ -1,6 +1,6 @@
 # khulnasoft-internal-core
 
-Shared runtime for Khulnasoft service packages, installed only as their dependency: sessions, HTTP transports, sync/async bridging, and errors.
+Shared runtime for KhulnaSoft service packages, installed only as their dependency: sessions, HTTP transports, sync/async bridging, and errors.
 
 Lives in [[src/khulnasoft-internal-core]]. Most of it is under `khulnasoft._internal.core`. It also contributes the public [[src/khulnasoft-internal-core/khulnasoft/api/__init__.py|khulnasoft.api]] (the session context) and [[src/khulnasoft-internal-core/khulnasoft/errors/__init__.py|khulnasoft.errors]] (shared exception types) namespace portions.
 
@@ -28,7 +28,7 @@ Transports are the only place HTTP requests are built and sent, so service code 
 
 Finishing a request stream returns the server's response even when the server stopped reading early and a prior write failed, so callers can map the real error instead of a broken pipe. A success response that arrives before the body is complete raises `anyio.BrokenResourceError` rather than looking like a finished upload.
 
-[[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/retry.py#RetryPolicy]] describes retry behavior. [[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/transport.py#NO_READ_TIMEOUT]] disables only the request read timeout, preserving client connection, write, and pool limits without mutating client defaults. [[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/transport.py#extract_structured_error]] normalizes Khulnasoft API error bodies for the services that wrap them.
+[[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/retry.py#RetryPolicy]] describes retry behavior. [[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/transport.py#NO_READ_TIMEOUT]] disables only the request read timeout, preserving client connection, write, and pool limits without mutating client defaults. [[src/khulnasoft-internal-core/khulnasoft/_internal/core/http/transport.py#extract_structured_error]] normalizes KhulnaSoft API error bodies for the services that wrap them.
 
 ### Legacy httpx compatibility
 

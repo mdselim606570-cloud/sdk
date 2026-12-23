@@ -1,6 +1,6 @@
-# Khulnasoft Project Routes
+# KhulnaSoft Project Routes
 
-Manage project-level routing rules through the Khulnasoft API. All operations are
+Manage project-level routing rules through the KhulnaSoft API. All operations are
 available through synchronous and asynchronous clients.
 
 Changes always stage first. Publish them by promoting the staged version.
@@ -10,10 +10,10 @@ Changes always stage first. Publish them by promoting the staged version.
 Author routes with `RewriteRoute`, `RedirectRoute`, or `SetStatusRoute`:
 
 ```python
-from khulnasoft.client import Khulnasoft
+from khulnasoft.client import KhulnaSoft
 from khulnasoft.project_routes import RedirectRoute, RewriteRoute, SetStatusRoute
 
-khulnasoft = Khulnasoft(access_token="...")
+khulnasoft = KhulnaSoft(access_token="...")
 
 added = khulnasoft.project_routes.add_route(
     project_id="prj_123",
@@ -127,5 +127,5 @@ refined = khulnasoft.project_routes.generate_route(
 Failed requests raise `ProjectRoutesError` with `status_code`, the API error
 `code` (for example `routes_limit_exceeded`), and the parsed `response_body`.
 
-Use `AsyncKhulnasoft` for the equivalent asynchronous API, or the module-level
+Use `AsyncKhulnaSoft` for the equivalent asynchronous API, or the module-level
 functions in `khulnasoft.project_routes.aio`.

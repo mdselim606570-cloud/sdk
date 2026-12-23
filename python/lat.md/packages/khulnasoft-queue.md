@@ -1,6 +1,6 @@
 # khulnasoft-queue
 
-Client for Khulnasoft Queues: publish to topics, consume through push-triggered Functions or polling, and emulate the service locally.
+Client for KhulnaSoft Queues: publish to topics, consume through push-triggered Functions or polling, and emulate the service locally.
 
 Lives in [[src/khulnasoft-queue]] and is exposed as [[src/khulnasoft-queue/khulnasoft/queue/__init__.py|khulnasoft.queue]] (async) and [[src/khulnasoft-queue/khulnasoft/queue/sync.py|khulnasoft.queue.sync]]. [[khulnasoft-workflow]] and every framework integration build on it.
 
@@ -29,11 +29,11 @@ Configuration resolves from arguments first, then the environment:
 
 ## Subscriptions
 
-`@subscribe` declares handlers in a process-wide registry, which both push delivery and the Khulnasoft build read.
+`@subscribe` declares handlers in a process-wide registry, which both push delivery and the KhulnaSoft build read.
 
 [[src/khulnasoft-queue/khulnasoft/queue/_internal/subscribers.py#subscribe]] records a [[src/khulnasoft-queue/khulnasoft/queue/_internal/subscribers.py#Subscription]] for a topic and consumer group, along with delivery tuning: `retry_after`, `initial_delay`, `max_concurrency`, and `max_attempts`. Topic patterns ending in `*` match prefixes, and a bare `*` is a catch-all. Overlapping registrations raise `DuplicateSubscriptionError`. Handlers are held by weak reference, so registering does not keep a function alive.
 
-A project declares a subscriber entrypoint under `[[tool.khulnasoft.subscribers]]` in `pyproject.toml`. At build time, Khulnasoft imports that module, reads its registered subscriptions, and compiles them into a queue-triggered Function, so no `khulnasoft.json` trigger configuration is needed. The framework integrations register their own queues in this same registry.
+A project declares a subscriber entrypoint under `[[tool.khulnasoft.subscribers]]` in `pyproject.toml`. At build time, KhulnaSoft imports that module, reads its registered subscriptions, and compiles them into a queue-triggered Function, so no `khulnasoft.json` trigger configuration is needed. The framework integrations register their own queues in this same registry.
 
 ## Payload transports
 
@@ -52,7 +52,7 @@ Topic names must match `[A-Za-z0-9_-]+`. [[src/khulnasoft-queue/khulnasoft/queue
 
 ## Push delivery
 
-On Khulnasoft, the queue service calls the subscriber Function, and the SDK owns the delivery lifecycle around the user's handlers.
+On KhulnaSoft, the queue service calls the subscriber Function, and the SDK owns the delivery lifecycle around the user's handlers.
 
 [[src/khulnasoft-queue/khulnasoft/queue/_internal/api_async.py#accept_and_handle]] parses the callback ([[src/khulnasoft-queue/khulnasoft/queue/_internal/push.py#parse_push_delivery]]), starts lease renewal, and dispatches every subscription matching the topic. When they all return, it acknowledges the message. If no subscription matches, it raises `UnhandledMessageError`.
 
@@ -72,7 +72,7 @@ Acknowledgement stops renewal without waiting and cancels any in-flight extensio
 
 ## Polling
 
-Off Khulnasoft, or for self-hosted workers, consumers poll the service instead of being invoked.
+Off KhulnaSoft, or for self-hosted workers, consumers poll the service instead of being invoked.
 
 [[src/khulnasoft-queue/khulnasoft/queue/_internal/api_async.py#poll]] makes one request for up to `limit` messages and yields deliveries; it never blocks waiting for new messages. Each [[src/khulnasoft-queue/khulnasoft/queue/_internal/client.py#Delivery]] is a context manager: entering starts lease renewal, a clean exit acknowledges, and an exception leaves the message unacknowledged for redelivery. [[src/khulnasoft-queue/khulnasoft/queue/_internal/api_async.py#poll_and_handle]] runs a loop that dispatches to a subscriber. The sync variant runs on a thread ([[src/khulnasoft-queue/khulnasoft/queue/_internal/polling.py#start_sync_polling_thread]]). Wildcard subscriptions cannot be polled without explicit concrete topics.
 

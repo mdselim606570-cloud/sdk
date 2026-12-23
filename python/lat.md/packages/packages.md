@@ -19,25 +19,25 @@ Shared building blocks that service packages depend on; most applications never 
 
 ## Services
 
-Each wraps one Khulnasoft product.
+Each wraps one KhulnaSoft product.
 
-- [[khulnasoft-cron]] — cron job declarations discovered by the Khulnasoft build.
-- [[khulnasoft-platform]] — deployments, projects, and project routes over the Khulnasoft REST API, plus the grouped clients.
-- [[khulnasoft-context]] — function runtime helpers and Khulnasoft system environment parsing.
-- [[khulnasoft-blob]] — Khulnasoft Blob uploads, downloads, collections, and multipart uploads.
+- [[khulnasoft-cron]] — cron job declarations discovered by the KhulnaSoft build.
+- [[khulnasoft-platform]] — deployments, projects, and project routes over the KhulnaSoft REST API, plus the grouped clients.
+- [[khulnasoft-context]] — function runtime helpers and KhulnaSoft system environment parsing.
+- [[khulnasoft-blob]] — KhulnaSoft Blob uploads, downloads, collections, and multipart uploads.
 - [[khulnasoft-cache]] — Runtime Cache clients and tag invalidation.
-- [[khulnasoft-queue]] — Khulnasoft Queues publishing, push delivery, polling, and local emulation.
-- [[khulnasoft-sandbox]] — Khulnasoft Sandbox lifecycle, processes, filesystems, drive mounts, and PTYs.
-- [[khulnasoft-drives]] — Khulnasoft Drives: persistent filesystems that sandboxes mount.
-- [[khulnasoft-schedules]] — Khulnasoft Schedules declared in code or managed through the API, and the firings they run.
+- [[khulnasoft-queue]] — KhulnaSoft Queues publishing, push delivery, polling, and local emulation.
+- [[khulnasoft-sandbox]] — KhulnaSoft Sandbox lifecycle, processes, filesystems, drive mounts, and PTYs.
+- [[khulnasoft-drives]] — KhulnaSoft Drives: persistent filesystems that sandboxes mount.
+- [[khulnasoft-schedules]] — KhulnaSoft Schedules declared in code or managed through the API, and the firings they run.
 - [[khulnasoft-workflow]] — durable workflows replayed from an event log.
-- [[khulnasoft-connect]] — short-lived third-party credentials brokered by Khulnasoft Connect.
-- [[khulnasoft-passport]] — Khulnasoft Passport visitor identities, read from the request and verified.
+- [[khulnasoft-connect]] — short-lived third-party credentials brokered by KhulnaSoft Connect.
+- [[khulnasoft-passport]] — KhulnaSoft Passport visitor identities, read from the request and verified.
 - [[khulnasoft-proxy]] — Python routing middleware that runs in front of the app.
 
 ## Framework integrations
 
-Adapters that run existing task frameworks on Khulnasoft Queues, keeping results or state in Runtime Cache.
+Adapters that run existing task frameworks on KhulnaSoft Queues, keeping results or state in Runtime Cache.
 
 - [[khulnasoft-celery]] — Celery broker transport and result backend.
 - [[khulnasoft-dramatiq]] — Dramatiq broker and result backend.

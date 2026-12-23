@@ -1,6 +1,6 @@
 # Django tasks chunks app
 
-Deploy this directory as a Khulnasoft app:
+Deploy this directory as a KhulnaSoft app:
 
 ```bash
 cd integrations/khulnasoft-django-tasks/examples/chunks
@@ -32,7 +32,7 @@ entrypoint = "chunks_project.wsgi:application"
 entrypoint = "chunks_project.wsgi"
 ```
 
-The Khulnasoft build imports the Django application, introspects the generated
+The KhulnaSoft build imports the Django application, introspects the generated
 task subscriber registered during startup, and compiles it into a
 queue-triggered function. The runtime activates the Django Tasks integration
 for both the web and subscriber functions. No manual integration setup, queue

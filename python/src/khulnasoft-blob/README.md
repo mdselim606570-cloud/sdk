@@ -1,4 +1,4 @@
-# Khulnasoft Blob Python SDK
+# KhulnaSoft Blob Python SDK
 
 `khulnasoft-blob` provides async object operations through `khulnasoft.blob` and matching
 sync operations through `khulnasoft.blob.sync`.
@@ -9,7 +9,7 @@ pip install khulnasoft-blob
 
 ## Object lifecycle
 
-Set `BLOB_READ_WRITE_TOKEN` to a read-write token for your store. On Khulnasoft, you
+Set `BLOB_READ_WRITE_TOKEN` to a read-write token for your store. On KhulnaSoft, you
 can instead use OIDC credentials with `BLOB_STORE_ID`.
 
 Use `access="public"` for a public store or `access="private"` for a private store.
@@ -453,12 +453,12 @@ Live tests and examples run against every store they find in the environment:
 
 | Store | Credentials | Access |
 | --- | --- | --- |
-| Default | `BLOB_READ_WRITE_TOKEN`, or `BLOB_STORE_ID` with Khulnasoft OIDC | `BLOB_TEST_ACCESS`, default `public` |
-| `BLOB_PUBLIC` | `BLOB_PUBLIC_READ_WRITE_TOKEN`, or `BLOB_PUBLIC_STORE_ID` with Khulnasoft OIDC | `public` |
-| `BLOB_PRIVATE` | `BLOB_PRIVATE_READ_WRITE_TOKEN`, or `BLOB_PRIVATE_STORE_ID` with Khulnasoft OIDC | `private` |
+| Default | `BLOB_READ_WRITE_TOKEN`, or `BLOB_STORE_ID` with KhulnaSoft OIDC | `BLOB_TEST_ACCESS`, default `public` |
+| `BLOB_PUBLIC` | `BLOB_PUBLIC_READ_WRITE_TOKEN`, or `BLOB_PUBLIC_STORE_ID` with KhulnaSoft OIDC | `public` |
+| `BLOB_PRIVATE` | `BLOB_PRIVATE_READ_WRITE_TOKEN`, or `BLOB_PRIVATE_STORE_ID` with KhulnaSoft OIDC | `private` |
 
 The prefixes match the environment variable prefix you choose when you connect a
-store to a Khulnasoft project. Each test object lives under a unique `khulnasoft-py-live/`
+store to a KhulnaSoft project. Each test object lives under a unique `khulnasoft-py-live/`
 or `khulnasoft-py-examples/` pathname, and each test deletes its objects. With no
 store configured, the tests skip, and a skip does not verify the service.
 

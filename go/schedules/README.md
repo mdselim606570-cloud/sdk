@@ -1,6 +1,6 @@
-# Khulnasoft Schedules for Go
+# KhulnaSoft Schedules for Go
 
-`github.com/khulnasoft/sdk/go/schedules` reads the details of a [Khulnasoft Schedules](https://khulnasoft.com/docs/schedules) run inside a schedule command: which schedule started it, the run's execution ID, and when it was scheduled.  
+`github.com/khulnasoft/sdk/go/schedules` reads the details of a [KhulnaSoft Schedules](https://khulnasoft.com/docs/schedules) run inside a schedule command: which schedule started it, the run's execution ID, and when it was scheduled.  
 It's the Go counterpart of `ScheduleMetadata` in the JavaScript [`@khulnasoft/schedules`](https://khulnasoft.com/docs/schedules/sdk) package.
 
 See the [reference on pkg.go.dev](https://pkg.go.dev/github.com/khulnasoft/sdk/go/schedules) for the full API documentation.
@@ -19,7 +19,7 @@ import "github.com/khulnasoft/sdk/go/schedules"
 
 ## Run a Go program on a schedule
 
-A schedule with `run` builds an image from the Dockerfile at `entrypoint`, using `root` as the build context. Each time the schedule runs, Khulnasoft runs the command in that image:
+A schedule with `run` builds an image from the Dockerfile at `entrypoint`, using `root` as the build context. Each time the schedule runs, KhulnaSoft runs the command in that image:
 
 ```json
 {
@@ -50,7 +50,7 @@ COPY --from=build /reindex /usr/local/bin/reindex
 
 ## Read the run
 
-Khulnasoft passes the run's details to the command in `KHULNASOFT_SCHEDULE_*` environment variables. `MetadataFromEnv` reads them:
+KhulnaSoft passes the run's details to the command in `KHULNASOFT_SCHEDULE_*` environment variables. `MetadataFromEnv` reads them:
 
 ```go
 package main
@@ -79,7 +79,7 @@ func main() {
 }
 ```
 
-- A non-zero exit status, such as from `log.Fatal`, marks the run as failed. Khulnasoft doesn't retry failed runs.
+- A non-zero exit status, such as from `log.Fatal`, marks the run as failed. KhulnaSoft doesn't retry failed runs.
 - A run can be delivered more than once. `ExecutionID` is the same for every delivery of a run, so use it to skip work you already did.
 - `ScheduledAt` is when the run was scheduled. It doesn't include jitter, so the run can start later.
 

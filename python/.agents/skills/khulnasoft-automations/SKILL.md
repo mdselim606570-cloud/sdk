@@ -1,6 +1,6 @@
 ---
 name: khulnasoft-automations
-description: Create, edit, or troubleshoot Khulnasoft repository automation definitions, settings, and workflow skills.
+description: Create, edit, or troubleshoot KhulnaSoft repository automation definitions, settings, and workflow skills.
 ---
 
 Read existing definitions in `.automations/` and its optional `config.yml` before
@@ -24,7 +24,7 @@ the work, boundaries, and expected result. Optional `description` accepts a stri
 - Manual only: omit `on`; invoke with `automations execute <id>`, optionally supplying `--params '{"task":"context"}'`.
 
 - Schedule: `on: { schedule: { cron: '0 */6 * * *' } }`; only `cron` is supported.
-  Use Khulnasoft's five-field numeric UTC syntax with wildcards, lists, ranges, and steps.
+  Use KhulnaSoft's five-field numeric UTC syntax with wildcards, lists, ranges, and steps.
   Either day of month or day of week must be `*`; weekday values are 0–6. Names, seconds,
   aliases, and custom timezones are unsupported. Missed occurrences coalesce into one run.
 - Event: `on: { events: [{ event: github.issue.labeled, labels: ["factory: implement"] }] }`.
@@ -117,7 +117,7 @@ Use `automations help` for authoring guidance and the connected deployment’s s
 Use `automations help extension` to list them, then `automations help extension <id>` before
 using an extension. The reference includes setup requirements, option schemas, action grants,
 operation inputs, events and skills. Pass `--url <origin>` or set `FACTORY_URL` to select the service;
-`--dir <path>` selects the Khulnasoft-linked project for authentication. These reads require operator
+`--dir <path>` selects the KhulnaSoft-linked project for authentication. These reads require operator
 authentication. Supported extensions still require repository activation, configured connections
 and authorization; discovery grants no execution authority.
 

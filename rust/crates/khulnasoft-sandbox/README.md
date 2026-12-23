@@ -1,6 +1,6 @@
 # khulnasoft-sandbox
 
-Rust SDK for Khulnasoft Sandbox: isolated microVMs for running untrusted code.
+Rust SDK for KhulnaSoft Sandbox: isolated microVMs for running untrusted code.
 
 > **Experimental alpha.** This SDK is in early development and is published
 > only as alpha prereleases (`0.1.0-alpha.N`). Any release, including the next
@@ -209,7 +209,7 @@ async fn run(sandboxes: SandboxClient) -> khulnasoft_sandbox::Result<()> {
 
 ## Credentials
 
-Requests use the Khulnasoft OIDC token of the context (`khulnasoft env pull` locally),
+Requests use the KhulnaSoft OIDC token of the context (`khulnasoft env pull` locally),
 for the project and team it names, or `KHULNASOFT_TOKEN` with `KHULNASOFT_PROJECT_ID`
 and `KHULNASOFT_TEAM_ID`. Pass fixed credentials or your own provider with
 `SandboxClient::builder(&ctx).credentials(..)`.

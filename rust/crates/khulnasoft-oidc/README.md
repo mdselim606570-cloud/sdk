@@ -1,6 +1,6 @@
 # khulnasoft-oidc
 
-Rust SDK for [Khulnasoft OIDC](https://khulnasoft.com/docs/oidc): exchanges the deployment's OIDC token for one with another audience, for services that accept only their own (AWS STS, for example).
+Rust SDK for [KhulnaSoft OIDC](https://khulnasoft.com/docs/oidc): exchanges the deployment's OIDC token for one with another audience, for services that accept only their own (AWS STS, for example).
 
 > **Experimental alpha.** This SDK is in early development and is published
 > only as alpha prereleases (`0.1.0-alpha.N`). Any release, including the next

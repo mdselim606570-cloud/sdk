@@ -1,6 +1,6 @@
 # Custom Transport Queue app
 
-Deploy this directory as a Khulnasoft app:
+Deploy this directory as a KhulnaSoft app:
 
 ```bash
 cd src/khulnasoft-queue/examples/custom_transport
@@ -8,7 +8,7 @@ vc link
 vc deploy
 ```
 
-Send a message from an environment that has Khulnasoft Queue credentials. The
+Send a message from an environment that has KhulnaSoft Queue credentials. The
 producer script uses the same `Topic` and custom transport as the subscriber:
 
 ```bash

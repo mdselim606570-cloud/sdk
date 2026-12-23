@@ -6,7 +6,7 @@ Lives in [[src/khulnasoft-workflow]] and is exposed as [[src/khulnasoft-workflow
 
 ## Registry and entry points
 
-A `Workflows` registry owns the workflows and steps it serves and exposes the HTTP handler Khulnasoft invokes for its queue topic.
+A `Workflows` registry owns the workflows and steps it serves and exposes the HTTP handler KhulnaSoft invokes for its queue topic.
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/core.py#Workflows]] registers async workflow bodies and steps, and can isolate its messages under a queue `namespace`. Steps can only be called from inside a workflow. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/run.py#start]] creates a run and returns a [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/run.py#Run]] handle for status, return value, attributes, and streams. `python -m khulnasoft.workflow` emits a manifest of registered workflows for external tooling ([[src/khulnasoft-workflow/khulnasoft/workflow/_internal/cli.py]]).
 
@@ -26,7 +26,7 @@ Replay dispatches steps with no recorded start even when their creation event al
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/runtime.py#Suspension#create_event]] schedules dispatch until a step has started; [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/runtime.py#Suspension#_create_event]] skips an already-recorded creation but still enqueues the step. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/runtime.py#WorkflowOrchestratorContext#_replay_next_event]] records step starts so replay leaves running steps and delayed retries to their existing messages.
 
-[[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_recovers_step_dispatch]] covers persisted creation recovery and creation conflicts at spec 5/6. [[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_does_not_redispatch_started_or_terminal_steps]] checks running, retrying, and terminal states. [[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_dispatches_step_after_lost_creation_response]] covers recovery through the Khulnasoft HTTP adapter.
+[[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_recovers_step_dispatch]] covers persisted creation recovery and creation conflicts at spec 5/6. [[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_does_not_redispatch_started_or_terminal_steps]] checks running, retrying, and terminal states. [[src/khulnasoft-workflow/tests/unit/test_workflow_step_retry_dispatch.py#test_replay_dispatches_step_after_lost_creation_response]] covers recovery through the KhulnaSoft HTTP adapter.
 
 ## Deterministic sandbox
 
@@ -42,9 +42,9 @@ Workflow bodies run in an isolated event loop inside a module sandbox that block
 
 A World is the storage and queueing backend for runs, chosen once per process.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/world.py#World]] defines the contract: run and step entities, events, hooks, streams, and queue sends. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/world.py#create_world]] selects it from `WORKFLOW_TARGET_WORLD`, defaulting to the Khulnasoft world when `KHULNASOFT_DEPLOYMENT_ID` is set and the local world otherwise.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/world.py#World]] defines the contract: run and step entities, events, hooks, streams, and queue sends. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/world.py#create_world]] selects it from `WORKFLOW_TARGET_WORLD`, defaulting to the KhulnaSoft world when `KHULNASOFT_DEPLOYMENT_ID` is set and the local world otherwise.
 
-- [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnasoftWorld]] talks to the hosted Workflow service and sends through [[khulnasoft-queue]].
+- [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnaSoftWorld]] talks to the hosted Workflow service and sends through [[khulnasoft-queue]].
 - [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/local.py#LocalWorld]] writes JSON files that the `workflow` CLI can inspect, and delivers through the embedded queue from [[khulnasoft-queue#Local emulation]]. Event and step files live one directory per run (`events/<runId>/`, `steps/<runId>/`), matching `@workflow/world-local`. On startup [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/local.py#_wipe_flat_layout]] deletes a data directory holding only the old flat layout and raises [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/local.py#DataDirLayoutError]] for mixed or unknown contents.
 
 ### Local HTTP queue authentication
@@ -65,19 +65,19 @@ Local HTTP queue deliveries require a shared key before the adapter reads their 
 
 ### HTTP request retries
 
-The Khulnasoft world retries safe Workflow API requests after transport failures so a brief network interruption can recover within the current call.
+The KhulnaSoft world retries safe Workflow API requests after transport failures so a brief network interruption can recover within the current call.
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_send_with_transport_retries]] makes at most three attempts, waiting between retries with exponential backoff and jitter. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_is_retryable_transport_error]] allows GET, HEAD, and OPTIONS requests to retry after any transport error. Other methods retry only connection errors, connection timeouts, or pool timeouts, which occur before the request is sent. An uncertain write is left to the caller because repeating a step start can increment its attempt counter twice. HTTP error responses are not retried.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnasoftWorld#_cbor_request]] owns the HTTP client lifetime and passes one client to the retry helper, so all attempts within a call share its connection pool.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnaSoftWorld#_cbor_request]] owns the HTTP client lifetime and passes one client to the retry helper, so all attempts within a call share its connection pool.
 
 [[src/khulnasoft-workflow/tests/unit/test_workflow_queue_transport.py#test_step_start_retries_before_the_request_is_sent|HTTP transport tests]] cover client reuse, safe write retries, uncertain writes, read retries, the attempt limit, and HTTP error responses.
 
 ### Queue handler failures
 
-Failed Khulnasoft workflow deliveries request a retry after a short delay instead of waiting for the default five-minute processing lease to expire.
+Failed KhulnaSoft workflow deliveries request a retry after a short delay instead of waiting for the default five-minute processing lease to expire.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnasoftWorld#create_queue_handler]] turns handler exceptions into the queue SDK's `RetryAfter` directive. Explicit queue directives pass through unchanged. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_handler_error_retry_after_seconds]] starts at one second and increases the delay with the delivery count, with jitter and a 900-second cap. Large delivery counts select the capped delay before exponentiation, so the calculation cannot allocate an unbounded integer. A positive server retry delay sets a lower bound, also capped at 900 seconds. The queue SDK retries the visibility update; if those attempts fail, the existing lease remains the fallback.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnaSoftWorld#create_queue_handler]] turns handler exceptions into the queue SDK's `RetryAfter` directive. Explicit queue directives pass through unchanged. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_handler_error_retry_after_seconds]] starts at one second and increases the delay with the delivery count, with jitter and a 900-second cap. Large delivery counts select the capped delay before exponentiation, so the calculation cannot allocate an unbounded integer. A positive server retry delay sets a lower bound, also capped at 900 seconds. The queue SDK retries the visibility update; if those attempts fail, the existing lease remains the fallback.
 
 [[src/khulnasoft-workflow/tests/unit/test_workflow_queue_transport.py#test_failed_delivery_requests_a_short_retry|Queue delivery tests]] cover short failure retries, explicit directive passthrough, bounded jitter, and server retry delays. [[src/khulnasoft-workflow/tests/unit/test_workflow_queue_transport.py#test_redelivery_backoff_caps_large_counts_before_exponentiation]] checks the cap boundary and extremely large counts.
 
@@ -123,9 +123,9 @@ The compression option only controls the argument encoder during startup. The op
 
 Workflow identifiers share a Crockford Base32 codec and monotonic generator.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#TIME_FIELD_BITS|The timestamp width]] and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#RANDOM_FIELD_BITS|the randomness-field width]] determine [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#VALUE_LIMIT_EXCLUSIVE|the exclusive integer upper bound]], the timestamp limit, and encoded field lengths. The Khulnasoft world reuses this layout when tagging IDs and advancing their timestamps.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#TIME_FIELD_BITS|The timestamp width]] and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#RANDOM_FIELD_BITS|the randomness-field width]] determine [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#VALUE_LIMIT_EXCLUSIVE|the exclusive integer upper bound]], the timestamp limit, and encoded field lengths. The KhulnaSoft world reuses this layout when tagging IDs and advancing their timestamps.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#monotonic_factory]] generates ordinary ULIDs, and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#decode_time]] reads their timestamps. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#to_int]] and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#from_int]] convert between 26-character ULIDs and unsigned 128-bit integers. Decoding accepts ASCII in either case and rejects invalid lengths, characters, and overflow; encoding rejects out-of-range integers and emits uppercase text. Khulnasoft run-ID creation and region decoding share this codec, while region tagging stays in the Khulnasoft world.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#monotonic_factory]] generates ordinary ULIDs, and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#decode_time]] reads their timestamps. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#to_int]] and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/ulid.py#from_int]] convert between 26-character ULIDs and unsigned 128-bit integers. Decoding accepts ASCII in either case and rejects invalid lengths, characters, and overflow; encoding rejects out-of-range integers and emits uppercase text. KhulnaSoft run-ID creation and region decoding share this codec, while region tagging stays in the KhulnaSoft world.
 
 [[src/khulnasoft-workflow/tests/unit/test_ulid.py#TestIntegerConversion]] verifies known numeric values, case handling, malformed strings, and integer bounds.
 
@@ -135,13 +135,13 @@ Reusable workflow configuration pins run data and queue dispatch to a region.
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/core.py#_Configurable#with_region]] returns an immutable configuration and preserves argument compression settings. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/run.py#start]] passes the region hint to run-ID creation and queue delivery.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_create_run_id]] embeds TypeScript-compatible region metadata in Khulnasoft run IDs and preserves monotonic ordering across region changes. Region selection prefers a recognized explicit hint, then the environment, then iad1. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_region_from_tagged_run_id]] keeps later queue deliveries in the run’s region when no valid override is present. Queue clients are isolated by region. Local worlds ignore region hints and keep ordinary ULIDs.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_create_run_id]] embeds TypeScript-compatible region metadata in KhulnaSoft run IDs and preserves monotonic ordering across region changes. Region selection prefers a recognized explicit hint, then the environment, then iad1. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_region_from_tagged_run_id]] keeps later queue deliveries in the run’s region when no valid override is present. Queue clients are isolated by region. Local worlds ignore region hints and keep ordinary ULIDs.
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_RunIdState]] keeps the generator and last emitted ID in thread-local state, preserving monotonicity across region changes within each thread without a shared mutex. Cross-thread ordering is not guaranteed.
 
 [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_encode_run_id]] sets [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_ULID_TAG_BIT|the tag bit]] in the original timestamp field and replaces the high bits of the original randomness field with region/version metadata, leaving all other bits intact. Encoding ANDs the ID with [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_RUN_ID_METADATA_CLEAR_MASK|a module-level mask that clears metadata]], while decoding drops the random bits before extracting the region. Both derive their layout from [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_RUN_ID_REGION_BITS|the region width]] and [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_RUN_ID_VERSION_BITS|the version width]]. When correcting ordering, [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_bump_above_metadata]] advances the last emitted ID's timestamp before re-encoding it, matching TypeScript; timestamp exhaustion raises an error. [[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#_region_from_tagged_run_id]] accepts ASCII Base32 in either case and rejects non-ASCII characters before case normalization.
 
-[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnasoftWorld#_queue_client]] sends the selected region in the `x-khulnasoft-queue-region` header when using the fixed queue proxy URL. Direct clients use regional hosts instead. Each client receives its own headers so regional routing does not mutate shared World headers.
+[[src/khulnasoft-workflow/khulnasoft/workflow/_internal/worlds/khulnasoft.py#KhulnaSoftWorld#_queue_client]] sends the selected region in the `x-khulnasoft-queue-region` header when using the fixed queue proxy URL. Direct clients use regional hosts instead. Each client receives its own headers so regional routing does not mutate shared World headers.
 
 The region option controls data and queue placement. Functions follow the application’s configured compute regions; if the requested region has no application functions, steps execute in the nearest configured compute region.
 

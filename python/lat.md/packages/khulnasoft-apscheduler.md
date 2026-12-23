@@ -1,6 +1,6 @@
 # khulnasoft-apscheduler
 
-Runs APScheduler 3.x schedules as one durable chain of delayed Khulnasoft Queue messages per deployment, on a managed job store in Runtime Cache.
+Runs APScheduler 3.x schedules as one durable chain of delayed KhulnaSoft Queue messages per deployment, on a managed job store in Runtime Cache.
 
 Lives in [[integrations/khulnasoft-apscheduler]] and is exposed as [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/__init__.py|khulnasoft.integrations.apscheduler]]. The full state machine and failure model are in [[integrations/khulnasoft-apscheduler/SCHEDULER.md]]. It builds on [[khulnasoft-queue]] and [[khulnasoft-cache]].
 
@@ -8,7 +8,7 @@ Lives in [[integrations/khulnasoft-apscheduler]] and is exposed as [[integration
 
 Applications declare an ordinary scheduler; the builder activates the integration, which registers internal start and wake subscriptions on it.
 
-The project's `[[tool.khulnasoft.subscribers]]` entry points at the scheduler object. Before importing it for discovery, the Khulnasoft builder activates the integration ([[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_adapter.py#install_khulnasoft_apscheduler_integration]]). The scheduler then registers two [[khulnasoft-queue#Subscriptions|subscriptions]] through [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_subscriber.py#register_scheduler]]: *start* activates a generation and reserves its first wake, and *wake* evaluates due jobs and reserves the next wake. Topic names are implementation details that applications never configure.
+The project's `[[tool.khulnasoft.subscribers]]` entry points at the scheduler object. Before importing it for discovery, the KhulnaSoft builder activates the integration ([[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_adapter.py#install_khulnasoft_apscheduler_integration]]). The scheduler then registers two [[khulnasoft-queue#Subscriptions|subscriptions]] through [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_subscriber.py#register_scheduler]]: *start* activates a generation and reserves its first wake, and *wake* evaluates due jobs and reserves the next wake. Topic names are implementation details that applications never configure.
 
 The scheduler's durable identity is the builder-assigned subscriber ID, not the entrypoint, so renaming a variable or moving a module never orphans its state. The `scheduler_id` option pins an identity explicitly. Imports during discovery have no external effects.
 
@@ -16,7 +16,7 @@ The scheduler's durable identity is the builder-assigned subscriber ID, not the 
 
 A wake message asks the scheduler to evaluate every job at one logical time, rather than representing a single job.
 
-[[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_adapter.py#SchedulerAdapter]] processes each wake, runs due jobs on [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_executor.py#KhulnasoftInlineExecutor]], and publishes exactly one successor timed for the next due job. Chain progress travels in the messages themselves. Racing finishers compute the same canonical successor under the same idempotency key, so the queue accepts it once, and an evicted cache document cannot fork or strand the chain. There is no idle heartbeat: the chain sleeps until the next job is due.
+[[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_adapter.py#SchedulerAdapter]] processes each wake, runs due jobs on [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_executor.py#KhulnaSoftInlineExecutor]], and publishes exactly one successor timed for the next due job. Chain progress travels in the messages themselves. Racing finishers compute the same canonical successor under the same idempotency key, so the queue accepts it once, and an evicted cache document cannot fork or strand the chain. There is no idle heartbeat: the chain sleeps until the next job is due.
 
 Only the current [[integrations/khulnasoft-apscheduler/khulnasoft/integrations/apscheduler/_types.py#WakeToken]] can run and reserve a successor. `pause()` fences the current generation, and `resume()` creates a new one, skipping occurrences that fell inside the pause. These are chain guarantees, not exactly-once execution: delivery is at least once, so jobs must be idempotent.
 

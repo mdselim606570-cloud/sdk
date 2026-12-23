@@ -1,6 +1,6 @@
-# Khulnasoft SDK
+# KhulnaSoft SDK
 
-SDKs for [Khulnasoft](https://khulnasoft.com) APIs — object storage, runtime cache,
+SDKs for [KhulnaSoft](https://khulnasoft.com) APIs — object storage, runtime cache,
 OIDC tokens, drives, sandboxes, functions, and schedules — in three languages.
 
 | Directory | Contents |

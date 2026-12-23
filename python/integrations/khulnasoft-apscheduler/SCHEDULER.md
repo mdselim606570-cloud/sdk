@@ -1,7 +1,7 @@
 # APScheduler runtime model
 
 `khulnasoft-apscheduler` turns an APScheduler 3.x scheduler into one durable
-delayed-message chain per Khulnasoft deployment, on a managed job store.
+delayed-message chain per KhulnaSoft deployment, on a managed job store.
 
 The message model is:
 
@@ -45,7 +45,7 @@ effect.
 
 ## Runtime lifecycle
 
-On Khulnasoft, the adapter changes only three lifecycle methods:
+On KhulnaSoft, the adapter changes only three lifecycle methods:
 
 ```python
 scheduler.start()
@@ -59,7 +59,7 @@ paused scheduler. Each method is idempotent. The caller must be executing in
 the target deployment; v1 has no cross-deployment control API.
 
 Named environments (production and custom environments) additionally register
-an automatic activation hook during import. The Khulnasoft Python Runtime
+an automatic activation hook during import. The KhulnaSoft Python Runtime
 executes it around the application's first real request, after request-scoped
 OIDC credentials are available. Automatic activation never overrides an
 explicitly paused driver. Preview deployments register the same hook only
@@ -77,11 +77,11 @@ minutes. There is no background timer and no activity Queue topic. Idle
 deadlines apply to previews only; a custom environment is a named environment
 and never idles.
 
-Outside Khulnasoft, APScheduler's original methods are used.
+Outside KhulnaSoft, APScheduler's original methods are used.
 
 ## Coordination substrate
 
-The managed store runs on the Khulnasoft Runtime Cache: `get`/`set`/`delete` with
+The managed store runs on the KhulnaSoft Runtime Cache: `get`/`set`/`delete` with
 TTLs and tags — no compare-and-swap, no transactions, and entries may be
 evicted. Each guarantee therefore lives on something that can carry it:
 
@@ -317,7 +317,7 @@ another queue.
 Queue delivery cannot honor APScheduler's stock one-second misfire grace:
 wake delays are rounded up to whole seconds and dispatch adds latency, so a
 routine delivery lands about a second late and would skip its occurrence as a
-misfire. On Khulnasoft a job whose `misfire_grace_time` is not chosen explicitly
+misfire. On KhulnaSoft a job whose `misfire_grace_time` is not chosen explicitly
 (on the job or in `job_defaults`) therefore defaults to `None`: an occurrence
 runs when its wake arrives, however late, and the default `coalesce` collapses
 any backlog into one run. Jobs that must not run late opt in with a finite

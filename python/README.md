@@ -1,9 +1,9 @@
-# Khulnasoft Python SDK
+# KhulnaSoft Python SDK
 
-Python SDK for Khulnasoft APIs and Khulnasoft Functions.
+Python SDK for KhulnaSoft APIs and KhulnaSoft Functions.
 
 For product-level behavior, limits, and platform setup, use the official
-[Khulnasoft docs](https://khulnasoft.com/docs).
+[KhulnaSoft docs](https://khulnasoft.com/docs).
 
 ## Getting Started
 
@@ -21,16 +21,16 @@ uv add khulnasoft
 
 Configure the credentials via environment variables based on your app's needs:
 
-- `BLOB_READ_WRITE_TOKEN` for Khulnasoft Blob
-- `KHULNASOFT_TOKEN` for Khulnasoft API clients such as deployments and projects
+- `BLOB_READ_WRITE_TOKEN` for KhulnaSoft Blob
+- `KHULNASOFT_TOKEN` for KhulnaSoft API clients such as deployments and projects
 - `KHULNASOFT_PROJECT_ID` and `KHULNASOFT_TEAM_ID` for helpers that resolve
   project-scoped credentials, such as Sandbox
-- `KHULNASOFT_OIDC_TOKEN` for local OIDC testing. On Khulnasoft, OIDC helpers can read
+- `KHULNASOFT_OIDC_TOKEN` for local OIDC testing. On KhulnaSoft, OIDC helpers can read
   the request token after you register request headers with
   `khulnasoft.headers.set_headers()`.
 
 For local OIDC development, you can load a short-lived token dynamically with
-the Khulnasoft CLI:
+the KhulnaSoft CLI:
 
 ```bash
 KHULNASOFT_OIDC_TOKEN=$(vc project token some-project) some-command
@@ -41,13 +41,13 @@ KHULNASOFT_OIDC_TOKEN=$(vc project token some-project) some-command
 ```python
 import asyncio
 
-from khulnasoft.client import AsyncKhulnasoft
+from khulnasoft.client import AsyncKhulnaSoft
 from khulnasoft.oidc.credentials import get_credentials
 
 
 async def main() -> None:
     credentials = get_credentials()
-    khulnasoft = AsyncKhulnasoft(access_token=credentials.token)
+    khulnasoft = AsyncKhulnaSoft(access_token=credentials.token)
     deployment = await khulnasoft.deployments.create_deployment(
         body={
             "name": "hello-python",

@@ -8,6 +8,6 @@ Every other `khulnasoft.*` module comes from a dependency: [[khulnasoft-blob]], 
 
 ## Console script
 
-Installing the package adds a `khulnasoft` command that delegates to the Khulnasoft CLI.
+Installing the package adds a `khulnasoft` command that delegates to the KhulnaSoft CLI.
 
 [[src/khulnasoft/__main__.py#main]] executes `npx khulnasoft` with the original arguments and fails with a clear message when `npx` is unavailable. The Python package does not reimplement the CLI.

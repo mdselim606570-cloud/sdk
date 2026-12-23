@@ -1,6 +1,6 @@
 # khulnasoft-proxy
 
-`khulnasoft.proxy` lets you write Khulnasoft middleware in Python. It runs before each
+`khulnasoft.proxy` lets you write KhulnaSoft middleware in Python. It runs before each
 request reaches your app and decides whether to let it continue, rewrite it,
 redirect it or answer it directly.
 

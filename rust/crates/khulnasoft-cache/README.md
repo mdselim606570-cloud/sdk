@@ -1,6 +1,6 @@
 # khulnasoft-cache
 
-Rust SDK for [Khulnasoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache): a regional key-value cache shared by a project's Khulnasoft Functions, Routing Middleware and builds, holding JSON values with a TTL and tags.
+Rust SDK for [KhulnaSoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache): a regional key-value cache shared by a project's KhulnaSoft Functions, Routing Middleware and builds, holding JSON values with a TTL and tags.
 
 > **Experimental alpha.** This SDK is in early development and is published
 > only as alpha prereleases (`0.1.0-alpha.N`). Any release, including the next

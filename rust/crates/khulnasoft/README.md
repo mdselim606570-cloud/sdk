@@ -1,6 +1,6 @@
 # khulnasoft
 
-The Khulnasoft SDK for Rust: one dependency, each service behind a cargo feature,
+The KhulnaSoft SDK for Rust: one dependency, each service behind a cargo feature,
 so builds only compile what they use.
 
 > **Experimental alpha.** This SDK is in early development and is published
@@ -13,10 +13,10 @@ so builds only compile what they use.
 
 | Feature | Default | Service |
 |---|---|---|
-| `blob` | yes | [Khulnasoft Blob](https://docs.rs/khulnasoft-blob) object storage |
-| `drives` | | Khulnasoft Drives: persistent filesystems that sandboxes mount |
-| `oidc` | | [Khulnasoft OIDC](https://khulnasoft.com/docs/oidc) token exchange |
-| `sandbox` | | Khulnasoft Sandbox: isolated microVMs for running untrusted code |
+| `blob` | yes | [KhulnaSoft Blob](https://docs.rs/khulnasoft-blob) object storage |
+| `drives` | | KhulnaSoft Drives: persistent filesystems that sandboxes mount |
+| `oidc` | | [KhulnaSoft OIDC](https://khulnasoft.com/docs/oidc) token exchange |
+| `sandbox` | | KhulnaSoft Sandbox: isolated microVMs for running untrusted code |
 
 ```rust,no_run
 # async fn run() -> khulnasoft::blob::Result<()> {

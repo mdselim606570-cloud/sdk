@@ -1,6 +1,6 @@
-# Khulnasoft Blob for Go
+# KhulnaSoft Blob for Go
 
-`github.com/khulnasoft/sdk/go/blob` stores and retrieves files in [Khulnasoft Blob](https://khulnasoft.com/docs/khulnasoft-blob) from Go. It works in Khulnasoft Functions, in Khulnasoft builds, and on any other server.
+`github.com/khulnasoft/sdk/go/blob` stores and retrieves files in [KhulnaSoft Blob](https://khulnasoft.com/docs/khulnasoft-blob) from Go. It works in KhulnaSoft Functions, in KhulnaSoft builds, and on any other server.
 
 See the [reference on pkg.go.dev](https://pkg.go.dev/github.com/khulnasoft/sdk/go/blob) for the full API documentation.
 
@@ -22,13 +22,13 @@ How you create a client depends on where your code runs:
 
 | Where your code runs | Constructor | Credential |
 | ---- | ---- | ---- |
-| [Khulnasoft Functions](#khulnasoft-functions), including local development | `NewFromRequest` | Khulnasoft OIDC token |
-| [Khulnasoft builds](#khulnasoft-builds) | `NewFromEnv` | Khulnasoft OIDC token |
-| [Outside of Khulnasoft](#outside-of-khulnasoft) | `NewFromToken` | Read-write token |
+| [KhulnaSoft Functions](#khulnasoft-functions), including local development | `NewFromRequest` | KhulnaSoft OIDC token |
+| [KhulnaSoft builds](#khulnasoft-builds) | `NewFromEnv` | KhulnaSoft OIDC token |
+| [Outside of KhulnaSoft](#outside-of-khulnasoft) | `NewFromToken` | Read-write token |
 
-On Khulnasoft, prefer OIDC. An OIDC token is short-lived, and Khulnasoft issues and rotates it for you, so there's no secret to store. It doesn't identify a store, though, so the client also needs the store ID. Khulnasoft adds it to your project as `BLOB_STORE_ID` when you connect a Blob store.
+On KhulnaSoft, prefer OIDC. An OIDC token is short-lived, and KhulnaSoft issues and rotates it for you, so there's no secret to store. It doesn't identify a store, though, so the client also needs the store ID. KhulnaSoft adds it to your project as `BLOB_STORE_ID` when you connect a Blob store.
 
-### Khulnasoft Functions
+### KhulnaSoft Functions
 
 Create a client from the incoming request, at the start of every request:
 
@@ -44,20 +44,20 @@ func handler(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
-Khulnasoft sends a fresh OIDC token with every request to a function, in the `x-khulnasoft-oidc-token` header. `NewFromRequest` reads the header once, so don't share a client across requests: the token it holds expires.
+KhulnaSoft sends a fresh OIDC token with every request to a function, in the `x-khulnasoft-oidc-token` header. `NewFromRequest` reads the header once, so don't share a client across requests: the token it holds expires.
 
 #### Local development
 
 The same code works on your machine. When a request has no `x-khulnasoft-oidc-token` header, `NewFromRequest` reads the token from the `KHULNASOFT_OIDC_TOKEN` environment variable instead.
 
-- **With `khulnasoft dev`**, the Khulnasoft CLI sets `KHULNASOFT_OIDC_TOKEN` and `BLOB_STORE_ID`, and refreshes the token before it expires.
+- **With `khulnasoft dev`**, the KhulnaSoft CLI sets `KHULNASOFT_OIDC_TOKEN` and `BLOB_STORE_ID`, and refreshes the token before it expires.
 - **With your own command**, such as `go run .`, run `khulnasoft env pull` to write both variables to `.env.local`, then load that file into your environment. The development token expires after 12 hours, so pull again when it does.
 
 Either way, the Blob store must be connected to your project's Development environment for these variables to exist.
 
 #### Presigned uploads need a read-write token
 
-An OIDC token can authenticate requests, but it can't sign [direct client uploads](#direct-client-uploads). `PresignUpload` and `CreateClientUploadToken` need a client created with the store's read-write token, both on Khulnasoft and in local development:
+An OIDC token can authenticate requests, but it can't sign [direct client uploads](#direct-client-uploads). `PresignUpload` and `CreateClientUploadToken` need a client created with the store's read-write token, both on KhulnaSoft and in local development:
 
 ```go
 client, err := blob.NewFromToken(os.Getenv("BLOB_READ_WRITE_TOKEN"), nil)
@@ -65,7 +65,7 @@ client, err := blob.NewFromToken(os.Getenv("BLOB_READ_WRITE_TOKEN"), nil)
 
 Keep the token in a [sensitive environment variable](https://khulnasoft.com/docs/environment-variables/sensitive-environment-variables).
 
-### Khulnasoft builds
+### KhulnaSoft builds
 
 Code that runs during a build, such as a step that uploads generated assets, has no incoming request to read a token from. Use `NewFromEnv` instead:
 
@@ -73,13 +73,13 @@ Code that runs during a build, such as a step that uploads generated assets, has
 client, err := blob.NewFromEnv(nil)
 ```
 
-Khulnasoft sets `KHULNASOFT_OIDC_TOKEN` during builds, so when `BLOB_STORE_ID` is also set, there's nothing else to configure. If `KHULNASOFT_OIDC_TOKEN` is empty, `NewFromEnv` reads the token from the file that `KHULNASOFT_OIDC_TOKEN_FILE` points to.
+KhulnaSoft sets `KHULNASOFT_OIDC_TOKEN` during builds, so when `BLOB_STORE_ID` is also set, there's nothing else to configure. If `KHULNASOFT_OIDC_TOKEN` is empty, `NewFromEnv` reads the token from the file that `KHULNASOFT_OIDC_TOKEN_FILE` points to.
 
 **Don't use `NewFromEnv` in a function handler.** A deployed function gets its OIDC token in the request header, not in `KHULNASOFT_OIDC_TOKEN`, so `NewFromEnv` falls back to `BLOB_READ_WRITE_TOKEN` there and fails without one.
 
-### Outside of Khulnasoft
+### Outside of KhulnaSoft
 
-On your own servers, in CI, or anywhere else Khulnasoft doesn't issue an OIDC token, authenticate with the store's read-write token. Khulnasoft adds it to your project as `BLOB_READ_WRITE_TOKEN` when you create the store. The token identifies its store, so you don't need a store ID:
+On your own servers, in CI, or anywhere else KhulnaSoft doesn't issue an OIDC token, authenticate with the store's read-write token. KhulnaSoft adds it to your project as `BLOB_READ_WRITE_TOKEN` when you create the store. The token identifies its store, so you don't need a store ID:
 
 ```go
 client, err := blob.NewFromToken(os.Getenv("BLOB_READ_WRITE_TOKEN"), nil)
@@ -125,8 +125,8 @@ if err != nil {
 log.Println(uploaded.URL)
 ```
 
-Khulnasoft Blob refuses to replace an existing file unless you set `AllowOverwrite` to `OverwriteAllow`.  
-When `ContentType` is empty, Khulnasoft infers it from the pathname's extension.  
+KhulnaSoft Blob refuses to replace an existing file unless you set `AllowOverwrite` to `OverwriteAllow`.  
+When `ContentType` is empty, KhulnaSoft infers it from the pathname's extension.  
 Other `PutOptions` fields set the cache lifetime, add a random suffix to the pathname, or report upload progress.
 
 `PutStream` uploads from an `io.Reader`, without reading it all into memory first:
@@ -240,7 +240,7 @@ To fetch one page at a time, use `List`, which returns a cursor for the next pag
 
 ## Direct client uploads
 
-To let a browser or another client upload a file straight to Khulnasoft Blob, without sending it through your server, create a presigned upload on the server and send it to the client:
+To let a browser or another client upload a file straight to KhulnaSoft Blob, without sending it through your server, create a presigned upload on the server and send it to the client:
 
 ```go
 upload, err := client.PresignUpload(ctx, "avatars/user-123.png", &blob.PresignOptions{

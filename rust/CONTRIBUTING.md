@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping build the Khulnasoft Rust SDKs. Design, conventions and test specs live in [`lat.md/`](lat.md/); [`dev-process.md`](lat.md/dev-process.md) lists the checks and coding conventions.
+Thanks for helping build the KhulnaSoft Rust SDKs. Design, conventions and test specs live in [`lat.md/`](lat.md/); [`dev-process.md`](lat.md/dev-process.md) lists the checks and coding conventions.
 
 ## Setup
 

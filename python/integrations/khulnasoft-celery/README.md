@@ -1,9 +1,9 @@
 # khulnasoft-celery
 
-Celery integration for Khulnasoft Queue Service and Khulnasoft Runtime Cache.
+Celery integration for KhulnaSoft Queue Service and KhulnaSoft Runtime Cache.
 
-This package provides a Celery broker transport backed by Khulnasoft Queue Service
-and a Celery result backend backed by Khulnasoft Runtime Cache.
+This package provides a Celery broker transport backed by KhulnaSoft Queue Service
+and a Celery result backend backed by KhulnaSoft Runtime Cache.
 
 ```python
 from khulnasoft.integrations.celery import install_khulnasoft_celery_integration
@@ -11,15 +11,15 @@ from khulnasoft.integrations.celery import install_khulnasoft_celery_integration
 install_khulnasoft_celery_integration()
 ```
 
-By default, named Celery apps publish to app-prefixed Khulnasoft Queue topics. For
-example, `Celery("my_app")` maps Celery queue `emails` to the Khulnasoft Queue topic
-`celery-my__app-emails` after Khulnasoft Queue name sanitization. Apps with no name
+By default, named Celery apps publish to app-prefixed KhulnaSoft Queue topics. For
+example, `Celery("my_app")` maps Celery queue `emails` to the KhulnaSoft Queue topic
+`celery-my__app-emails` after KhulnaSoft Queue name sanitization. Apps with no name
 use unprefixed topics. To override this, set
 `broker_transport_options = {"queue_name_prefix": "jobs-"}`. Set
-`queue_name_prefix` to `""` to use Celery queue names as Khulnasoft Queue topics.
+`queue_name_prefix` to `""` to use Celery queue names as KhulnaSoft Queue topics.
 
-The broker's Khulnasoft Queue consumer group defaults to `celery`. Workers sharing
-the same Khulnasoft Queue topic and consumer group compete for tasks. Workers using
+The broker's KhulnaSoft Queue consumer group defaults to `celery`. Workers sharing
+the same KhulnaSoft Queue topic and consumer group compete for tasks. Workers using
 the same topic with different consumer groups receive fan-out copies. To
 override it, set `broker_transport_options = {"consumer_group": "workers"}`.
 
@@ -34,7 +34,7 @@ poll delivery otherwise. Set `broker_url = "khulnasoft-push://"` to force push
 delivery, or `broker_url = "khulnasoft-poll://"` for forced polling workers, local
 workers, and background workers.
 
-To deploy a Celery worker on Khulnasoft, declare a module that exposes the Celery
+To deploy a Celery worker on KhulnaSoft, declare a module that exposes the Celery
 app as a queue subscriber in `pyproject.toml`:
 
 ```python
@@ -49,13 +49,13 @@ __all__ = ["app"]
 entrypoint = "worker:app"
 ```
 
-The Khulnasoft build introspects the app's queues and compiles the subscriber into
+The KhulnaSoft build introspects the app's queues and compiles the subscriber into
 a queue-triggered function; no `khulnasoft.json` trigger configuration is needed.
 With no `topics` filter, the subscriber consumes every queue the app declares.
 
-Pass `register_queues=False` to skip automatic Khulnasoft Queue trigger
+Pass `register_queues=False` to skip automatic KhulnaSoft Queue trigger
 registration. When using that mode, manually register each Celery app whose
-queues should receive Khulnasoft Queue push deliveries:
+queues should receive KhulnaSoft Queue push deliveries:
 
 ```python
 from khulnasoft.integrations.celery import register_celery_app_queues
@@ -63,7 +63,7 @@ from khulnasoft.integrations.celery import register_celery_app_queues
 register_celery_app_queues(app)
 ```
 
-To customize Celery task result storage in Khulnasoft Runtime Cache, configure
+To customize Celery task result storage in KhulnaSoft Runtime Cache, configure
 Celery's result backend transport options:
 
 ```python

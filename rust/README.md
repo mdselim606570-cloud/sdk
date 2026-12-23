@@ -1,6 +1,6 @@
 # khulnasoft-rs
 
-Rust SDKs for [Khulnasoft](https://khulnasoft.com) services. They behave like Khulnasoft's
+Rust SDKs for [KhulnaSoft](https://khulnasoft.com) services. They behave like KhulnaSoft's
 other SDKs on the wire, with idiomatic Rust interfaces, and build into
 portable static binaries.
 
@@ -15,12 +15,12 @@ portable static binaries.
 | Crate | |
 |---|---|
 | [`khulnasoft`](crates/khulnasoft) | One dependency with each service behind a cargo feature |
-| [`khulnasoft-blob`](crates/khulnasoft-blob) | [Khulnasoft Blob](https://khulnasoft.com/docs/khulnasoft-blob) object storage |
-| [`khulnasoft-drives`](crates/khulnasoft-drives) | Khulnasoft Drives: persistent filesystems that sandboxes mount |
-| [`khulnasoft-sandbox`](crates/khulnasoft-sandbox) | [Khulnasoft Sandbox](https://khulnasoft.com/docs/khulnasoft-sandbox): isolated microVMs for running untrusted code |
+| [`khulnasoft-blob`](crates/khulnasoft-blob) | [KhulnaSoft Blob](https://khulnasoft.com/docs/khulnasoft-blob) object storage |
+| [`khulnasoft-drives`](crates/khulnasoft-drives) | KhulnaSoft Drives: persistent filesystems that sandboxes mount |
+| [`khulnasoft-sandbox`](crates/khulnasoft-sandbox) | [KhulnaSoft Sandbox](https://khulnasoft.com/docs/khulnasoft-sandbox): isolated microVMs for running untrusted code |
 | [`khulnasoft-core`](crates/khulnasoft-core) | Shared HTTP, TLS, retry, credential and error plumbing |
-| [`khulnasoft-cache`](crates/khulnasoft-cache) | [Khulnasoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache): a key-value cache shared by functions and builds |
-| [`khulnasoft-oidc`](crates/khulnasoft-oidc) | Exchanging [Khulnasoft OIDC](https://khulnasoft.com/docs/oidc) tokens for other audiences |
+| [`khulnasoft-cache`](crates/khulnasoft-cache) | [KhulnaSoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache): a key-value cache shared by functions and builds |
+| [`khulnasoft-oidc`](crates/khulnasoft-oidc) | Exchanging [KhulnaSoft OIDC](https://khulnasoft.com/docs/oidc) tokens for other audiences |
 
 Start with [`khulnasoft-blob`](crates/khulnasoft-blob/README.md) and its
 [examples](crates/khulnasoft-blob/examples).

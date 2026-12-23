@@ -1,10 +1,10 @@
-# Khulnasoft Runtime Cache for Go
+# KhulnaSoft Runtime Cache for Go
 
-`github.com/khulnasoft/sdk/go/cache` reads and writes JSON values in [Khulnasoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache) from Go.
+`github.com/khulnasoft/sdk/go/cache` reads and writes JSON values in [KhulnaSoft Runtime Cache](https://khulnasoft.com/docs/runtime-cache) from Go.
 
-Runtime Cache is a regional key-value cache shared by the Khulnasoft Functions, Routing Middleware, and builds of a project. Use it for data that is expensive to produce and that you can produce again: responses from other APIs, results of database queries that don't change often, or computations you want to reuse across requests. You control how long entries stay fresh with TTLs and tags.
+Runtime Cache is a regional key-value cache shared by the KhulnaSoft Functions, Routing Middleware, and builds of a project. Use it for data that is expensive to produce and that you can produce again: responses from other APIs, results of database queries that don't change often, or computations you want to reuse across requests. You control how long entries stay fresh with TTLs and tags.
 
-Runtime Cache is not durable storage. Each region has its own cache, an entry can be at most 2 MB, and entries can be evicted before their TTL when the cache reaches its storage limit. Treat every read as a possible miss, and keep data that must not be lost in a database or in [Khulnasoft Blob](../blob).
+Runtime Cache is not durable storage. Each region has its own cache, an entry can be at most 2 MB, and entries can be evicted before their TTL when the cache reaches its storage limit. Treat every read as a possible miss, and keep data that must not be lost in a database or in [KhulnaSoft Blob](../blob).
 
 ## Install
 

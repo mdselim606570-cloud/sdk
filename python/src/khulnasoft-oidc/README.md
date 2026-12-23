@@ -1,6 +1,6 @@
 # OIDC
 
-`khulnasoft.oidc` retrieves and decodes Khulnasoft OIDC tokens.
+`khulnasoft.oidc` retrieves and decodes KhulnaSoft OIDC tokens.
 
 ## Async Token Lookup
 
@@ -41,8 +41,8 @@ from khulnasoft.oidc import extract_bearer_token, verify_khulnasoft_oidc_token
 claims = verify_khulnasoft_oidc_token(extract_bearer_token(request.headers))
 ```
 
-Verification allows only RS256, resolves the signing key by `kid` from Khulnasoft's
-JWKS, and pins the issuer to Khulnasoft's OIDC service, which mints both
+Verification allows only RS256, resolves the signing key by `kid` from KhulnaSoft's
+JWKS, and pins the issuer to KhulnaSoft's OIDC service, which mints both
 `https://oidc.khulnasoft.com` and the team-scoped `https://oidc.khulnasoft.com/<team>`.
 It **fails closed**: when the expected project or environment cannot be resolved
 from the arguments, `KHULNASOFT_PROJECT_ID`, or `KHULNASOFT_TARGET_ENV`/`KHULNASOFT_ENV`,

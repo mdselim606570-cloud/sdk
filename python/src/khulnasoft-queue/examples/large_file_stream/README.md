@@ -1,6 +1,6 @@
 # Large File Stream Queue app
 
-Deploy this directory as a Khulnasoft app:
+Deploy this directory as a KhulnaSoft app:
 
 ```bash
 cd src/khulnasoft-queue/examples/large_file_stream
@@ -8,8 +8,8 @@ vc link
 vc deploy
 ```
 
-Create a small local file, then send it from an environment that has Khulnasoft
-Queue credentials. Use `--region iad1` for local sends outside Khulnasoft:
+Create a small local file, then send it from an environment that has KhulnaSoft
+Queue credentials. Use `--region iad1` for local sends outside KhulnaSoft:
 
 ```bash
 printf 'example file payload\n' > /tmp/queue-file.bin

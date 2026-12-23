@@ -1,7 +1,7 @@
-# Khulnasoft Context
+# KhulnaSoft Context
 
-Python helpers for code running inside a Khulnasoft Function: request context,
-lifecycle hooks, and Khulnasoft system environment variables.
+Python helpers for code running inside a KhulnaSoft Function: request context,
+lifecycle hooks, and KhulnaSoft system environment variables.
 
 ```sh
 pip install khulnasoft-context
@@ -11,7 +11,7 @@ pip install khulnasoft-context
 
 - `khulnasoft.functions` - convenience exports for function code, including
   `wait_until()` and `get_deadline()`
-- `khulnasoft.env` - Khulnasoft system environment variable parsing
+- `khulnasoft.env` - KhulnaSoft system environment variable parsing
 
 ## Usage
 

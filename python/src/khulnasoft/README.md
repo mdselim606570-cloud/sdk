@@ -1,8 +1,8 @@
 # khulnasoft
 
-`khulnasoft` is the aggregate distribution of the Khulnasoft Python SDK. Installing it
+`khulnasoft` is the aggregate distribution of the KhulnaSoft Python SDK. Installing it
 installs the SDK's packages and the `khulnasoft` console script, which runs the
-Khulnasoft CLI through `npx khulnasoft`.
+KhulnaSoft CLI through `npx khulnasoft`.
 
 ```sh
 pip install khulnasoft
@@ -15,10 +15,10 @@ pip install khulnasoft
 | `khulnasoft.api` - shared API session context | `khulnasoft-internal-core` |
 | `khulnasoft.blob` - Blob object storage | `khulnasoft-blob` |
 | `khulnasoft.cache` - Runtime Cache clients and invalidation helpers | `khulnasoft-cache` |
-| `khulnasoft.client` - `AsyncKhulnasoft` and `Khulnasoft` grouped clients | `khulnasoft-platform` |
+| `khulnasoft.client` - `AsyncKhulnaSoft` and `KhulnaSoft` grouped clients | `khulnasoft-platform` |
 | `khulnasoft.cron` - cron decorators and schedule helpers | `khulnasoft-cron` |
 | `khulnasoft.deployments` - deployment creation and file upload helpers | `khulnasoft-platform` |
-| `khulnasoft.env` - Khulnasoft system environment variable parsing | `khulnasoft-context` |
+| `khulnasoft.env` - KhulnaSoft system environment variable parsing | `khulnasoft-context` |
 | `khulnasoft.errors` - shared exceptions | `khulnasoft-internal-core` |
 | `khulnasoft.functions` - convenience exports for function code | `khulnasoft-context` |
 | `khulnasoft.headers` - request header context, IP, and geolocation helpers | `khulnasoft-headers` |

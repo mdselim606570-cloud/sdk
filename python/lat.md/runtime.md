@@ -54,20 +54,20 @@ Validate on the client only what can be decided without the server, and fail bef
 
 ## Request headers
 
-Function helpers read the incoming Khulnasoft request headers from one context-local store, registered once per request.
+Function helpers read the incoming KhulnaSoft request headers from one context-local store, registered once per request.
 
 [[src/khulnasoft-headers/khulnasoft/headers/__init__.py#set_headers]] stores the headers in a context variable and [[src/khulnasoft-headers/khulnasoft/headers/__init__.py#get_headers]] reads them back. OIDC, cache, [[khulnasoft-passport]], and geolocation helpers such as [[src/khulnasoft-headers/khulnasoft/headers/__init__.py#geolocation]] all consume this store, so frameworks only need to register headers in one place.
 
 ## OIDC credentials
 
-Services authenticate with a Khulnasoft OIDC token when one is available and fall back to an explicit access token otherwise.
+Services authenticate with a KhulnaSoft OIDC token when one is available and fall back to an explicit access token otherwise.
 
 [[src/khulnasoft-oidc/khulnasoft/oidc/token.py#get_khulnasoft_oidc_token]] resolves a token in this order:
 
 1. The `x-khulnasoft-oidc-token` request header from [[runtime#Request headers]].
 2. The `KHULNASOFT_OIDC_TOKEN` environment variable.
 3. A token file named by `KHULNASOFT_OIDC_TOKEN_FILE`, re-read shortly before it expires.
-4. In local development with a linked `.khulnasoft` project, a token refreshed through the Khulnasoft CLI login and cached on disk.
+4. In local development with a linked `.khulnasoft` project, a token refreshed through the KhulnaSoft CLI login and cached on disk.
 
 [[src/khulnasoft-oidc/khulnasoft/oidc/credentials.py#get_credentials]] combines that token with project and team IDs, taken from the environment or decoded from the token's claims. Without an OIDC token it requires `KHULNASOFT_TOKEN`, `KHULNASOFT_PROJECT_ID`, and either `KHULNASOFT_ORG_ID` (preferred) or `KHULNASOFT_TEAM_ID`.
 

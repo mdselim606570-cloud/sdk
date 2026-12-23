@@ -8,10 +8,10 @@ This directory defines the high-level concepts, business logic, and architecture
 - [[build-speed]] — dependency policy, crate splitting, profiles, CI and release
 - [[releases]] — release-plz automation, Cargo alpha/stable versions, release review and tool-native cancellation/retry
 - [[pr-policy-tests]] — small workflow checks for migration notes and explicit release acknowledgment
-- [[blob]] — Khulnasoft Blob behaviour: auth, endpoints, headers, retries, multipart, errors
-- [[drives]] — Khulnasoft Drives behaviour: endpoints, credentials, regions, retries, mounts
-- [[oidc]] — Khulnasoft OIDC for applications: token exchange
-- [[runtime-cache]] — Khulnasoft Runtime Cache behaviour: configuration, keys, operations, credentials
-- [[sandbox]] — Khulnasoft Sandbox: khulnasoft-py's design, wire protocol, the Rust design and the PR plan
+- [[blob]] — KhulnaSoft Blob behaviour: auth, endpoints, headers, retries, multipart, errors
+- [[drives]] — KhulnaSoft Drives behaviour: endpoints, credentials, regions, retries, mounts
+- [[oidc]] — KhulnaSoft OIDC for applications: token exchange
+- [[runtime-cache]] — KhulnaSoft Runtime Cache behaviour: configuration, keys, operations, credentials
+- [[sandbox]] — KhulnaSoft Sandbox: khulnasoft-py's design, wire protocol, the Rust design and the PR plan
 - [[standards]] — lints, secrets handling, input validation, docs, commit conventions
 - [[tests]] — test specifications enforced via `@lat:` comments in test code

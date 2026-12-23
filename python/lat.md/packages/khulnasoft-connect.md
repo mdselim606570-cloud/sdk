@@ -1,6 +1,6 @@
 # khulnasoft-connect
 
-Client for Khulnasoft Connect: exchanges the deployment's OIDC token for short-lived third-party credentials, drives user authorization, and verifies forwarded webhooks.
+Client for KhulnaSoft Connect: exchanges the deployment's OIDC token for short-lived third-party credentials, drives user authorization, and verifies forwarded webhooks.
 
 Lives in [[src/khulnasoft-connect]] and is exposed as [[src/khulnasoft-connect/khulnasoft/connect/__init__.py|khulnasoft.connect]] (async) and [[src/khulnasoft-connect/khulnasoft/connect/sync.py|khulnasoft.connect.sync]], which use identical names and arguments. Projects never store provider secrets; Connect owns the OAuth client, PKCE, refresh, and revocation.
 
@@ -36,6 +36,6 @@ States that need user action are distinct exceptions, so callers branch on the e
 
 ## Webhook verification
 
-Provider webhooks forwarded by Connect carry a Khulnasoft OIDC token, so one verifier replaces per-provider signature schemes.
+Provider webhooks forwarded by Connect carry a KhulnaSoft OIDC token, so one verifier replaces per-provider signature schemes.
 
 `verify_connect_webhook` applies [[khulnasoft-oidc#Verification]] to the forwarded token. It accepts any valid token for the current project and environment and fails closed when those cannot be resolved; it is not pinned to a particular connector or deployment.

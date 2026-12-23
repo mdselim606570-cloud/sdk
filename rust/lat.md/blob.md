@@ -1,12 +1,12 @@
 # Blob
 
-Khulnasoft Blob object storage. Khulnasoft's other Blob SDKs are the behavioural reference for endpoints, headers, retries and error mapping; the interface is Rust-native ([[api-design]]).
+KhulnaSoft Blob object storage. KhulnaSoft's other Blob SDKs are the behavioural reference for endpoints, headers, retries and error mapping; the interface is Rust-native ([[api-design]]).
 
 Where they disagree, `@khulnasoft/blob` (TypeScript) wins: it is the canonical SDK and the most current. Behaviour is confirmed against the live service by [[blob#Live Testing]].
 
 ## Authentication
 
-Blob requests use a Khulnasoft OIDC token with the store id from `BLOB_STORE_ID`, or a read-write token, as `@khulnasoft/blob` and khulnasoft-py do.
+Blob requests use a KhulnaSoft OIDC token with the store id from `BLOB_STORE_ID`, or a read-write token, as `@khulnasoft/blob` and khulnasoft-py do.
 
 Before every request attempt the client asks its `BlobCredentialsProvider` for `BlobCredentials` (a token and the store it is for), passing the client's context. This mirrors khulnasoft-py's credentials factory, as a trait.
 
@@ -161,7 +161,7 @@ Results carry `download_url` (the URL with `download=1`); [[crates/khulnasoft-bl
 
 - Verified live on public and private stores: the CDN answers a download URL with `Content-Disposition: attachment` (`inline` without it, for text and images), and `get`, `head`, `copy` and `delete` all accept a download URL as their target (delete removes the blob).
 - A private blob's download URL answers `403` without the token (verified), so browsers cannot open it: apps stream it through `client.get(..)`, which keeps the attachment disposition.
-- Pathnames are refused (the URL needs the store's host; `head(..).download_url` has it), as are URLs outside Khulnasoft Blob, which `@khulnasoft/blob` would accept.
+- Pathnames are refused (the URL needs the store's host; `head(..).download_url` has it), as are URLs outside KhulnaSoft Blob, which `@khulnasoft/blob` would accept.
 - `get` has no raw `headers` option: `@khulnasoft/blob` documents its own as an escape hatch "you probably don't need" that can even replace `Authorization`, and khulnasoft-py has none. A typed setter (e.g. a byte range) can be added when a use appears.
 
 ## Errors

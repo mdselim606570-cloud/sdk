@@ -1,6 +1,6 @@
 # khulnasoft-schedules
 
-Python SDK for [Khulnasoft Schedules](https://khulnasoft.com/docs/schedules).
+Python SDK for [KhulnaSoft Schedules](https://khulnasoft.com/docs/schedules).
 
 ```sh
 pip install khulnasoft-schedules
@@ -110,7 +110,7 @@ A request without a schedule CloudEvent, such as a legacy Cron Job, raises
 ## Manage schedules
 
 A schedule fires on a cron cadence or once at a fixed time, and publishes to a
-Khulnasoft Queue topic. It is identified by its name within a namespace, which
+KhulnaSoft Queue topic. It is identified by its name within a namespace, which
 defaults to `"default"`.
 
 ```python
@@ -210,7 +210,7 @@ for schedule in query_schedules():
 
 ### Configuration
 
-Requests authenticate with the deployment's Khulnasoft OIDC token and target the
+Requests authenticate with the deployment's KhulnaSoft OIDC token and target the
 public Schedules service, overridable with `KHULNASOFT_SCHEDULE_BASE_URL`. Override
 either per session:
 

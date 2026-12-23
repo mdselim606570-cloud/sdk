@@ -58,7 +58,7 @@ CI runs third-party code with access to our repository, so workflows are hardene
 - Least-privilege `permissions: contents: read`, widened per job only where a write is needed ([[releases#Repository Setup#Workflow Token]]); untrusted `${{ ... }}` values (PR titles, branch names) reach `run:` only through `env:`. Container images run by workflows are pinned by digest.
 - The privileged release workflow runs on pushes to main or explicit retries; it validates main ancestry and waits for CI success before publishing a selected commit. It consumes no upstream artifacts or untrusted PR code ([[releases#Repository Setup]]).
 - The `zizmor` job runs zizmor's online audits (impostor commits, known-vulnerable actions, stale pins) and fails on any finding; the workflow is clean even under the `pedantic` persona.
-- Dependency scanning: Socket and the Khulnasoft security review run on every PR; osv-scanner over `Cargo.lock` reported no known vulnerabilities.
+- Dependency scanning: Socket and the KhulnaSoft security review run on every PR; osv-scanner over `Cargo.lock` reported no known vulnerabilities.
 
 ## Documentation
 

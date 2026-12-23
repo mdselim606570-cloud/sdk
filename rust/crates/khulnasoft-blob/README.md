@@ -1,6 +1,6 @@
 # khulnasoft-blob
 
-Rust SDK for [Khulnasoft Blob](https://khulnasoft.com/docs/khulnasoft-blob): object storage for files and media.
+Rust SDK for [KhulnaSoft Blob](https://khulnasoft.com/docs/khulnasoft-blob): object storage for files and media.
 
 > **Experimental alpha.** This SDK is in early development and is published
 > only as alpha prereleases (`0.1.0-alpha.N`). Any release, including the next
@@ -11,7 +11,7 @@ Rust SDK for [Khulnasoft Blob](https://khulnasoft.com/docs/khulnasoft-blob): obj
 > upgrading. Report problems in [GitHub issues](https://github.com/khulnasoft/sdk/issues).
 
 - Async on tokio. Synchronous code runs it on a runtime: see the [guide](https://github.com/khulnasoft/sdk/blob/main/rust/skills/khulnasoft-rs-blocking/SKILL.md).
-- Same behaviour as Khulnasoft's other Blob SDKs (endpoints, headers, retries, error codes); idiomatic Rust interface.
+- Same behaviour as KhulnaSoft's other Blob SDKs (endpoints, headers, retries, error codes); idiomatic Rust interface.
 - Streams uploads and downloads without buffering them whole: files, any byte stream, multipart, atomic saves to disk.
 - Portable: rustls TLS that trusts the host certificate store, no system libraries, static musl builds.
 
@@ -46,10 +46,10 @@ async fn main() -> khulnasoft_blob::Result<()> {
 }
 ```
 
-On Khulnasoft, a store connected to the project needs no read-write token: set
+On KhulnaSoft, a store connected to the project needs no read-write token: set
 `BLOB_STORE_ID`, and requests authenticate with the deployment's OIDC token.
 Inside a request handler, use the client's copy for the request, so the token
-Khulnasoft sends with the request is used:
+KhulnaSoft sends with the request is used:
 
 ```rust,no_run
 # async fn handle(

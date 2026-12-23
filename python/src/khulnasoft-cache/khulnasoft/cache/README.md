@@ -1,7 +1,7 @@
 # Runtime Cache
 
 `khulnasoft.cache` provides Runtime Cache clients and invalidation helpers for
-Khulnasoft Functions.
+KhulnaSoft Functions.
 
 ## Async Client
 

@@ -1,6 +1,6 @@
 # Workflow
 
-`khulnasoft.workflow` provides Khulnasoft Workflows primitives: `Workflows`, workflow
+`khulnasoft.workflow` provides KhulnaSoft Workflows primitives: `Workflows`, workflow
 registration, step registration, durable sleeps, hooks, and `start`.
 
 ```sh

@@ -1,6 +1,6 @@
 # Runtime Cache
 
-Khulnasoft Runtime Cache: a regional key-value cache of JSON values with a TTL and tags, shared by a project's functions, middleware and builds.
+KhulnaSoft Runtime Cache: a regional key-value cache of JSON values with a TTL and tags, shared by a project's functions, middleware and builds.
 
 The behavioural references are `khulnasoft-cache` (Python, with the Python runtime's `khulnasoft_runtime/cache.py`), `getCache` in `@khulnasoft/functions` and khulnasoft-go's `cache` package (khulnasoft/khulnasoft-go#3), whose stricter choices this crate follows.
 

@@ -6,7 +6,7 @@ The SDK is async on tokio, with no blocking API, and is designed to drop into ax
 
 We support exactly one async runtime, tokio, and do not abstract over runtimes.
 
-Rationale: reqwest/hyper/hyper-util are tokio-based, so another runtime would need our own HTTP, timer, fs and spawn abstractions — more code, slower builds, little demand. async-std is discontinued, smol's ecosystem is small, and axum, actix, Lambda and Khulnasoft's Rust runtime all use tokio. google-cloud-rust is tokio-only as well.
+Rationale: reqwest/hyper/hyper-util are tokio-based, so another runtime would need our own HTTP, timer, fs and spawn abstractions — more code, slower builds, little demand. async-std is discontinued, smol's ecosystem is small, and axum, actix, Lambda and KhulnaSoft's Rust runtime all use tokio. google-cloud-rust is tokio-only as well.
 
 Only the tokio features actually used are enabled: `time` for backoff and inactivity timeouts (already built by reqwest), `fs` and `io-util` for file uploads and `save_to` and `sync` for the oneshot carrying upload-source errors.
 

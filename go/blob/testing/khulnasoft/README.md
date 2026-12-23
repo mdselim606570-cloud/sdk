@@ -1,8 +1,8 @@
-# Khulnasoft OIDC test app
+# KhulnaSoft OIDC test app
 
-This is a small Blob-backed HTTP API that runs on Khulnasoft and authenticates with the platform OIDC credential instead of a read-write token. Continuous integration deploys nothing itself: Khulnasoft builds this directory on every push, and the workflow then waits for that deployment and runs `-tags oidc_test` against it. A successful run proves that `khulnasoft-go/blob` works with a short-lived `KHULNASOFT_OIDC_TOKEN` and a separately configured store.
+This is a small Blob-backed HTTP API that runs on KhulnaSoft and authenticates with the platform OIDC credential instead of a read-write token. Continuous integration deploys nothing itself: KhulnaSoft builds this directory on every push, and the workflow then waits for that deployment and runs `-tags oidc_test` against it. A successful run proves that `khulnasoft-go/blob` works with a short-lived `KHULNASOFT_OIDC_TOKEN` and a separately configured store.
 
-The app creates a client with `NewFromRequest` for every request, which is the default the package README recommends for every application. A client per request is not a nicety here: Khulnasoft exposes `KHULNASOFT_OIDC_TOKEN` to builds and local runs, but a deployed function only ever sees its credential on the `x-khulnasoft-oidc-token` request header, and `NewFromRequest` reads it from the request it is given.
+The app creates a client with `NewFromRequest` for every request, which is the default the package README recommends for every application. A client per request is not a nicety here: KhulnaSoft exposes `KHULNASOFT_OIDC_TOKEN` to builds and local runs, but a deployed function only ever sees its credential on the `x-khulnasoft-oidc-token` request header, and `NewFromRequest` reads it from the request it is given.
 
 ```go
 client, err := blob.NewFromRequest(r, os.Getenv("BLOB_PRIVATE_STORE_ID"), &blob.ClientOptions{
@@ -27,17 +27,17 @@ Objects live under the `khulnasoft-go/blob-oidc/` prefix, an id must match `^[A-
 
 ## Reaching it
 
-The app authenticates nobody. Khulnasoft Deployment Protection guards it instead, and [Trusted Sources](https://khulnasoft.com/docs/deployment-protection/methods-to-bypass-deployment-protection/trusted-sources) admits this repository's workflow runs while everyone else keeps getting the protection challenge. Every request from the workflow carries the OIDC token GitHub issued to that run:
+The app authenticates nobody. KhulnaSoft Deployment Protection guards it instead, and [Trusted Sources](https://khulnasoft.com/docs/deployment-protection/methods-to-bypass-deployment-protection/trusted-sources) admits this repository's workflow runs while everyone else keeps getting the protection challenge. Every request from the workflow carries the OIDC token GitHub issued to that run:
 
 ```
 x-khulnasoft-trusted-oidc-idp-token: <github actions oidc token>
 ```
 
-Khulnasoft verifies the signature against GitHub's published keys and matches the claims configured on the project before the request reaches the function, so the app itself never sees an unauthorized caller and holds no verification code of its own.
+KhulnaSoft verifies the signature against GitHub's published keys and matches the claims configured on the project before the request reaches the function, so the app itself never sees an unauthorized caller and holds no verification code of its own.
 
 ## Deploying it
 
-Create a Khulnasoft project from this repository with:
+Create a KhulnaSoft project from this repository with:
 
 - **Root Directory**: `testing/khulnasoft`
 - **Include source files outside of the Root Directory in the Build Step**: enabled
@@ -45,8 +45,8 @@ Create a Khulnasoft project from this repository with:
 
 Then configure the project:
 
-- Connect the private Khulnasoft Blob store the tests should write to
-- Enable [OIDC federation](https://khulnasoft.com/docs/oidc) so Khulnasoft injects `KHULNASOFT_OIDC_TOKEN` into the deployment
+- Connect the private KhulnaSoft Blob store the tests should write to
+- Enable [OIDC federation](https://khulnasoft.com/docs/oidc) so KhulnaSoft injects `KHULNASOFT_OIDC_TOKEN` into the deployment
 - Set `BLOB_PRIVATE_STORE_ID` to that store's identifier, because an OIDC token does not embed one. The app always uses private access, so the store has to be a private one
 - Under **Deployment Protection** > **Trusted Sources** > **External Services**, add **GitHub Actions** for this repository and allow it to reach the environments the workflow tests
 
@@ -58,7 +58,7 @@ On the GitHub repository:
 
 - Set the `KHULNASOFT_OIDC_APP_ENABLED` variable to `true`. Until it is, the workflow skips the deployment wait and the OIDC tests, so the rest of continuous integration keeps passing while this project is being set up.
 - Nothing else. The workflow mints its own OIDC token with `id-token: write`, so there is no secret to store. If the trusted source rule does not match, the deployment answers with a protection challenge and the workflow says so rather than reporting a confusing test failure.
-- Optionally set the `KHULNASOFT_OIDC_APP_URL` variable to pin one URL. The workflow otherwise reads the deployment URL for the exact commit from its GitHub deployment statuses, because the URL Khulnasoft generates for a commit embeds a random hash rather than the commit SHA.
+- Optionally set the `KHULNASOFT_OIDC_APP_URL` variable to pin one URL. The workflow otherwise reads the deployment URL for the exact commit from its GitHub deployment statuses, because the URL KhulnaSoft generates for a commit embeds a random hash rather than the commit SHA.
 
 ## Running it locally
 

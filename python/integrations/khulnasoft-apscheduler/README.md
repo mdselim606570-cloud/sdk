@@ -1,6 +1,6 @@
-# Khulnasoft APScheduler integration
+# KhulnaSoft APScheduler integration
 
-Run APScheduler 3.x schedules through delayed Khulnasoft Queue messages, on a
+Run APScheduler 3.x schedules through delayed KhulnaSoft Queue messages, on a
 managed job store. No scheduler infrastructure to provision or operate.
 
 ## Configure the scheduler
@@ -29,7 +29,7 @@ Declare that object as a Python subscriber:
 entrypoint = "scheduler:scheduler"
 ```
 
-The Khulnasoft Python builder detects APScheduler before importing the subscriber,
+The KhulnaSoft Python builder detects APScheduler before importing the subscriber,
 installs the integration, and extracts its internal Queue subscriptions from
 the same registry used by Celery and Dramatiq. Topic names, consumer groups,
 scheduler IDs, and installation hooks are not application configuration.
@@ -76,7 +76,7 @@ credentials.
 
 ## Start, pause, and resume
 
-On Khulnasoft, the normal APScheduler lifecycle methods operate the durable Queue
+On KhulnaSoft, the normal APScheduler lifecycle methods operate the durable Queue
 driver for the deployment executing the call:
 
 ```python
@@ -117,7 +117,7 @@ def resume_scheduler() -> dict[str, str]:
 There is no separate control object, start token, or public message-publishing
 API. Each deployment controls only its own scheduler.
 
-Off Khulnasoft, these methods retain their normal APScheduler behavior.
+Off KhulnaSoft, these methods retain their normal APScheduler behavior.
 
 ## Runtime job changes
 
@@ -151,7 +151,7 @@ writes to its cache keys are unsupported.
 
 ## The managed job store
 
-The managed store runs on the Khulnasoft Runtime Cache, which is evictable and
+The managed store runs on the KhulnaSoft Runtime Cache, which is evictable and
 per-region. The integration therefore keeps every guarantee on something that
 can actually carry it:
 
@@ -210,7 +210,7 @@ timer. Unless a job chooses its own `misfire_grace_time`, occurrences run when
 their wake arrives, however late; set a finite `misfire_grace_time` on jobs
 that must not run late.
 
-These are chain guarantees, not exactly-once job execution. Khulnasoft Queues is
+These are chain guarantees, not exactly-once job execution. KhulnaSoft Queues is
 at-least-once, so a delivery interrupted after a job's side effect may run that
 job again. Scheduled work must still be idempotent. A job already running when
 `pause()` commits may finish, but it cannot extend the paused chain.

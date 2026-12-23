@@ -1,7 +1,7 @@
 # khulnasoft-django-tasks
 
-Django task backend backed by Khulnasoft Queue Service. The installer uses
-`KhulnasoftQueuesBackend` as Django's default task backend when no `TASKS`
+Django task backend backed by KhulnaSoft Queue Service. The installer uses
+`KhulnaSoftQueuesBackend` as Django's default task backend when no `TASKS`
 backends are configured and registers generated queue subscribers.
 
 Register push subscribers during application startup:
@@ -18,7 +18,7 @@ backend or to use a different backend:
 ```python
 TASKS = {
     "default": {
-        "BACKEND": "khulnasoft.integrations.django.KhulnasoftQueuesBackend",
+        "BACKEND": "khulnasoft.integrations.django.KhulnaSoftQueuesBackend",
         "QUEUES": ["default"],
         "OPTIONS": {
             "result_namespace": "django-task-results",
@@ -29,7 +29,7 @@ TASKS = {
 ```
 
 Declare the module that loads your Django application in `pyproject.toml` so
-Khulnasoft generates a queue subscriber function:
+KhulnaSoft generates a queue subscriber function:
 
 ```toml
 [[tool.khulnasoft.subscribers]]
@@ -38,7 +38,7 @@ entrypoint = "my_project.wsgi"
 
 No manual queue endpoint is required.
 
-Task result state is stored in Khulnasoft Runtime Cache. Results are cache-backed
+Task result state is stored in KhulnaSoft Runtime Cache. Results are cache-backed
 and expire according to `result_ttl_seconds`; they are not durable storage.
 
 This package depends on Django, `khulnasoft-queue`, and `khulnasoft-cache`.

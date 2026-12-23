@@ -1,6 +1,6 @@
-# Khulnasoft Sandbox Python SDK
+# KhulnaSoft Sandbox Python SDK
 
-Create and manage Khulnasoft Sandboxes with synchronous and asynchronous APIs.
+Create and manage KhulnaSoft Sandboxes with synchronous and asynchronous APIs.
 
 ```python
 import subprocess
@@ -191,7 +191,7 @@ Sandbox and Drive creation omit `region` by default, leaving placement to the
 API, as in the TypeScript SDK. Setting `KHULNASOFT_REGION` alone does not change
 this behavior. Pass a region string such as `"iad1"` to choose a region.
 
-To place resources in the same region as the current Khulnasoft Function, pass
+To place resources in the same region as the current KhulnaSoft Function, pass
 `CURRENT_REGION` explicitly:
 
 ```python
@@ -211,7 +211,7 @@ async with session(service_options=[SandboxServiceOptions(region=CURRENT_REGION)
 `CURRENT_REGION` is a sentinel object, distinct from region strings. It reads
 `KHULNASOFT_REGION` once at the public API boundary, before the internal service
 runs. Deferred creation and fork operations capture the region when the
-operation is created. Outside a Khulnasoft Function, where the variable is unset,
+operation is created. Outside a KhulnaSoft Function, where the variable is unset,
 it omits `region` and leaves placement to the API. Environment values are passed
 through unchanged, including an empty string.
 This replaces the previous automatic environment fallback; use the sentinel
@@ -227,7 +227,7 @@ region and do not use the service option.
 
 ## Custom images
 
-Create a sandbox from a Khulnasoft Container Registry (VCR) image with the
+Create a sandbox from a KhulnaSoft Container Registry (VCR) image with the
 `image` keyword. The image reference is sent to the Sandbox API unchanged;
 the backend validates access, resolves the image, and waits for it to be
 ready.
@@ -570,4 +570,4 @@ and `khulnasoft.sandbox.sync`. These structural Protocols cover command executio
 and filesystem operations only. See the executable
 [`sandbox_10_users.py`](examples/sandbox_10_users.py) example for generic
 consumers, command execution, and isolation using both APIs. The design follows
-Khulnasoft's [multi-agent sandbox guide](https://khulnasoft.com/docs/sandbox/concepts/multi-agent).
+KhulnaSoft's [multi-agent sandbox guide](https://khulnasoft.com/docs/sandbox/concepts/multi-agent).

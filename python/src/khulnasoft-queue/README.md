@@ -1,13 +1,13 @@
-# Khulnasoft Queues
+# KhulnaSoft Queues
 
-A Python client library for interacting with the Khulnasoft Queues API,
-designed for seamless integration with Khulnasoft deployments.
+A Python client library for interacting with the KhulnaSoft Queues API,
+designed for seamless integration with KhulnaSoft deployments.
 
 ## Features
 
 - **Simple API**: `send`, `subscribe`, and `poll` cover standard workflows.
-- **Automatic Triggering on Khulnasoft**: Khulnasoft invokes your function when messages are ready.
-- **Works Anywhere**: `send`, decorated subscribers, and manual `poll` loops work on Khulnasoft, self-hosted workers, and locally.
+- **Automatic Triggering on KhulnaSoft**: KhulnaSoft invokes your function when messages are ready.
+- **Works Anywhere**: `send`, decorated subscribers, and manual `poll` loops work on KhulnaSoft, self-hosted workers, and locally.
 - **Sync and Async Clients**: Prefer async for applications, use sync for scripts and blocking workers.
 - **Type Safety**: `Topic[T]`, typed messages, and optional Pydantic validation.
 - **Customizable Serialization**: Built-in JSON, text, binary, and streaming transports.
@@ -27,7 +27,7 @@ uv add "khulnasoft-queue[typed]"
 
 ## Quick Start
 
-**1. Link your Khulnasoft project and pull credentials:**
+**1. Link your KhulnaSoft project and pull credentials:**
 
 The SDK authenticates via OIDC. Link your project if you haven't already, then
 pull to get fresh tokens:
@@ -65,7 +65,7 @@ async def process_message(message):
 entrypoint = "worker:process_message"
 ```
 
-The Khulnasoft build introspects the entrypoint module's registered
+The KhulnaSoft build introspects the entrypoint module's registered
 subscriptions and compiles it into a queue-triggered function. No
 `khulnasoft.json` trigger configuration is needed.
 
@@ -131,10 +131,10 @@ async def fulfill_order(order):
 
 Decorating a function with `@subscribe` only declares it as a handler for a
 particular topic. You also need a way to accept and route messages to handlers.
-There are two primary ways: deploying handlers as Khulnasoft Functions in push mode
+There are two primary ways: deploying handlers as KhulnaSoft Functions in push mode
 and running polling loops on other infrastructure.
 
-### Auto-scaled push-mode on Khulnasoft
+### Auto-scaled push-mode on KhulnaSoft
 
 The recommended way of deploying queue subscribers is to declare them in
 `pyproject.toml` with `[[tool.khulnasoft.subscribers]]`. Each entry points at a
@@ -157,7 +157,7 @@ async def handle_order(message):
 entrypoint = "worker:handle_order"
 ```
 
-At build time, Khulnasoft imports the entrypoint module, introspects every
+At build time, KhulnaSoft imports the entrypoint module, introspects every
 subscription it registers, and compiles the subscriber into its own
 queue-triggered function. Delivery tuning lives on the `@subscribe`
 decorator (`retry_after`, `initial_delay`, `max_concurrency`,
@@ -545,11 +545,11 @@ All error types:
 
 | Variable                | Description                                    | Default |
 | ----------------------- | ---------------------------------------------- | ------- |
-| `KHULNASOFT_REGION`         | Current region, auto-set by Khulnasoft             | -       |
+| `KHULNASOFT_REGION`         | Current region, auto-set by KhulnaSoft             | -       |
 | `KHULNASOFT_QUEUE_BASE_URL` | Fixed base URL or `{region}` template override | -       |
 | `KHULNASOFT_QUEUE_DEBUG`    | Enable debug logging with `1` or `true`        | -       |
 | `KHULNASOFT_QUEUE_TOKEN`    | Queue bearer token override                    | -       |
-| `KHULNASOFT_DEPLOYMENT_ID`  | Deployment ID, auto-set by Khulnasoft              | -       |
+| `KHULNASOFT_DEPLOYMENT_ID`  | Deployment ID, auto-set by KhulnaSoft              | -       |
 
 ## Service Limits & Constraints
 
@@ -619,7 +619,7 @@ polling.
 
 For local tests and integration development, use the embedded queue service or
 pytest plugin. It exercises the same client send, subscriber callback, lease renewal,
-and acknowledgement paths without requiring a deployed Khulnasoft Function.
+and acknowledgement paths without requiring a deployed KhulnaSoft Function.
 
 ```python
 import anyio

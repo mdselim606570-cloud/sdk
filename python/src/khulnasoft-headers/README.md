@@ -1,6 +1,6 @@
 # Headers
 
-`khulnasoft.headers` stores request headers for Khulnasoft Function helpers and exposes
+`khulnasoft.headers` stores request headers for KhulnaSoft Function helpers and exposes
 IP address and geolocation helpers.
 
 Register request headers once per request:

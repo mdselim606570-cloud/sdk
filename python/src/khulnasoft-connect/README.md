@@ -1,6 +1,6 @@
 # khulnasoft-connect
 
-Python SDK for [Khulnasoft Connect](https://khulnasoft.com/docs), a credential broker for
+Python SDK for [KhulnaSoft Connect](https://khulnasoft.com/docs), a credential broker for
 third-party APIs.
 
 You exchange your deployment's token for a short-lived credential for an upstream
@@ -143,7 +143,7 @@ credential would be returned. `slow_down` is reported as
 ## Inbound triggers
 
 A connector with triggers enabled forwards provider webhooks to your project with
-a Khulnasoft OIDC token attached, so you verify one thing instead of a different
+a KhulnaSoft OIDC token attached, so you verify one thing instead of a different
 signature scheme per provider:
 
 ```python
@@ -152,10 +152,10 @@ from khulnasoft.connect import verify_connect_webhook
 claims = await verify_connect_webhook(request.headers)
 ```
 
-Verification pins the issuer to Khulnasoft's OIDC service, accepting both
+Verification pins the issuer to KhulnaSoft's OIDC service, accepting both
 `https://oidc.khulnasoft.com` and the team-scoped `https://oidc.khulnasoft.com/<team>`,
 allows only RS256, and fails closed when the expected project and environment cannot be resolved. It
-accepts any valid Khulnasoft OIDC token for this project and environment; it is not
+accepts any valid KhulnaSoft OIDC token for this project and environment; it is not
 pinned to a specific connector or deployment.
 
 ## Configuration
@@ -175,7 +175,7 @@ async with session(
 
 ## Local development
 
-On Khulnasoft the OIDC token is injected automatically. Locally:
+On KhulnaSoft the OIDC token is injected automatically. Locally:
 
 ```sh
 khulnasoft link

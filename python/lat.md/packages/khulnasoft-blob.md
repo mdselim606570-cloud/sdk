@@ -1,6 +1,6 @@
 # khulnasoft-blob
 
-Client for Khulnasoft Blob object storage: uploads, downloads, metadata, server-side copy, batch deletion, lazy catalog queries, and multipart uploads.
+Client for KhulnaSoft Blob object storage: uploads, downloads, metadata, server-side copy, batch deletion, lazy catalog queries, and multipart uploads.
 
 Lives in [[src/khulnasoft-blob]] and is exposed as [[src/khulnasoft-blob/khulnasoft/blob/__init__.py|khulnasoft.blob]] (async) and [[src/khulnasoft-blob/khulnasoft/blob/sync/__init__.py|khulnasoft.blob.sync]]. It replaced the Blob module that [[khulnasoft]] used to own; that distribution now depends on it. Function names follow [[khulnasoft-sandbox]]: resource-suffixed verbs such as [[src/khulnasoft-blob/khulnasoft/blob/__init__.py#put_blob]] and lazy `query_*` iterators.
 

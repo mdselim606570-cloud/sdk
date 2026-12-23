@@ -1,6 +1,6 @@
 # Drives
 
-Khulnasoft Drives: named persistent filesystems that belong to one project and one region, and mount into sandboxes. khulnasoft-py's `khulnasoft-drives` is the behavioural reference.
+KhulnaSoft Drives: named persistent filesystems that belong to one project and one region, and mount into sandboxes. khulnasoft-py's `khulnasoft-drives` is the behavioural reference.
 
 khulnasoft-py extracted it from `khulnasoft-sandbox`, as the TypeScript `@khulnasoft/drives` was from `@khulnasoft/sandbox`; the sandbox SDKs depend on it for mounts. [[sandbox]] has no crate yet, so [[crates/khulnasoft-drives/src/types.rs#DriveMount]] is defined here for it to consume.
 
