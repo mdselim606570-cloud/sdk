@@ -1,0 +1,60 @@
+version: 2
+updates:
+  # Go modules — each directory is an independent module
+  - package-ecosystem: gomod
+    directory: /go/blob
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gomod
+    directory: /go/blob/testing/khulnasoft
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gomod
+    directory: /go/cache
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gomod
+    directory: /go/functions
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gomod
+    directory: /go/functions/testing/khulnasoft
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gomod
+    directory: /go/oidc
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gomod
+    directory: /go/schedules
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  # Python uv workspace (covers src/* and integrations/* members)
+  - package-ecosystem: uv
+    directory: /python
+    schedule:
+      interval: weekly
+
+  # Rust Cargo workspace
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule:
+      interval: weekly
+
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

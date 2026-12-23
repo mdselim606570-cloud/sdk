@@ -1,0 +1,26 @@
+# https://github.com/actions/labeler
+
+language/go:
+  - changed-files:
+      - any-glob-to-any-file: 'go/**'
+
+language/python:
+  - changed-files:
+      - any-glob-to-any-file: 'python/**'
+
+language/rust:
+  - changed-files:
+      - any-glob-to-any-file: 'rust/**'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+          - 'Makefile'
+          - 'scripts/**'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - 'docs/**'

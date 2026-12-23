@@ -1,0 +1,274 @@
+# Renders each PR's lat.md changes (against its merge-base) as a static Lat UI
+# with `lat ui build static --git-diff`, adds the workspace's rustdoc (built as
+# docs.rs would, and annotated with what changed since the merge-base by
+# .github/scripts/rust/rustdoc_diff) under /rustdoc/, force-updates a one-commit
+# orphan branch `lat-preview-pr/<PR#>` with it (through the Git API, so GitHub
+# signs the commit), waits for Khulnasoft to deploy that branch, and posts/updates a
+# PR comment linking the deployment, the rustdoc change index and the docs of
+# each crate the PR touches.
+# Needs no tokens beyond the built-in GITHUB_TOKEN; access control comes from
+# Khulnasoft's deployment protection.
+#
+# Setup:
+#
+# 1. Commit rust/lat.md/khulnasoft.toml containing `ignoreCommand = "exit 0"` to
+#    the default branch. Khulnasoft deploys every push to every linked project; this
+#    makes the preview project skip all normal branches. The artifact branches
+#    get the real build config, written by this workflow.
+#
+# 2. Install the Khulnasoft GitHub App on the repo (GitHub settings -> Applications ->
+#    Installed GitHub Apps -> Khulnasoft -> Configure; "Authorized" apps don't count).
+#
+# 3. Create a Khulnasoft project linked to the repo with Root Directory set to
+#    `rust/lat.md`. Leave the build settings alone (they come from khulnasoft.json), but
+#    enable GitHub Deployments for the project (in its Git settings; via the API
+#    it's gitProviderOptions.createDeployments = "enabled"). New projects have it
+#    off, and it's the only token-free way the workflow can learn the preview URL.
+#    Also turn off Pull Request Comments (gitComments.onPullRequest = false), or
+#    the Khulnasoft bot comments on every PR that the build was skipped. The project
+#    can have any name.
+#
+# Other Khulnasoft projects on the same repo need no changes: the artifact branch's
+# root khulnasoft.json sets git.deploymentEnabled=false for lat-preview-pr/**, which
+# applies to any project that has no khulnasoft.json in its own root directory.
+# Ours has one.
+#
+# PRs from forks get a read-only GITHUB_TOKEN, so this won't work for them as-is;
+# split it into a pull_request workflow that uploads the HTML and a workflow_run
+# workflow that pushes the branch and comments.
+
+name: Rust lat-preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - 'rust/**'
+      - '.github/workflows/rust-lat-preview.yml'
+      - '.github/scripts/rust/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-lat-preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+env:
+  # Not lat-preview/<PR#>: that would collide with a branch named lat-preview.
+  BRANCH: lat-preview-pr/${{ github.event.number }}
+  GH_TOKEN: ${{ github.token }}
+  PR_NUMBER: ${{ github.event.number }}
+
+jobs:
+  render:
+    name: render lat + rustdoc preview
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the lat-preview-pr/<PR#> branch
+      pull-requests: write # post the preview comment
+      statuses: read # poll Khulnasoft's commit status
+      deployments: read # read the preview URL
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+
+      - name: Install nightly toolchain
+        id: nightly
+        continue-on-error: true
+        run: rustup toolchain install nightly --profile minimal
+
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        if: steps.nightly.outcome == 'success'
+        with:
+          workspaces: rust
+
+      - name: Build merge-base rustdoc
+        id: rustdoc_base
+        if: steps.nightly.outcome == 'success'
+        # Without it the preview carries the plain docs instead of a diff.
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # Shared with the head build below, so dependencies compile once.
+          CARGO_TARGET_DIR: ${{ github.workspace }}/rust/target
+        run: |
+          base=$(git merge-base "$BASE_SHA" HEAD)
+          git worktree add --detach "$RUNNER_TEMP/base" "$base"
+          cd "$RUNNER_TEMP/base/rust"
+          "$GITHUB_WORKSPACE/.github/scripts/rust/build-rustdoc.sh" "$RUNNER_TEMP/base-metadata.json"
+          mv "$CARGO_TARGET_DIR/doc" "$RUNNER_TEMP/rustdoc-base"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Build rustdoc
+        id: rustdoc
+        if: steps.nightly.outcome == 'success'
+        # A nightly regression shouldn't take down the Lat preview.
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          ../.github/scripts/rust/build-rustdoc.sh "$RUNNER_TEMP/metadata.json"
+          # --relative keeps paths relative to rust/ so they line up with the
+          # workspace-relative paths cargo metadata reports below.
+          git diff --relative --name-only "$BASE_SHA...HEAD" |
+            jq -Rnr --slurpfile meta "$RUNNER_TEMP/metadata.json" '
+              [inputs] as $files | $meta[0] as $m | $m.packages[]
+              | (.manifest_path | rtrimstr("Cargo.toml") | ltrimstr($m.workspace_root + "/")) as $dir
+              | select(any($files[]; startswith($dir)))
+              | [.name, (.targets[] | select(.kind | index("lib")) | .name)] | @tsv' \
+            > "$RUNNER_TEMP/changed-crates.tsv"
+
+      - name: Diff rustdoc against the merge-base
+        id: rustdoc_diff
+        if: steps.rustdoc.outcome == 'success' && steps.rustdoc_base.outcome == 'success'
+        continue-on-error: true
+        env:
+          BASE: ${{ steps.rustdoc_base.outputs.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PYTHONPATH: ${{ github.workspace }}/.github/scripts/rust
+        # Writes a copy of target/doc with the changes marked in place, plus
+        # rdd-index.html listing them. Its first output line is the summary.
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes \
+            -r "$GITHUB_WORKSPACE/.github/scripts/rust/rustdoc_diff/requirements.txt"
+          "$RUNNER_TEMP/venv/bin/python" -m rustdoc_diff.cli dirs \
+            "$RUNNER_TEMP/rustdoc-base" target/doc -o "$RUNNER_TEMP/rustdoc-diff" \
+            --old-label "${BASE:0:7}" --new-label "${HEAD_SHA:0:7}" \
+            > "$RUNNER_TEMP/rustdoc-diff.txt"
+          cat "$RUNNER_TEMP/rustdoc-diff.txt"
+
+      - name: Render Lat preview
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RUSTDOC: ${{ steps.rustdoc.outcome }}
+          RUSTDOC_DIFF: ${{ steps.rustdoc_diff.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/lat.md"
+          npx --yes lat.md@0.13.12 ui build static \
+            "$RUNNER_TEMP/public" --git-diff "$BASE_SHA"
+          if [ "$RUSTDOC_DIFF" = success ]; then
+            cp -r "$RUNNER_TEMP/rustdoc-diff" "$RUNNER_TEMP/public/rustdoc"
+          elif [ "$RUSTDOC" = success ]; then
+            cp -r target/doc "$RUNNER_TEMP/public/rustdoc"
+          fi
+          tar -czf "$RUNNER_TEMP/site/lat.md/site.tar.gz" -C "$RUNNER_TEMP/public" .
+          echo '{"git":{"deploymentEnabled":{"lat-preview-pr/**":false}}}' > "$RUNNER_TEMP/site/khulnasoft.json"
+          cat > "$RUNNER_TEMP/site/lat.md/khulnasoft.json" <<'EOF'
+          {
+            "framework": null,
+            "installCommand": "true",
+            "buildCommand": "mkdir -p public && tar -xzf site.tar.gz -C public",
+            "outputDirectory": "public"
+          }
+          EOF
+
+      - name: Push artifact branch
+        id: push
+        working-directory: ${{ runner.temp }}/site
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # Built through the REST Git API rather than `git push` so GitHub signs
+        # the commit, satisfying the org's required-signatures ruleset. The site
+        # is one tarball because this takes an API call per file.
+        run: |
+          api="repos/$GITHUB_REPOSITORY/git"
+          find . -type f -printf '%P\n' | sort | while read -r path; do
+            sha=$(base64 -w0 "$path" | jq -Rs '{content: ., encoding: "base64"}' |
+              gh api "$api/blobs" --input - --jq .sha)
+            jq -n --arg path "$path" --arg sha "$sha" '{path: $path, mode: "100644", type: "blob", sha: $sha}'
+          done | jq -s '{tree: .}' > "$RUNNER_TEMP/tree.json"
+          tree=$(gh api "$api/trees" --input "$RUNNER_TEMP/tree.json" --jq .sha)
+          commit=$(jq -n --arg tree "$tree" --arg msg "Lat preview for PR #$PR_NUMBER at $HEAD_SHA" \
+              '{message: $msg, tree: $tree, parents: []}' |
+            gh api "$api/commits" --input - --jq .sha)
+          if gh api "$api/ref/heads/$BRANCH" > /dev/null 2>&1; then
+            gh api -X PATCH "$api/refs/heads/$BRANCH" -f sha="$commit" -F force=true
+          else
+            gh api "$api/refs" -f ref="refs/heads/$BRANCH" -f sha="$commit"
+          fi
+          echo "sha=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for Khulnasoft deployment
+        id: khulnasoft
+        env:
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          # The root khulnasoft.json written above disables every Khulnasoft project
+          # without its own khulnasoft.json, so any deployment of $SHA is ours.
+          for _ in $(seq 60); do
+            preview=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$SHA" --jq '.[].statuses_url' |
+              while read -r statuses; do
+                gh api "$statuses" --jq 'map(select(.state == "success" and .environment_url != "")) | .[0].environment_url // empty'
+              done | head -n 1)
+            if [ -n "$preview" ]; then echo "url=$preview" >> "$GITHUB_OUTPUT"; exit 0; fi
+            khulnasoft=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/status" \
+              --jq '[.statuses[] | select(.context | startswith("Khulnasoft"))]')
+            if jq -e 'length > 0 and all(.state != "pending" and (.state != "success" or (.description | startswith("Canceled"))))' \
+                <<< "$khulnasoft" > /dev/null; then
+              echo "Khulnasoft did not deploy $SHA:" >&2
+              jq -r '.[] | "  \(.context): \(.description) (\(.target_url))"' <<< "$khulnasoft" >&2
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for a Khulnasoft deployment of $SHA. If Khulnasoft's commit status says it" \
+            "deployed, GitHub Deployments (createDeployments) is probably off for the Khulnasoft project." >&2
+          exit 1
+
+      - name: Comment on PR
+        env:
+          URL: ${{ steps.khulnasoft.outputs.url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUSTDOC: ${{ steps.rustdoc.outcome }}
+          RUSTDOC_DIFF: ${{ steps.rustdoc_diff.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          marker='<!-- lat-preview -->'
+          url=${URL%/}
+          if [ "$RUSTDOC" = success ]; then
+            crates=$(while IFS=$'\t' read -r name lib; do
+              printf '[`%s`](%s/rustdoc/%s/), ' "$name" "$url" "$lib"
+            done < "$RUNNER_TEMP/changed-crates.tsv")
+            rustdoc="$url/rustdoc/${crates:+ (changed: ${crates%, })}"
+            if [ "$RUSTDOC_DIFF" = success ]; then
+              summary=$(head -n 1 "$RUNNER_TEMP/rustdoc-diff.txt")
+              rustdoc="[$summary]($url/rustdoc/rdd-index.html) in $rustdoc"
+            else
+              rustdoc="$rustdoc, not diffed against the merge-base ([logs]($RUN_URL))"
+            fi
+          else
+            rustdoc="build failed ([logs]($RUN_URL))"
+          fi
+          body="$marker
+          Previews for $HEAD_SHA:
+          - **Lat**: $url
+          - **Rustdoc**: $rustdoc"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq "map(select(.user.login==\"github-actions[bot]\" and (.body|startswith(\"$marker\"))))[0].id // empty")
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f body="$body" > /dev/null
+          fi
+
+  cleanup:
+    name: delete lat preview branch
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # delete the lat-preview-pr/<PR#> branch
+    steps:
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" || true

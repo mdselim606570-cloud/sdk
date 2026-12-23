@@ -1,0 +1,46 @@
+name: Set up Go
+description: >-
+  Set up a Go toolchain for one module, with module-aware caching and
+  optional golangci-lint pinned to the repository's .golangci-lint-version.
+
+inputs:
+  module-dir:
+    description: Repo-root-relative module directory (e.g. go/blob)
+    required: true
+  go-version-file:
+    description: Repo-root-relative path to the module's go.mod
+    required: false
+    default: ''
+  cache-dependency-path:
+    description: Repo-root-relative path to the module's go.sum for cache keying
+    required: false
+    default: ''
+  golangci-lint:
+    description: Also run golangci-lint for this module
+    required: false
+    default: 'false'
+  golangci-lint-version-file:
+    description: Repo-root-relative path to the pinned golangci-lint version
+    required: false
+    default: 'go/.golangci-lint-version'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      with:
+        go-version-file: ${{ inputs.go-version-file != '' && inputs.go-version-file || format('{0}/go.mod', inputs.module-dir) }}
+        cache-dependency-path: ${{ inputs.cache-dependency-path != '' && inputs.cache-dependency-path || format('{0}/go.sum', inputs.module-dir) }}
+
+    - name: Read golangci-lint version
+      if: inputs.golangci-lint == 'true'
+      shell: bash
+      run: echo "GOLANGCI_LINT_VERSION=$(cat "${{ inputs.golangci-lint-version-file }}")" >> "$GITHUB_ENV"
+
+    - name: Run golangci-lint
+      if: inputs.golangci-lint == 'true'
+      uses: golangci/golangci-lint-action@d583c34f0599d37dbac4a198b9c83201be380893 # v9.3.0
+      with:
+        version: ${{ env.GOLANGCI_LINT_VERSION }}
+        working-directory: ${{ inputs.module-dir }}

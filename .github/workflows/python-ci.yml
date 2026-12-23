@@ -1,0 +1,304 @@
+name: Python CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'python/**'
+      - '.github/workflows/python-ci.yml'
+      - '.github/scripts/python/**'
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - 'python/**'
+      - '.github/workflows/python-ci.yml'
+      - '.github/scripts/python/**'
+
+permissions: {}
+
+jobs:
+  lint-and-typecheck:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          enable-cache: false
+
+      - name: Sync dependencies
+        run: uv sync --all-packages --locked --python 3.12
+
+      - name: Lint
+        run: uv run poe lint
+
+      - name: Typecheck
+        run: uv run poe typecheck
+
+  lat-check:
+    name: lat.md check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check knowledge graph
+        uses: khulnasoft-labs/lat.md@af04d0afaf6c5573df460044ce12eb8936c0b2af # v0.13.14
+        with:
+          # @lat.md/core is versioned separately from the action.
+          version: '0.1.6'
+
+  test:
+    name: Test (${{ matrix.os.name }})
+    runs-on: ${{ matrix.os.runner }}
+    timeout-minutes: 60
+    environment:
+      name: ci
+      deployment: false
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: python
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - name: Linux
+            runner: ubuntu-latest
+            redis-image: redis:7-alpine
+            redis-url: redis://localhost:6379/9
+          - name: macOS
+            runner: macos-latest
+            redis-image: ""
+            redis-url: ""
+          - name: Windows
+            runner: windows-latest
+            redis-image: ""
+            redis-url: ""
+    services:
+      # The khulnasoft-apscheduler driver tests exercise their Lua scripts against
+      # a real Redis on Linux; without this service they skip silently.
+      redis:
+        image: ${{ matrix.os.redis-image }} # zizmor: ignore[unpinned-images]
+        ports:
+          - 6379:6379
+    env:
+      APSCHEDULER_TEST_REDIS_URL: ${{ matrix.os.redis-url }}
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      KHULNASOFT_PROJECT_ID: ${{ secrets.KHULNASOFT_PROJECT_ID }}
+      KHULNASOFT_TEAM_ID: ${{ secrets.KHULNASOFT_TEAM_ID }}
+      KHULNASOFT_TOKEN: ${{ secrets.KHULNASOFT_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          enable-cache: false
+
+      # The devalue interop tests run the real JS package against the Python
+      # port. They skip when node is absent locally, but are mandatory here.
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      # The interop tests fall back to `npm install devalue` when pointed at
+      # nothing, but here we use a pinned checkout: it also carries the test
+      # fixtures the tarball omits, and it keeps npm out of CI. `index.js` and
+      # `src/` are byte-identical to the published package, so this ref is what
+      # the port is actually verified against.
+      #
+      # Cloned outside the workspace deliberately. `actions/checkout` can only
+      # write inside it, and a copy there puts devalue's own workflows under
+      # our linters, where zizmor reports findings against them.
+      - name: Checkout devalue
+        run: >-
+          git clone --depth 1 --branch v5.9.0
+          https://github.com/sveltejs/devalue.git "$RUNNER_TEMP/devalue"
+
+      # The local-world interop test runs the real `workflow` CLI against the
+      # `.workflow-data` files the Python local world writes. Installed here
+      # rather than left to the test's own npm fallback, so npm runs once per
+      # job in a visible step instead of inside five test processes.
+      #
+      # A git checkout (as for devalue above) is not an option: the CLI is
+      # TypeScript and needs a pnpm workspace install plus a tsc build, so the
+      # published tarball is the practical artifact. `--ignore-scripts` skips
+      # the native postinstalls of @swc/core, esbuild and cbor-extract, which
+      # the read-only `inspect` path does not use.
+      - name: Install the workflow CLI
+        id: setup
+        run: >-
+          npm install workflow@5.5.0 --no-save --no-audit --no-fund
+          --ignore-scripts --prefix "$RUNNER_TEMP/workflow-cli"
+
+      - name: Python 3.11 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.11 lowest
+      - name: Python 3.11 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.11 latest
+      - name: Python 3.12 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.12 lowest
+      - name: Python 3.12 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.12 latest
+      - name: Python 3.13 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.13 lowest
+      - name: Python 3.13 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.13 latest
+      - name: Python 3.14 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.14 lowest
+      - name: Python 3.14 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.14 latest
+      - name: Python 3.15 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.15 lowest
+      - name: Python 3.15 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test 3.15 latest
+      - name: Summarize matrix
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh test summary
+
+  build:
+    name: Build packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          enable-cache: false
+
+      - name: Sync dependencies
+        run: uv sync --all-packages --locked --python 3.12
+
+      - name: Build package
+        id: setup
+        run: uv run poe dist
+
+      - name: Python 3.12 / lowest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh wheels 3.12 lowest
+      - name: Python 3.12 / latest
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh wheels 3.12 latest
+      - name: Summarize matrix
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: bash ../.github/scripts/python/test_matrix.sh wheels summary
+
+  release-dry-run:
+    name: Release publish dry run
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      contains(github.event.pull_request.labels.*.name, 'release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          enable-cache: false
+          python-version: '3.12'
+
+      - name: Detect release packages
+        id: plan
+        run: >-
+          uv run --locked python scripts/publish.py detect
+          --base "${{ github.event.pull_request.base.sha }}"
+          --output "${{ runner.temp }}/release-plan.json"
+
+      - name: Build release packages
+        if: steps.plan.outputs.packages != '[]'
+        run: >-
+          uv run --locked python scripts/publish.py build
+          --plan "${{ runner.temp }}/release-plan.json"
+          --build-dir "${{ runner.temp }}/publish-build"
+
+      - name: Test publishing release packages
+        if: steps.plan.outputs.packages != '[]'
+        run: >-
+          uv run --locked python scripts/publish.py publish
+          --plan "${{ runner.temp }}/publish-build/plan.json"
+          --build-dir "${{ runner.temp }}/publish-build"
+          --dry-run
+
+  overall:
+    name: CI Overall
+    if: always()
+    needs:
+      - build
+      - lat-check
+      - lint-and-typecheck
+      - test
+      - release-dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check CI results
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failures=$(jq -r '
+            to_entries[] | select(.value.result != "success") |
+            select(.key != "release-dry-run" or .value.result != "skipped") |
+            "::error title=CI Overall::\(.key): \(.value.result)"
+          ' <<< "$RESULTS")
+          if [[ -n "$failures" ]]; then
+            echo "$failures"
+            exit 1
+          fi
