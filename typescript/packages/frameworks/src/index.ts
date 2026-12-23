@@ -1,6 +1,19 @@
 /**
- * `@typescript/frameworks` — TypeScript frameworks utilities.
+ * `@typescript/frameworks` — detect which framework a project uses.
  *
- * Scaffold placeholder; implementation TBD.
+ * Supports Go, h3, Hono, NestJS, Next.js, Node.js, Python, Remix, Ruby,
+ * Rust and RedwoodJS.
  */
-export const PKG_NAME = '@typescript/frameworks' as const;
+
+export {
+  FRAMEWORKS,
+  FRAMEWORKS_BY_ID,
+  isFrameworkId,
+  type FrameworkDefinition,
+  type FrameworkId,
+} from './frameworks.js';
+export {
+  detectFramework,
+  detectFrameworks,
+  type DetectOptions,
+} from './detect.js';
