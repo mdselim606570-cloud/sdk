@@ -135,6 +135,9 @@ jobs:
       # the read-only `inspect` path does not use.
       - name: Install the workflow CLI
         id: setup
+        # Pinned npm tarball is the practical artifact (see comment above);
+        # there is no lockfile to install from.
+        # zizmor: ignore[adhoc-packages]
         run: >-
           npm install workflow@5.5.0 --no-save --no-audit --no-fund
           --ignore-scripts --prefix "$RUNNER_TEMP/workflow-cli"

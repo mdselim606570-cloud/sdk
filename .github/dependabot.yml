@@ -3,40 +3,54 @@ updates:
   # Go modules — each directory is an independent module
   - package-ecosystem: gomod
     directory: /go/blob
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
 
   - package-ecosystem: gomod
     directory: /go/blob/testing/khulnasoft
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
 
   - package-ecosystem: gomod
     directory: /go/cache
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
 
   - package-ecosystem: gomod
     directory: /go/functions
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
 
   - package-ecosystem: gomod
     directory: /go/functions/testing/khulnasoft
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
 
   - package-ecosystem: gomod
     directory: /go/oidc
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
 
   - package-ecosystem: gomod
     directory: /go/schedules
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -44,17 +58,23 @@ updates:
   # Python uv workspace (covers src/* and integrations/* members)
   - package-ecosystem: uv
     directory: /python
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
 
   # Rust Cargo workspace
   - package-ecosystem: cargo
     directory: /rust
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly
 
   # GitHub Actions
   - package-ecosystem: github-actions
     directory: /
+    cooldown:
+      default-days: 7
     schedule:
       interval: weekly

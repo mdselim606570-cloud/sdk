@@ -35,12 +35,15 @@ runs:
 
     - name: Read golangci-lint version
       if: inputs.golangci-lint == 'true'
+      id: golangci-lint-version
       shell: bash
-      run: echo "GOLANGCI_LINT_VERSION=$(cat "${{ inputs.golangci-lint-version-file }}")" >> "$GITHUB_ENV"
+      env:
+        GOLANGCI_LINT_VERSION_FILE: ${{ inputs.golangci-lint-version-file }}
+      run: echo "version=$(cat "$GOLANGCI_LINT_VERSION_FILE")" >> "$GITHUB_OUTPUT"
 
     - name: Run golangci-lint
       if: inputs.golangci-lint == 'true'
-      uses: golangci/golangci-lint-action@d583c34f0599d37dbac4a198b9c83201be380893 # v9.3.0
+      uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
       with:
-        version: ${{ env.GOLANGCI_LINT_VERSION }}
+        version: ${{ steps.golangci-lint-version.outputs.version }}
         working-directory: ${{ inputs.module-dir }}
