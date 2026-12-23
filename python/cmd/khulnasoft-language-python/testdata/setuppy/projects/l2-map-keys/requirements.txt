@@ -1,6 +1,0 @@
-ROOT/artifacts/khulnasoft-CORE.VERSION-py3-none-any.whl
-ROOT/artifacts/khulnasoft_plain-13.0.0-py3-none-any.whl
-ROOT/artifacts/khulnasoft_primitive-7.0.0-py3-none-any.whl
-ROOT/artifacts/khulnasoft_primitive_ref-11.0.0-py3-none-any.whl
-ROOT/artifacts/khulnasoft_ref_ref-12.0.0-py3-none-any.whl
-mypy
